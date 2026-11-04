@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/clock_hud.tscn" id="2_hud"]
@@ -6,68 +6,14 @@
 [ext_resource type="Resource" path="res://data/schedules/test_villager.tres" id="4_schedule"]
 [ext_resource type="Resource" path="res://data/dialogue/test_villager.tres" id="5_dialogue"]
 [ext_resource type="PackedScene" path="res://scenes/world/strike_dummy.tscn" id="6_dummy"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
-size = Vector2(640, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
-size = Vector2(640, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
-size = Vector2(16, 360)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
-size = Vector2(16, 360)
+[ext_resource type="PackedScene" path="res://scenes/world/room_shell.tscn" id="0_shell"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
 size = Vector2(48, 48)
 
 [node name="TestRoom" type="Node2D"]
 
-[node name="Floor" type="ColorRect" parent="."]
-offset_right = 640.0
-offset_bottom = 360.0
-color = Color(0.24, 0.2, 0.17, 1)
-
-[node name="Walls" type="StaticBody2D" parent="."]
-
-[node name="TopShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(320, 8)
-shape = SubResource("RectangleShape2D_top")
-
-[node name="BottomShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(320, 352)
-shape = SubResource("RectangleShape2D_bottom")
-
-[node name="LeftShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(8, 180)
-shape = SubResource("RectangleShape2D_left")
-
-[node name="RightShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(632, 180)
-shape = SubResource("RectangleShape2D_right")
-
-[node name="TopVisual" type="ColorRect" parent="Walls"]
-offset_right = 640.0
-offset_bottom = 16.0
-color = Color(0.45, 0.4, 0.36, 1)
-
-[node name="BottomVisual" type="ColorRect" parent="Walls"]
-offset_top = 344.0
-offset_right = 640.0
-offset_bottom = 360.0
-color = Color(0.45, 0.4, 0.36, 1)
-
-[node name="LeftVisual" type="ColorRect" parent="Walls"]
-offset_right = 16.0
-offset_bottom = 360.0
-color = Color(0.45, 0.4, 0.36, 1)
-
-[node name="RightVisual" type="ColorRect" parent="Walls"]
-offset_left = 624.0
-offset_right = 640.0
-offset_bottom = 360.0
-color = Color(0.45, 0.4, 0.36, 1)
+[node name="RoomShell" parent="." instance=ExtResource("0_shell")]
 
 [node name="Crate" type="StaticBody2D" parent="."]
 position = Vector2(320, 180)

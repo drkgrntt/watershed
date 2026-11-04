@@ -1,0 +1,581 @@
+# Watershed (working title)
+
+Nov 3, 2026 · @Derek
+
+## Pitch
+
+A 2D adventure with a metroidvania lean, set in a drought-stricken frontier town and the valley around it. The town survives because of a dam. The dam drowned the home of the people the town's founders pushed out. As the reservoir drops, the past starts coming back up.
+
+You explore real places (mines, a ghost town, a crypt, a power plant), earn the trust of people on both sides, and slowly piece together what actually happened here. Your choices decide who trusts you, who you can help, and what endings are even possible. It starts grounded. It gets stranger the deeper you go.
+
+Touchstones: *Majora's Mask* for the town and the people, *Metroid* for the world folding together, *Lost* for the slow mystery, *LotR* for deep history, and a few Old Testament stories for the moral shape.
+
+## Guiding principle: show, don't tell
+
+The core story is a contradiction between what people say and what the world shows. The town tells one founding story; the valley quietly tells another. Let the player notice it.
+
+- *The one green lawn.* The town is dust and cracked gardens, except the stewards' house, where someone is watering roses.
+- *High-water lines.* Stains on walls and rocks show where the reservoir used to be, creeping lower as the game goes on.
+- *The steeple.* Early on, just its tip pokes out of the reservoir and nobody mentions it. Later you walk through the church it belongs to.
+- *Two versions of the founding.* A proud mural in the town square, a crude carving in the caves showing the same moment from the other side.
+- *Schedules as storytelling.* Who eats alone, who visits a grave every evening, which guard leaves water out for the valley scouts at night.
+- *Consequences in the world.* Shops close, families leave, gardens green. No summary screen.
+- *No opening text crawl.* The player walks into town with a surveyor's kit and figures out the rest.
+- *A sketched notebook.* It fills in with drawings of who goes where and when, the way a surveyor would record it, rather than written summaries.
+
+This also makes the game readable for a 6-year-old: a green lawn in a dead town lands without any reading.
+
+Safety net: mysterious is fine, confusing isn't. Some players will miss the mural or never visit the cemetery at night, so people and notebook prompts can nudge toward things without spelling out the answer.
+
+## Guiding principle: fun without the story
+
+The test for every piece of gameplay: *would this be fun with placeholder boxes and no story at all?* MM is loved for its people, but it's still a Zelda game. Tense dungeons, good movement, always doing something.
+
+- *Movement that feels good on its own.* Vault into a hook swing into a scree slide, chained with momentum. Flow is where the racing love comes back: routes you get faster through, an optional race against the shepherd across the hills, timed delivery runs.
+- *Combat-lite with real teeth.* Animals with readable behaviors: wolves that circle and flank, a boar that charges so you sidestep and counter, bats that scatter from the lantern. A dodge, and a staff brace that works as a timed parry. Hit-stop and knockback so every strike lands.
+- *A fight-able exception.* The scavenger crew in the ghost town are outsiders tied to neither side. You can scrap with them, knock them down, chase them off, with no trust cost.
+- *Dungeons that escalate.* Introduce a tool, teach it, combine it with what you have, end on a set piece: escaping a flood in the drowned church, a collapse chase in the mine, sneaking through a failing turbine hall, the storm at the dam.
+- *Bosses as events.* The bear in the mine, a wolf pack led by a scarred old alpha, a machine tearing itself apart, the rising water itself. Patterns to learn and beat, never monsters.
+- *Pacing.* Alternate quiet and intense. A calm evening learning someone's routine, then a dungeon that gets your heart rate up.
+
+## Guiding principle: faith, treated faithfully
+
+The game should never misrepresent God, Christianity, Christians, or the Bible. People fall short of scripture; scripture doesn't fall short of them. The Bible is the plumb line (Amos's image), not the weapon.
+
+- *Faith on both sides.* Mattie's hymns, Mother Adah's psalms, Obie feeding the valley scouts, Abby forgiving debts. Faithful people everywhere, imperfect and real.
+- *People fail, God doesn't.* Characters can misread, misuse, or fall short. The game never implies God, the Bible, or faith is the problem.
+- *Misuse gets corrected by scripture itself.* The founders justified the land grab with a verse; Naboth's vineyard, the jubilee, and the prophets are what expose them.
+- *Judgment and mercy, on everyone.* Inscriptions convict the town, the valley, and the player's own choices, and mercy passages sit beside them just as clearly.
+- *The heart of the uncanny is life, not a curse.* The drought is what happens when people hoard; whatever is at the center of the valley is closer to Ezekiel 47's healing river.
+- *Repentance and reconciliation are possible,* with a cost. That's the shape of the Rehoboth ending.
+- *No cheap shots.* No character exists to make Christians look foolish or cruel.
+
+### Not preachy
+
+The model is Tolkien: faith runs through everything and is never named or explained.
+
+- Scripture is *texture*, never the *explanation*. It's in the world because people like these would carve it, sing it, and name their kids from it.
+- No character explains theology to the player. Reading the church Bible is optional.
+- The central mystery never resolves into a sermon. The uncanny stays unexplained, and scripture deepens the ambiguity rather than closing it.
+- The main story is about water, land, and people.
+- Two-reader test: a non-religious player gets a moving story with eerie old poetry; a believer finds a second layer underneath. Both should feel the game was made for them.
+
+## Premise and history
+
+The steward's power sits literally on top of the founders' sin. That's the spine of the whole story.
+
+1. *The founding.* Generations ago, the founders took the valley from the people who lived there and pushed them out into the hills. The town tells a different, prettier founding story.
+2. *The dam.* Later, the founders' descendants dammed the river to secure the town's water. The reservoir drowned what was left of the original settlement.
+3. *The drought years.* A long drought hit. The dam is what got the town through it. One family built it, rationed it, and saved everyone.
+4. *The stewards.* That family now owns the water, the dam, the mill, and most of the town's debts. People are grateful and quietly trapped.
+5. *Now.* The drought has come back. The reservoir is dropping, and the drowned settlement is starting to resurface.
+
+Setting feel: not medieval, not modern. Something like early industrial frontier, where a power plant and an old crypt can share the same map without it feeling weird.
+
+## The two sides
+
+Neither side is evil. Both are doing right by their own people at someone else's expense.
+
+|  | The stewards | The valley people |
+| --- | --- | --- |
+| Who | The family that built and runs the dam | Descendants of the original settlers, living in the hills |
+| What they want | Keep the dam, keep the town alive | Their valley and their drowned home back |
+| Why they're right | Without the dam, the next drought could kill the town | It was theirs, and it was taken |
+| What it costs others | The valley people stay exiled, the town stays indebted | Opening the dam could doom the town |
+| Biblical echo | Joseph in Genesis 47: saves everyone, ends up owning them | Esau, and Naboth's vineyard |
+
+The valley people are a little like the Others in *Lost*: seen from town as dangerous and strange, and the truth is more complicated. The steward head should be someone the player can sit across a table from and half agree with.
+
+### Why the valley people can't just move on
+
+If they could simply leave, they'd read as stubborn, not sympathetic. So several reasons stack:
+
+- *They've been trying.* The hills don't have enough water, and the stewards own the rights to what's left. The drought hits them hardest, and it's pushing them back down toward the reservoir. That's why the conflict is happening *now*.
+- *Their dead are under the water.* Burial in your own land matters; Jacob and Joseph both insisted their bones go back to Canaan. Every year the water stays, their ancestors stay drowned.
+- *They're tending something.* The late-game, uncanny reason. Whatever the founders never understood is still down there.
+- *They're split too.* The young want to leave for the city, the elders won't. Their side has its own internal conflict.
+
+## Cast (first draft)
+
+Characters the player can fall in love with. Every main character gets:
+
+- *A want, a fear, and a contradiction.*
+- *A private ritual you can witness* in their schedule.
+- *Knots with other people.* Characters tied to each other create chained trust naturally.
+- *A life without you.* Their stories are underway when you arrive and end somehow even if you never help.
+- *Mirrors across the divide.* Both sides get the same wounds.
+
+Names are everyday or period forms of biblical names whose stories match the character's. Normal until someone notices.
+
+### The stewards
+
+*Mr. Weller (Joseph).* Sixties. Built the dam with his father. Waters the green lawn himself every evening; they're his late wife Mary's roses. Lost his little sister in the drought years and swore nobody in town would die of thirst on his watch. Would let the valley suffer to keep that promise, and knows it. Considering selling to Mr. Lott, not from greed, but because he doesn't believe he can hold the dam through another drought. *Echo: Joseph, who saved Egypt and then owned it (Genesis 47).*
+
+*Abby (Abigail) Weller.* His daughter, mid-twenties, keeps the ledgers. Quietly forgives small debts and hides it in the books. Loves her father, sees what he can't. Secretly courting Davy. *Echo: Abigail, who sent provisions behind her husband's back and later married David (1 Samuel 25).*
+
+### The town
+
+*Amos Cobb.* Your master surveyor. Kind, patient, the closest thing you have to family. As a young man he surveyed the original dam line. He drew the line that drowned the settlement and has never said how he feels about it. *Echo: Amos and the plumb line (Amos 7); justice like waters (Amos 5:24).*
+
+*Mattie (Martha).* The baker. A widow up at four, singing hymns while she works, giving day-old bread to kids who can't pay. Pays down a debt nobody knows about by passing what she hears to the stewards, and hates herself for it. *Echo: Martha, troubled about many things.*
+
+*Jonas Pell.* The old miner. Drinks too much, says too little. Knows why the mine was really sealed and carries it like a stone in his pocket. His helmet lamp is a keepsake. *Echo: Jonah, running from what he knows, swallowed by the deep.*
+
+*Pastor Jeremy Lyle.* Sincerely preaches gratitude for the dam, and means it; gratitude for provision is a good thing to preach. Keeps the church Bible and the town records. Has started reading the prophets late at night, and his arc is finding the courage to say what they're telling him. The town's conscience, never its hypocrite. *Echo: Jeremiah, the weeping prophet.*
+
+*Obie (Obadiah) Avery.* A young steward guard who wants to rise in their service; it's the only way out of poverty he can see. Leaves water out at night for the valley scouts anyway. Nobody knows his grandmother came from the valley. *Echo: Obadiah, who served Ahab while secretly feeding the hidden prophets bread and water (1 Kings 18).*
+
+*Pete (Peter).* The fisherman. The town's loudest defender of the stewards, since the dam made his reservoir and his living. First to see the steeple rise, and he's started rowing out at night to look at it. Loyal to the thing that haunts him. *Echo: Peter, loud loyalty and a denial.*
+
+*Sammy (Samuel).* An eight-year-old girl who collects stones and follows you around. The only kid her age left in a shrinking town, and sure there are kids in the valley to be friends with. She's right. She finds the cairns and asks what they mean. *Echo: Samuel, who heard a voice in the night and set up the Ebenezer stone.*
+
+*Ike (Isaac).* Background. An old well-digger who named the valley's wells Esek, Sitnah, and Rehoboth.
+
+### The valley
+
+*Eben.* The valley leader, forties. Wants the dam opened and will do something drastic to get it. In the drought years, rationing never reached the hills, and he lost his son. Mr. Weller's mirror: same drought, same grief, opposite conclusion. *Echo: Ebenezer, stone of help.*
+
+*Mother Adah.* Keeper of the cairns. Talks in the rhythm of the Psalms. Her husband is buried under the reservoir, and every evening she sits at the shoreline as close to him as she can get. *Echo: Adah, one of Esau's wives (Genesis 36).*
+
+*Davy (David).* The shepherd. Young, restless, wants to leave for the city. Teaches you the sling. Secretly courting Abby Weller. *Echo: the shepherd with a sling, who married Abigail.*
+
+### The outsider
+
+*Mr. Lott.* From the city, here to buy the water rights and pipe the reservoir out. Pleasant, reasonable, and completely indifferent to everyone here. The closest thing to flat, on purpose: his indifference is the point. A few appearances, very polite, never a villain. *Echo: Lot, who looked at the well-watered plain and chose it for himself (Genesis 13).*
+
+### In stone
+
+- *Jacob Weller*, the founder, named on the crypt. The man who took the birthright.
+- *Mary Weller*, Mr. Weller's late wife, on a gravestone near the roses.
+
+### How they knot
+
+- Mr. Weller and Eben both lost someone in the drought. Neither knows the other did.
+- Abby and Davy connect the two sides through the one relationship nobody can know about.
+- Amos Cobb, Jonas Pell, and Pastor Lyle each hold a piece of the truth about the founding. None has the whole thing.
+- Obie and Sammy are quiet bridges: one secretly helping, one innocently discovering. Sammy and Eben share the stone thread.
+- Mother Adah and Mr. Weller both tend something every evening for someone they lost. One waters roses, the other sits by the water.
+
+## Story skeleton (first draft)
+
+Four acts separated by three reservoir drops. The beats always happen; *how* they happen depends on who trusts you. Every ending is a win for the player character, with the cost sitting quietly at the edge of the frame for whoever notices.
+
+*Prologue: Arrival.* You and Amos Cobb arrive to survey the valley for "a new project." Dusty streets, dry wells, one green lawn. The town is polite and wary. This is basically the first slice.
+
+*Act 1: The Surface.* Learn the town and its schedules, survey the near valley, first glimpse the valley people. First dungeon, probably the mine. The act ends with a sluice gate sabotaged at night, and the town blames the valley. *First drop:* the drowned settlement's rooftops break the surface.
+
+- Spin: who gets blamed, who gets hurt, whether Obie was on watch.
+
+*Act 2: The Drowned Town.* The edges of the old settlement, the cairns, Mother Adah, the founding story starting not to add up. *Midpoint:* Mr. Lott arrives openly, and you learn your survey was for him. Mr. Weller is considering selling. *Second drop:* Abby and Davy's window closes.
+
+- Spin: whether Abby and Davy leave, stay, or are discovered, and by whom.
+
+*Act 3: The Founding.* The founders' crypt and its sealed room. Amos Cobb's confession about the line he drew. Jonas Pell's secret about the mine, and a hint of what the valley people were tending. Eben decides to do something drastic. *Third drop:* the drowned church is fully exposed.
+
+- Spin: who tells you the truth versus who you have to find it out from; whether Mr. Weller and Eben ever learn they both lost someone.
+
+*Act 4: The Dam.* Signing day. Eben's plan. Rain for the first time in the game, at the worst moment. Everything you've done decides who shows up and what options exist.
+
+### Endings
+
+Either side can win, both can, or neither can.
+
+| Ending | What happens | Why it feels happy | The quiet cost |
+| --- | --- | --- | --- |
+| The stewards hold | The dam stays, Mr. Lott is turned away | The town celebrates; you're one of them | Mother Adah sits by a shoreline that's rising again. A cairn lies knocked over |
+| The valley returns | The dam opens; the valley people come home and rebury their dead | A homecoming, and you're part of it | Mattie's bakery is shuttered. Mary's roses are dead |
+| Rehoboth | Shared water, maybe a jubilee. Needs deep trust on both sides | Two sides at one table, with you between them | Mr. Lott moves on to the next valley; a newspaper mentions a pipeline somewhere else. Maybe one of Mr. Weller or Eben can't forgive and walks away |
+| Mr. Lott wins | The water is piped to the city; everyone is paid | Promotion, and you leave for the city with Amos Cobb. It's dazzling | The fountain in the city square runs with the valley's water |
+
+The last ending should *feel* like the most successful one. Only a player who knows what that fountain cost will feel it.
+
+### Needs iteration
+
+- *The mystery's answer.* What the valley people were tending, and what Jonas Pell knows about the mine.
+- *Why the player matters.* A personal stake, maybe the family Bible tie.
+- *Act 2 pacing.* The midpoint carries a lot.
+- *Eben's drastic act.* What it is, and whether it can be stopped.
+- *Each ending's cost.* Specifics should come from the characters once they're deeper.
+
+## Tone and the uncanny curve
+
+Grounded first, stranger later, on an exponential curve. Never fully explained.
+
+- *Early game:* drought, debt, family politics, a people in the hills nobody trusts. Everything has a mundane explanation.
+- *Mid game:* small things that don't add up. The valley people talk about the land like it's alive. A sealed room in the founders' crypt. The drought years line up oddly with events in town history.
+- *Late game:* the question becomes unavoidable. Was the drought just weather, or was the land answering what was done to it? Maybe the valley people were there to tend or guard something the founders never understood.
+
+Biblical shape, kept adjacent rather than preachy: Abel's blood crying out from the ground (Genesis 4), the land responding to how people live on it (Leviticus 18), Naboth's vineyard (1 Kings 21).
+
+The overall mood is closer to MM's bittersweet than to grim. Not post-apocalyptic. People still have weddings and grudges and good bread.
+
+## Scripture in the world
+
+Discoverable, never required. Players who know scripture get a richer game; players who don't still get a complete story. If the game ever stops to explain a verse, it's preaching. If it lets a verse sit on a wall and lets you notice, it's doing what the rest of the design does.
+
+The core idea: *both sides read the same book, and they read it differently.* People in a town like this would have Bibles, carve verses on gravestones and plaques, and keep family records in the front cover. All quotes are KJV, which is public domain.
+
+### Inscriptions that read like local poetry
+
+Old Testament poetry carved around the valley with no citation, so it reads like poetry or prophecy about *this* place, until someone recognizes it.
+
+| Where | Inscription | Source |
+| --- | --- | --- |
+| Edge of town | The beasts of the field cry also unto thee: for the rivers of waters are dried up | Joel 1:20 |
+| A dry public well | They came to the pits, and found no water; they returned with their vessels empty | Jeremiah 14:3 |
+| Ghost town, by a family who couldn't pay | We have drunken our water for money; our wood is sold unto us | Lamentations 5:4 |
+| Within sight of the steward mansion | Woe unto them that join house to house, that lay field to field, till there be no place | Isaiah 5:8 |
+| A cairn above the reservoir | Our inheritance is turned to strangers, our houses to aliens | Lamentations 5:2 |
+| Deep in the drowned church | Deep calleth unto deep | Psalm 42:7 |
+| Sealed room in the founders' crypt | The stone shall cry out of the wall... Woe to him that buildeth a town with blood | Habakkuk 2:11-12 |
+| Where you plant your first seed | There is hope of a tree... Yet through the scent of water it will bud | Job 14:7-9 |
+| The greening valley | In the wilderness shall waters break out, and streams in the desert | Isaiah 35:6 |
+| The secret at the heart of the valley | Every thing shall live whither the river cometh | Ezekiel 47:9 |
+
+How players find out:
+
+- *No citations on inscriptions.* A citation gives it away.
+- *The church Bible is readable in-game.* It's the Rosetta Stone. Find an inscription's words in the book and the notebook quietly marks it as found, a collectible layer only some players notice exists.
+- *Characters echo, not quote.* An elder who talks in the cadence of the Psalms; a steward who quotes a verse proudly and out of context.
+
+The hidden payoff: ordered by where they sit in the valley, the inscriptions trace the shape of the Old Testament itself. Wells and promises, drought and exile, judgment, then water returning to the wilderness. The same shape as this game's story. Collect them all and read them in order, and the valley's story and the Bible's story turn out to be the same story told twice. The game never says so.
+
+### Scripture woven into the story
+
+- *Isaac's wells (Genesis 26).* Esek (contention), Sitnah (hatred), Rehoboth (room). Name the valley's wells after them.
+- *Jubilee (Leviticus 25).* Every fiftieth year, land returns to its original families: the land shall not be sold for ever. What if the dam is nearing its fiftieth year? The valley people know what that means. It could frame the shared-water ending.
+- *Psalm 107* on the dam's dedication plaque: he turneth the wilderness into a standing water. The stewards read it as pride; the valley people read it as a warning.
+- *Memorial stones (Joshua 4).* When children ask what these stones mean, the story gets told. The valley people's cairns, each a piece of their history.
+- *Ezekiel 47.* Water from the sanctuary that brings everything to life. A candidate for what the valley people were tending.
+
+### In the world
+
+- *Family Bibles.* Flyleaf records of births, marriages, deaths. A crossed-out name; a marriage between families that supposedly never mixed. Possibly where the player's own tie to both sides is revealed.
+- *Gravestones.* Epitaphs say who people were and what their families wanted remembered.
+- *Hymns.* Period hymns are public domain. Old melodies woven into the soundtrack.
+- *Scripture used badly.* Founders who justified taking the land with a verse, and the same book exposing them: Naboth, the jubilee, the prophets. Scripture corrects its misuse.
+
+## Secrets and ARG ideas
+
+Same rule as scripture: discoverable, never required.
+
+### Inside the game
+
+- *Verse references as keys.* A sealed door inscribed only with Genesis 26:22. The answer is a word from that verse, findable in the church Bible.
+- *A book cipher.* The founders wrote secret letters encoded as book, chapter, verse, and word numbers, a real historical method. Decoding them reveals the truth about the founding.
+- *Cairns on the map.* Plot every memorial stone on the surveyor's map and they point somewhere.
+
+### Outside the game
+
+ARGs work best once there's an audience, so plan them now and build them close to release. They double as marketing.
+
+- *Hidden images in the soundtrack.* An image hidden in a song's spectrogram, visible only in audio software.
+- *An in-world website.* The stewards' water company site, with hidden pages and old notices that unlock a secret in-game.
+- *Steam page and trailer details.* A half-visible verse reference in a screenshot; a gravestone date that means something.
+- *Layered devlogs.* A reference or two hidden in YouTube videos for people paying attention.
+
+## The game loop
+
+In one line: *notice, understand, act, and see the world change.* It works at four nested scales.
+
+*The main loop (a play session)* is the heart:
+
+&#91;embedded content: main loop · 6 steps\]
+
+People send you into the world, and the world sends you back to people. A keepsake from the mine opens something in town; something learned in town opens a door in the mine. That bridge keeps the town and the dungeons from feeling like two games stitched together.
+
+The other scales:
+
+- *Moment to moment (seconds to minutes).* Moving with the staff and lantern, reading a place, getting past a hazard or animal, spotting a ledge you can't reach yet, picking up a seed, watching the canteen. This has to feel good on its own, and it's what the first slice tests.
+- *Season (a chapter).* A story beat lands, the reservoir drops, something new is exposed, some people's windows close. A fresh round of the main loop with higher stakes.
+- *Playthrough.* Choices pile up into an ending; the next run is a different set of alliances and stories.
+
+## Core mechanic: the staff
+
+Proposal: the primary verb is a *staff*, a tool first and a weapon second. Zelda has the sword, Metroid has the beam; this game has a walking staff that does a bit of everything.
+
+- *Strike:* drive off animals, break brittle things, hit switches.
+- *Vault:* pole-vault gaps, reach ledges.
+- *Hook:* pull levers, drag crates, snag ledges, yank things toward you.
+- *Brace:* block, wedge doors and gears, hold something open while you slip past.
+- *Probe:* test water depth, tap walls, poke at things you're not sure about.
+
+Upgrades extend the staff the way Metroid items extend Samus: an iron hook tip, a longer vault, a weighted end that breaks stone, and so on. One object, lots of verbs, and every new upgrade reopens old places.
+
+Why a staff:
+
+- It's grounded. Nobody questions someone walking a dry valley with a staff.
+- It's mostly non-lethal, which fits a game where people are not enemies.
+- It has a deep biblical echo without saying a word: shepherds, David driving off the lion and the bear, Moses' staff.
+- It's readable for a 6-year-old. One button, it does the obvious thing.
+
+Secondary tool: a *lantern*. Dungeons are dark, and the light is how you read the place, find writing on walls, and keep animals back. Later in the game, the lantern is also where the uncanny creeps in: sometimes the light shows things that aren't there in the dark. Or are.
+
+### Why it's believable
+
+Guns exist in this world. The player just doesn't have one, for grounded reasons:
+
+- *The stewards control the guns.* Powder and cartridges are scarce and come through them. Their guards carry rifles; ordinary people mostly don't. Same control theme as the water, and it's why people are a threat you avoid rather than fight.
+- *You're a young surveyor's apprentice*, hired by the stewards to map the valley. Nobody hands an apprentice a gun. You carry what the job gives you.
+- *The staff is a real surveying tool.* A Jacob's staff is a historical instrument: a single pole surveyors used to mount a compass and take sightings. It's your work tool first. The name also lands right on the Jacob and Esau thread.
+
+### The sling (ranged)
+
+You don't start with it. A valley shepherd teaches you as a trust reward, so your one ranged option is a gift from the people you were hired to work against.
+
+Kept from being overpowered:
+
+- *Mostly utility.* Hits distant switches, rings bells, knocks things down, startles animals into moving. It stuns and scares, it doesn't kill.
+- *Windup and aim.* You stand still and spin it up. Good for puzzles, bad for spamming.
+- *Limited stones.* A small pouch, three or four to start, refilled from stones in the world.
+- *Animals adapt.* Hit a wolf and it backs off, then comes back warier. It buys time, it doesn't solve the problem.
+
+## Threats
+
+No monsters. The danger comes from three grounded places, and the drought ties all of them together: everything in this world is a little desperate.
+
+| Threat | Examples | How you handle it |
+| --- | --- | --- |
+| Animals | Wolves, boars, snakes, bats, a territorial bear | Drive off, scare with light, avoid. Drought makes them bolder and closer to town |
+| The place itself | Flooding, collapse, darkness, gas, old machinery, founders' traps | Read it, plan, use the staff and lantern. This is most of the dungeon challenge |
+| People | Steward guards, valley scouts, a scavenger crew in the ghost town | Mostly avoid, talk, sneak, or subdue. Getting caught costs trust, not your life |
+
+The key move: with people, *consequence replaces combat*. Being caught trespassing at the dam doesn't mean a fight, it means the stewards trust you less and a door closes. That keeps fights rare and keeps the trust system meaningful.
+
+Late game, in the deepest places, the uncanny curve can bend this a little. Something in the dark that doesn't behave like an animal. Never confirmed.
+
+## The map
+
+&#91;embedded content: rough valley map\]
+
+*Open valley, gated depth.* Not open world. Most of the valley floor is walkable early, so it feels open and you can see where things are: the mine entrance, the steeple out in the water, smoke from the valley camps. What's gated is getting *into* things. Closer to Link's Awakening than Breath of the Wild.
+
+### Borders
+
+The valley literally is a watershed, so the map's edge is the ridge line where water stops flowing toward the reservoir.
+
+- *The ridge.* Cliffs and scree you can't climb early. A late upgrade might reach a few ridge-top spots for views and secrets, never past them.
+- *The drought.* Beyond the ridge are dry badlands with no water. The canteen makes this the soft border: you turn back because you're thirsty, not because of a wall.
+- *The dam.* The valley's narrow mouth. Below it, the road and river out to the city. Visible all game, but leaving that way is one of the endings.
+
+### Gates inside the valley
+
+- *Water level.* Each story beat drops the reservoir and exposes more of the drowned settlement.
+- *Tools.* Ledges to vault, gaps to hook across, dark places that need the lantern.
+- *Trust.* The hills are walkable, but the caves and camps stay closed until someone vouches for you.
+- *Shortcuts.* Paths linking regions once opened from the far side, like a mine tunnel coming out near the crypt. How the world folds together.
+
+### Size
+
+For the smaller version, roughly Link's Awakening's island: 60 to 100 screens, the town around 10 to 15 of them. Crossing the valley floor takes a couple of minutes once you know it, which matters when schedules send you back and forth.
+
+Open question: screen-by-screen camera (classic Zelda, easier to build and design puzzles for, and it feels like a surveyor's grid) versus continuous scrolling. Leaning screens for the overworld and dungeons; try both in the slice.
+
+## Dungeons
+
+Every dungeon is a real place with a reason to exist, so the dungeon *is* the lore. Each one is a bit like a crime scene you piece together. Bosses are big set pieces rather than monsters: a huge animal, a machine failing, a chase, a flood.
+
+| Place | What happened there | Set piece idea |
+| --- | --- | --- |
+| The drowned settlement | The valley people's old home, under the reservoir. Reachable only as the water drops | Water rising back while you're inside |
+| The ghost town | Farmsteads abandoned during the drought years, unable to pay the stewards | Scavenger crew who've claimed it |
+| The mine | Sealed early, officially for safety | A bear den in the old workings |
+| The founders' crypt | Where the founding story is buried, literally. Has a sealed room | Founders' traps protecting what they hid |
+| The dam and power plant | The stewards' heart. Restricted | Failing turbine, getting through without being caught |
+| The steward mansion | Family records, old letters, what they knew | Stealth, a locked archive |
+| The caves above the valley | Where the valley people go, and won't say why | The uncanny starts here |
+
+Not all of these need to ship. Town plus one or two of these is a real first game.
+
+## Progression
+
+Three tracks, and each one opens the world in a different way.
+
+- *Tools (Metroid).* Staff upgrades and lantern upgrades found in dungeons and the world. They open physical paths: a ledge you can now vault, a wall you can now break.
+- *Skills (Runescape).* A few skills that level with use, each taught by a person. Old languages could be one: every level lets you read more of the murals, graves, and journals. Others might be climbing, swimming, or tracking. Numbers going up means more of the world opens up.
+- *Trust (MM).* Per person, not a single karma bar. Trust is how you get some abilities and items in the first place, the way masks come from helping people. Helping someone isn't a side quest; it's how you get further.
+
+World structure: town in the middle, regions branching out from it, and regions connecting to each other later through shortcuts you can only open from the far side. The world slowly folds together.
+
+### What trust gets you
+
+Trust pays out in things that change how you play:
+
+- *Tools and upgrades.* The blacksmith reworks your staff; a valley shepherd teaches you the sling; an elder teaches the old script.
+- *Access.* Safe passage through valley territory, a key to the dam, a guard looking the other way.
+- *Knowledge.* Schedules, rumors, where something was hidden, what really happened. Some lore only comes from people.
+- *Allies.* Who shows up for you at the climax depends on who trusts you. This drives the endings.
+- *A keepsake.* See below.
+
+### Tiered rewards
+
+Rewards can scale with how much someone trusts you, and with *when* and *how* you helped. Not every reward needs this; some are naturally binary, and that's fine.
+
+- *Trust tiers.* Maybe three levels per person: acquainted, trusted, devoted. Each tier can unlock something. The fisherman lends you his old waders when he trusts you; when he's devoted, he patches them so they hold in deeper water.
+- *Keepsakes that grow.* Rather than separate items, a keepsake can gain a property at higher trust. Fewer items to design, and the relationship stays visible in your inventory.
+- *Timing.* Helping someone before a reservoir drop versus after can change the outcome. Late help still counts, but the result is different: the well is saved but the family already left, so you get a letter instead of a dinner. Different, not just worse.
+- *How you helped.* Honest versus sneaky, or siding with one person over another, can shape the reward too. Someone you helped by lying to the stewards might give you something useful but never fully trust you.
+- *Visible trust.* Show the tier without numbers, through how people greet you or a small icon in the notebook, so it's readable for a young player.
+
+The guardrail: missing a top tier should feel like a road not taken, never like a punishment. No reward that's essential for progress should hide behind a timing window.
+
+### Chained trust
+
+Like MM masks that require other masks: some people won't open up until someone they respect vouches for you. Person A will never give you a chance unless Person B fully trusts you.
+
+- *Vouching.* The valley elder won't speak to you until the shepherd does. The steward's daughter only trusts you once her old nurse does.
+- *Conflicts.* Some chains pull against each other. Earning one person's devotion might close another door, which feeds the choices and replay design.
+- *A web, not a list.* Relationships form a graph. The notebook could show it as sketches connected by lines, filling in as you learn who listens to whom. That's readable at any age.
+
+Guardrails:
+
+- No circular dependencies (A needs B, B needs A) and no chains that a timing window can silently break for anything essential.
+- Keep it as data, and have a small validation script check the trust graph for cycles and unreachable rewards. Good job for Claude Code.
+
+### Collectibles
+
+Two tiers, so they matter *and* there's always something nearby to find.
+
+*Keepsakes* are the mask equivalent. One per person whose story you see through, maybe 15 to 20 total, and each one does something real:
+
+| Keepsake | From | What it does |
+| --- | --- | --- |
+| Miner's helmet lamp | The old miner | Light that keeps working in bad air |
+| Steward's seal | Someone in the steward household | Gets you past guards |
+| Valley charm | A valley elder | Keeps animals calm around you |
+| Waders | The fisherman | Cross deep water |
+
+*Seeds* are the plentiful ones, tucked behind ledges and in dungeon corners. You plant them, and the dry valley slowly greens where you've been.
+
+- A visible reward in the world itself, which is great for a young player.
+- Gameplay: grown plants become vines to climb, food to trade, shade that calms animals.
+- Theme: the land is dying and you're bringing life back to it. Late game, you might start to wonder whether the land notices.
+
+Maybe later: founder's journal pages that piece together the true founding story. Keep it to two tiers at first so neither gets diluted.
+
+## Time and water
+
+Time is split into separate clocks, each with one job. Nothing requires waiting.
+
+| Clock | Advances by | What it drives |
+| --- | --- | --- |
+| Day | Play, or resting to skip ahead | People's schedules: morning, afternoon, evening, night |
+| Season | Story beats | The reservoir level, the drought, what's exposed |
+| Local water | The player's own actions | Sluice gates, cisterns, pumps, irrigation puzzles |
+| Rain | Story moments only | Flash floods, storms at key beats |
+
+- *Day clock.* MM-style schedules. Skip ahead by resting at a bench, campfire, or bed, maybe choosing a time on the surveyor's pocket watch.
+- *Season clock.* Each big story beat drops the reservoir a notch, visible on a gauge at the dam and along the shoreline. Each drop exposes more of the drowned settlement, so the water level is a metroidvania gate that moves on its own. A handful of water states, not a continuous simulation, which keeps it buildable and testable.
+- *Local water.* A believable water temple: you move water yourself to solve puzzles, which ties the main mechanic to the main theme.
+- *Rain.* Rare, so it always means something. Later it feeds the uncanny question of whether the land is responding.
+
+Pressure comes from *soft windows*, not a hard timer. Some people's stories only exist for part of the game; a young valley couple leaves for the city after the second drop, say. Missing it isn't game over, it's a consequence, and another reason a second playthrough feels different.
+
+## Health and survival
+
+One survival stat, and it's the one the game is about: water. Each system should create a choice or reinforce the theme, ideally both.
+
+| System | Design | Why |
+| --- | --- | --- |
+| Health | Hearts, grown through upgrades. No passive regeneration | Readable for a young player; gives food and water a purpose |
+| Water | A canteen with a few sips. Time in the dry valley, especially midday, costs stamina, then health | Makes the drought something you feel, not just backstory |
+| Food | Healing items: bread, fish, fruit from plants you grew. No hunger meter | Rewards without chores |
+| Sleep | Not required. Resting is the free time-skip | The drought moves by story beats, so skipping time breaks nothing |
+| Sickness | Only from drinking bad water (reservoir, stagnant cisterns), briefly | A choice, not a random punishment |
+
+Where water connects to everything else:
+
+- Some wells belong to the stewards, so trust or sneaking decides where you can refill.
+- Shade and planted seeds make some routes easier, so greening the valley helps you directly.
+- A bigger canteen is a natural keepsake or upgrade.
+
+Assist option: turn thirst off, for younger players or anyone who just wants the story and exploration.
+
+## Choices, redemption, endings
+
+Replay value comes from paths, not seeds. You can't help everyone in one playthrough.
+
+- *Choices ripple more than they branch.* Most choices change a line, a schedule, who's in the square, what's in a shop window. A few big forks, lots of small ripples, paths that split and rejoin.
+- *Redemption costs something real.* Time, a hard-won item, or another person's trust. Making it right with one person can cost you someone else.
+- *Consequences are visible.* Lights on or off in a house, someone waving or turning away. The world shows its state.
+- *Failing people doesn't fail the game.* Every ending is meaningful, just different.
+
+The climax centers on the dam. Keep it, open it, or something in between. Which options exist depends on what you've done all game. A shared-water ending might only be possible if you've earned real trust on *both* sides. That's the redemption idea scaled up to the whole story.
+
+Implementation note: story as data. Flags and conditions per character, written in something like Ink or Yarn Spinner.
+
+### A slightly different game every time
+
+No seeds. Variety comes from the player's own choices, which compound:
+
+- Trust tiers, timing, and how you helped all shift rewards and outcomes.
+- *Open order.* With two or three regions reachable at once, the order changes which soft windows you catch and who you meet first.
+- *Leaning.* Time spent with one side early changes how the other side greets you later, before any big choice.
+- *Chained trust* means different early friendships open different doors.
+
+*A notebook that carries over.* On a new playthrough, inscriptions already matched to the church Bible stay marked, and a few sketches remain, like notes from a past life. The world resets; your understanding doesn't. Knowledge as progression, Outer Wilds style, so a replay feels like coming back rather than starting over.
+
+Every variation is something to test, so it all lives as data: flags and conditions per character.
+
+## Playable for a 6-year-old
+
+Not easy, but enjoyable at 6 and still good at 40.
+
+- *Icons over text.* The people notebook, schedules, and hints should be readable without reading.
+- *An optional second-player companion.* A dog, maybe. Can't die, can help with simple things like holding a switch or finding a scent. Mario Galaxy's co-star idea.
+- *Teach before testing.* Show a mechanic safely before a puzzle depends on it. Getting stuck should be "this is hard," not "I don't know what the game wants."
+- *Low punishment.* Lose a little, never an afternoon.
+- *Playtest with a young player early.* Where they get stuck is real data.
+
+## Tech and first slice
+
+Engine: Godot, GDScript, built on Linux and exported for Steam. 2D top-down with dynamic 2D lighting (see Art direction). Claude Code handles scripts and scene files; tilemaps, layout, and game feel are tuned by hand in the editor.
+
+First slice, small on purpose:
+
+- [ ] One screen of town with an in-game clock
+- [ ] One villager walking a daily schedule tied to the clock
+- [ ] Talking to them, with one trust value that changes their dialogue
+- [ ] The staff with two verbs: strike and hook
+- [ ] One tiny dark room that needs the lantern
+
+If that feels good, the next milestone is *town plus one dungeon*, probably the mine or the ghost town.
+
+## Art direction
+
+*Decision: lit 2D.* Top-down 2D art with dynamic lighting, aiming for the mood of *Eastward* and the readability of *A Link to the Past*. 3D roughly doubles content cost and adds long stretches where the game isn't getting more fun, which is the bigger risk for a first, solo game. The reservoir's discrete stages make the water level very doable in 2D as swapped tile layers.
+
+References: *A Link to the Past* and *Minish Cap* (height, ledges, water, darkness and the lamp), *Eastward* (lighting and a story-heavy town), *CrossCode* (verticality in 2D), *Hyper Light Drifter* (ruins that tell their own story).
+
+The notes below are kept for the record.
+
+The reference look is the Switch *Link's Awakening* and *Echoes of Wisdom*. Those aren't actually 2D: they're 3D models under a fixed top-down camera, with soft lighting and a tilt-shift blur that makes the world look like a handmade diorama. The gameplay is 2D; the art is 3D.
+
+| Route | What it takes | Trade-off |
+| --- | --- | --- |
+| Diorama 3D, simple shapes | Learn enough Blender for low-poly, toy-like models; sell the look with lighting and shaders | Closest to the reference. Biggest learning curve, characters hardest |
+| Asset packs plus a strong look | Low-poly packs unified with my own palette, lighting, post-processing | Faster, harder to make distinctive |
+| Illustrated or pixel 2D with real lighting | 2D sprites with Godot's 2D lights and shadows | Less like the reference, most achievable solo, easy to commission |
+
+Who does what:
+
+- *On me (or a hired artist):* the models or sprites themselves, especially characters and animation.
+- *Where Claude helps a lot:* lighting, materials, shaders, depth of field, color grading, and the camera setup. A big share of the diorama look lives here.
+
+Why diorama fits this game: the player is a surveyor mapping the valley, and a world that looks like a carefully built model of a place echoes that. Toy-like visuals carrying a bittersweet story is a good contrast. A dusty, warm, sun-bleached palette keeps it from feeling too cute.
+
+How to decide:
+
+1. Build the first slice with placeholder boxes. Don't touch art yet.
+2. Once it plays well, render that one screen in diorama 3D: one building, one villager, real lighting and tilt-shift.
+3. If that one screen looks right and didn't take forever, go diorama. If it was a slog, go lit 2D.
+4. Decide before building much past the slice, since 2D versus 3D changes a lot of engine work.
+
+## Open questions
+
+- [ ] Who is the player? Leaning young surveyor's apprentice. Still open: local or outsider, and whether they're secretly tied to both sides
+- [ ] Is there any time pressure, like a fixed number of weeks before something happens, or is the world open-ended?
+- [ ] What were the valley people actually tending or guarding?
+- [ ] Art direction: lit 2D decided; still open: pixel scale and palette
+- [ ] Name of the town, the valley, and the game
+- [ ] How many townsfolk to really know? Leaning 10 to 15

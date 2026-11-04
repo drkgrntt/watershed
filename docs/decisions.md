@@ -4,6 +4,14 @@ Why things are the way they are. Newest first. Design-level changes belong in `d
 
 ## 2026-11-04
 
+- *The strike has three timed phases: windup 0.06s, active 0.10s, recovery 0.12s.* All exported on `Staff`. Windup telegraphs, recovery is the commitment. Starting values are guesses; tune by feel.
+- *The player faces four ways only, and facing locks during a swing.* Predictable and readable (ALttP style). Facing only changes on input, so it persists when standing still. There is no on-screen facing indicator yet; real art will provide one.
+- *Moving while swinging is slowed to 30% (`strike_move_factor`), not stopped.*
+- *Hits use a hitbox/hurtbox pair.* `Staff` (mask: "hurtbox" layer) finds `Hurtbox` areas. A target is struck once per swing. A hurtbox only emits `struck`; its owner decides the reaction, same pattern as `Interactable`.
+- *Hit-stop is an autoload (`HitStop`) that zeroes `Engine.time_scale` for 0.06s.* An autoload so a deleted node can never leave time frozen. It freezes everything, including tweens, which holds the hit flash on screen.
+- *`StrikeDummy` is a training post, not a person or animal.* It exists only to tune feel. It does not break and has no health.
+- *No input buffering.* A press during recovery is ignored. Revisit if it feels unresponsive.
+
 - *The lantern toggles on `tool` (K) and starts off.* The dark room is seen dark first, then solved with the key. `starts_on` is exported if that confuses testers. When the sling arrives, `tool` needs a selected-tool slot; for now it calls the lantern directly.
 - *The lantern is a child of the player, with a soft fade (0.15s).* The fade is an exported value. A hard cut felt wrong on paper; tune by eye.
 - *Light has no shadows yet.* Walls do not block light until they get `LightOccluder2D` nodes. See `ideas.md`.

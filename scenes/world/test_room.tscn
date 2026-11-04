@@ -1,10 +1,11 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/clock_hud.tscn" id="2_hud"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/villager.tscn" id="3_villager"]
 [ext_resource type="Resource" path="res://data/schedules/test_villager.tres" id="4_schedule"]
 [ext_resource type="Resource" path="res://data/dialogue/test_villager.tres" id="5_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/world/strike_dummy.tscn" id="6_dummy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(640, 16)
@@ -91,3 +92,9 @@ position = Vector2(500, 80)
 schedule = ExtResource("4_schedule")
 character_id = &"test_villager"
 dialogue = ExtResource("5_dialogue")
+
+[node name="StrikeDummyA" parent="." instance=ExtResource("6_dummy")]
+position = Vector2(230, 140)
+
+[node name="StrikeDummyB" parent="." instance=ExtResource("6_dummy")]
+position = Vector2(420, 210)

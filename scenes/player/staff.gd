@@ -21,6 +21,12 @@ enum State { IDLE, WINDUP, ACTIVE, RECOVERY }
 ## Seconds the whole game freezes on a hit. Tiny, but it is most of why
 ## a hit feels like it landed.
 @export var hit_stop_time: float = 0.06
+## Screen shake strength in pixels on a hit. Starts after the hit-stop ends.
+@export var hit_shake: float = 2.0
+@export var hit_shake_time: float = 0.12
+## How far the visible pole sweeps during a swing. Visual only: the
+## hitbox does not move, so this can be tuned without changing gameplay.
+@export_range(0.0, 180.0) var swing_arc_degrees: float = 100.0
 
 var state: State = State.IDLE
 
@@ -29,12 +35,17 @@ var _time_left: float = 0.0
 # A target is struck once per swing, even if it stays inside the hitbox.
 var _already_struck: Array[Hurtbox] = []
 
-@onready var _visual: ColorRect = $Visual
+var _tween: Tween
+
+# The pole hangs off a pivot at the player's centre, so rotating the
+# pivot sweeps the pole around the player like a real swing.
+@onready var _pivot: Node2D = $Pivot
 
 
 func _ready() -> void:
 	monitoring = false
-	_visual.hide()
+	_pivot.position = Vector2(-reach, 0.0)
+	_pivot.hide()
 	area_entered.connect(_on_area_entered)
 
 
@@ -79,11 +90,28 @@ func _enter(new_state: State, duration: float) -> void:
 	_update_visual()
 
 
-# Placeholder feedback: dim while winding up, bright while live, gone
-# during recovery. Replaced by real animation later.
+# Placeholder feedback: the pole is held back and dim in windup, sweeps
+# through the arc while live, then fades out during recovery. Replaced
+# by real animation later.
 func _update_visual() -> void:
-	_visual.visible = state == State.WINDUP or state == State.ACTIVE
-	_visual.modulate.a = 1.0 if state == State.ACTIVE else 0.4
+	if _tween != null:
+		_tween.kill()
+	var half_arc: float = deg_to_rad(swing_arc_degrees) * 0.5
+	match state:
+		State.IDLE:
+			_pivot.hide()
+		State.WINDUP:
+			_pivot.show()
+			_pivot.rotation = -half_arc
+			_pivot.modulate.a = 0.4
+		State.ACTIVE:
+			_pivot.modulate.a = 1.0
+			_tween = create_tween()
+			_tween.tween_property(_pivot, "rotation", half_arc, active_time)
+		State.RECOVERY:
+			_pivot.rotation = half_arc
+			_tween = create_tween()
+			_tween.tween_property(_pivot, "modulate:a", 0.0, recovery_time)
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -93,3 +121,4 @@ func _on_area_entered(area: Area2D) -> void:
 	_already_struck.append(hurtbox)
 	hurtbox.receive_strike(_direction, knockback)
 	HitStop.freeze(hit_stop_time)
+	ScreenShake.shake(hit_shake, hit_shake_time)

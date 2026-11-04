@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 GameClock="*res://autoload/game_clock.gd"
 WorldState="*res://autoload/world_state.gd"
 HitStop="*res://autoload/hit_stop.gd"
+ScreenShake="*res://autoload/screen_shake.gd"
 DialogueBox="*res://scenes/ui/dialogue_box.tscn"
 
 [display]

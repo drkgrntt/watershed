@@ -24,6 +24,13 @@ var _facing: Vector2 = Vector2.DOWN
 @onready var _lantern: Lantern = $Lantern
 @onready var _staff: Staff = $Staff
 @onready var _hook: Hook = $Hook
+@onready var _facing_marker: Polygon2D = $FacingMarker
+@onready var _dust: CPUParticles2D = $DustPuffs
+
+# Dust only appears above this speed, so a nudge or a stop doesn't puff.
+const DUST_MIN_SPEED: float = 20.0
+# Distance from the player's centre to the facing marker.
+const MARKER_DISTANCE: float = 10.0
 
 
 ## Temporary: resting will move to benches, campfires and beds. Until
@@ -54,6 +61,15 @@ func _physics_process(delta: float) -> void:
 	var rate: float = acceleration if direction != Vector2.ZERO else deceleration
 	velocity = velocity.move_toward(direction * speed, rate * delta)
 	move_and_slide()
+	_update_feedback(using_staff)
+
+
+# Shape-only stand-ins for animation: a marker showing facing, and dust
+# while moving at pace.
+func _update_feedback(using_staff: bool) -> void:
+	_facing_marker.position = _facing * MARKER_DISTANCE
+	_facing_marker.rotation = _facing.angle()
+	_dust.emitting = not using_staff and velocity.length() > DUST_MIN_SPEED
 
 
 func _is_using_staff() -> bool:

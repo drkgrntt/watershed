@@ -4,6 +4,13 @@ Why things are the way they are. Newest first. Design-level changes belong in `d
 
 ## 2026-11-04
 
+- *The whole game pauses while dialogue is open.* `DialogueBox` sets `get_tree().paused`, so the day clock and NPCs stop mid-conversation. Talking never costs schedule time. The future `pause` menu will also use tree pausing and must coexist with this.
+- *`DialogueBox` is an autoload scene.* Any NPC, sign or door can call `DialogueBox.show_lines(...)` with no wiring through the room.
+- *Interaction is player-driven.* The player owns a sensor `Area2D` (mask: "interactable" layer) and interacts with the nearest `Interactable` in reach. Things being interacted with only emit `interacted` and decide for themselves what happens.
+- *Trust is a per-character int in `WorldState`, defaulting to 0.* Dialogue tiers (`min_trust` plus lines) are data in `data/dialogue/`; the highest tier reached wins. Tier thresholds 0, 2, 5 in the test villager are arbitrary.
+- *Temporary debug key: `debug_trust_up` (`]`) adds 1 trust for every villager, debug builds only.* Remove once trust has real sources.
+- *All dialogue text is `TODO:` placeholder.* No story content written.
+
 - *Input actions added: `dodge` (Space), `tool` (K), `notebook` (Tab), `pause` (Esc).* Nothing uses them yet; they exist so later systems bind to named actions from the start. `tool` is the generic item slot (lantern, later sling), separate from `staff` (J). Keyboard only for now; gamepad bindings come later.
 
 - *Schedule locations are plain `Vector2` positions for now.* Fast to build and test in one room. Known limitation: positions are room-specific, so they will not survive the move to a real town. Likely replacement: named markers looked up by the room. Revisit when building the town.

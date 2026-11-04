@@ -12,12 +12,17 @@ extends CharacterBody2D
 ## Kept separate from acceleration so a snappy stop doesn't need a slow start.
 @export var deceleration: float = 1100.0
 
+@onready var _interact_sensor: Area2D = $InteractSensor
+
 
 ## Temporary: resting will move to benches, campfires and beds. Until
 ## those exist, the rest key skips time from anywhere.
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("rest"):
 		GameClock.rest()
+	elif event.is_action_pressed("interact") and _try_interact():
+		# Stop the same press from also reaching the dialogue box.
+		get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:
@@ -27,3 +32,22 @@ func _physics_process(delta: float) -> void:
 	var rate: float = acceleration if direction != Vector2.ZERO else deceleration
 	velocity = velocity.move_toward(direction * max_speed, rate * delta)
 	move_and_slide()
+
+
+## Interacts with the nearest Interactable in reach. Returns whether
+## anything was there, so the caller knows if the press was used.
+func _try_interact() -> bool:
+	var nearest: Interactable = null
+	var nearest_distance: float = INF
+	for area: Area2D in _interact_sensor.get_overlapping_areas():
+		var interactable: Interactable = area as Interactable
+		if interactable == null:
+			continue
+		var distance: float = global_position.distance_squared_to(interactable.global_position)
+		if distance < nearest_distance:
+			nearest = interactable
+			nearest_distance = distance
+	if nearest == null:
+		return false
+	nearest.interact()
+	return true

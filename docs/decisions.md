@@ -4,6 +4,7 @@ Why things are the way they are. Newest first. Design-level changes belong in `d
 
 ## 2026-11-04
 
+- *Input actions added: `dodge` (Space), `tool` (K), `notebook` (Tab), `pause` (Esc).* Nothing uses them yet; they exist so later systems bind to named actions from the start. `tool` is the generic item slot (lantern, later sling), separate from `staff` (J). Keyboard only for now; gamepad bindings come later.
 
 - *Schedule locations are plain `Vector2` positions for now.* Fast to build and test in one room. Known limitation: positions are room-specific, so they will not survive the move to a real town. Likely replacement: named markers looked up by the room. Revisit when building the town.
 - *Schedules may leave periods out.* An NPC with no entry for the current period stays where it is.

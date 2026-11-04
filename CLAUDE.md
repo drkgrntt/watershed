@@ -87,6 +87,14 @@ Time is split into separate clocks, each with one job. Keep them separate in cod
 - Commit-sized changes. Suggest a commit message when a step is done.
 - Don't touch the `.godot/` folder; it's generated and gitignored.
 
+## Documentation
+
+Document as we go, without waiting to be asked.
+
+- *Design changes* go in `docs/design.md` in the same step as the code, and get called out in the step summary.
+- *Decisions made while building* (why X over Y, placeholder values, known shortcuts, things deliberately deferred) go in `docs/decisions.md`, newest first, dated.
+- *Ideas we are not building now* go in `docs/ideas.md`. Capture them there instead of building them (see scope creep above).
+
 ## Writing for the game
 
 When writing any in-game text (dialogue, UI, item descriptions):

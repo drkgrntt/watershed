@@ -296,7 +296,7 @@ Proposal: the primary verb is a *staff*, a tool first and a weapon second. Zelda
 
 - *Strike:* drive off animals, break brittle things, hit switches.
 - *Vault:* pole-vault gaps, reach ledges.
-- *Hook:* pull levers, drag crates, snag ledges, yank things toward you.
+- *Hook:* pull levers, drag crates, snag ledges, yank things toward you. It is the staff's own iron tip, not a grappling hook: reach is about a staff-length, a slight bodily extension. It mostly pulls things to you (a plank dragged across a small gap, a crate, a lever) rather than carrying you to them. Anchoring to a fixed rail or ledge to move yourself, or to slide down a sloped rail, may come later. (Whether a jump exists at all is open; vault is the staff's other way over gaps.)
 - *Brace:* block, wedge doors and gears, hold something open while you slip past.
 - *Probe:* test water depth, tap walls, poke at things you're not sure about.
 

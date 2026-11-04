@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room_shell.tscn" id="1_shell"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/world/plank.tscn" id="3_plank"]
+[ext_resource type="PackedScene" path="res://scenes/world/strike_dummy.tscn" id="4_dummy"]
+[ext_resource type="Script" path="res://scripts/gap.gd" id="5_gap"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_north"]
+size = Vector2(28, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slot"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_south"]
+size = Vector2(28, 150)
+
+[node name="HookRoom" type="Node2D"]
+
+[node name="RoomShell" parent="." instance=ExtResource("1_shell")]
+
+[node name="Chasm" type="StaticBody2D" parent="."]
+position = Vector2(320, 180)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("5_gap")
+
+[node name="NorthShape" type="CollisionShape2D" parent="Chasm"]
+position = Vector2(0, -89)
+shape = SubResource("RectangleShape2D_north")
+
+[node name="BridgeSlot" type="CollisionShape2D" parent="Chasm"]
+shape = SubResource("RectangleShape2D_slot")
+
+[node name="SouthShape" type="CollisionShape2D" parent="Chasm"]
+position = Vector2(0, 89)
+shape = SubResource("RectangleShape2D_south")
+
+[node name="Visual" type="ColorRect" parent="Chasm"]
+offset_left = -14.0
+offset_top = -164.0
+offset_right = 14.0
+offset_bottom = 164.0
+color = Color(0.03, 0.03, 0.05, 1)
+
+[node name="Plank" parent="." instance=ExtResource("3_plank")]
+position = Vector2(368, 180)
+
+[node name="StrikeDummy" parent="." instance=ExtResource("4_dummy")]
+position = Vector2(130, 260)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(150, 180)
+
+[connection signal="bridged" from="Plank" to="Chasm" method="bridge"]

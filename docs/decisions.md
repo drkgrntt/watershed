@@ -5,6 +5,10 @@ Why things are the way they are. Newest first. Design-level changes belong in `d
 ## 2026-11-04
 
 
+- *Schedule locations are plain `Vector2` positions for now.* Fast to build and test in one room. Known limitation: positions are room-specific, so they will not survive the move to a real town. Likely replacement: named markers looked up by the room. Revisit when building the town.
+- *Schedules may leave periods out.* An NPC with no entry for the current period stays where it is.
+- *NPCs snap to their scheduled spot on load, then walk on later changes.* So the world is already in the right state when a scene starts, and resting still shows people walking.
+- *NPC movement is a straight line, no pathfinding.* Test waypoints are chosen to avoid obstacles. Revisit with `NavigationAgent2D` when the town has real layout.
 - *`GameClock` emits `day_changed` before `time_of_day_changed`.* Listeners then never see a half-updated clock.
 - *Clock tick is 30 real seconds per period.* Deliberately short for testing. The real value waits until we know how long a schedule needs to feel lived-in.
 - *The `rest` key (Shift) calls `GameClock.rest()` from `player.gd`.* Temporary. Resting moves to benches, campfires and beds later. Shift is also a poor long-term binding.

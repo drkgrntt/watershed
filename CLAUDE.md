@@ -117,4 +117,4 @@ The goal is to learn Godot and prove the core feel. Placeholder art only.
 - [ ] The staff, with strike and hook
 - [ ] A dark room that needs the lantern (2D lights)
 
-After the slice: settle pixel scale and palette, then build *town plus one dungeon*.
+After the slice: (pixel scale settled: 640x360, 16px; palette is hybrid, see `docs/decisions.md`) build *town plus one dungeon*.

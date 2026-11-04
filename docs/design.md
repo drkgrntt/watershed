@@ -295,8 +295,8 @@ The other scales:
 Proposal: the primary verb is a *staff*, a tool first and a weapon second. Zelda has the sword, Metroid has the beam; this game has a walking staff that does a bit of everything.
 
 - *Strike:* drive off animals, break brittle things, hit switches.
-- *Vault:* pole-vault gaps, reach ledges.
-- *Hook:* pull levers, drag crates, snag ledges, yank things toward you. It is the staff's own iron tip, not a grappling hook: reach is about a staff-length, a slight bodily extension. It mostly pulls things to you (a plank dragged across a small gap, a crate, a lever) rather than carrying you to them. Anchoring to a fixed rail or ledge to move yourself, or to slide down a sloped rail, may come later. (Whether a jump exists at all is open; vault is the staff's other way over gaps.)
+- *Vault:* pole-vault gaps, reach ledges. It is the only way the player crosses a gap by themselves: there is no free jump. A run-up and a set distance, gained as an upgrade, and it reopens old gaps.
+- *Hook:* pull levers, drag crates, snag ledges, yank things toward you. It is the staff's own iron tip, not a grappling hook: reach is about a staff-length, a slight bodily extension. It mostly pulls things to you (a plank dragged across a small gap, a crate, a lever) rather than carrying you to them. Anchoring to a fixed rail or ledge to move yourself, or to slide down a sloped rail, may come later. (There is no free jump; vault is the staff's way of carrying you over a gap, hook moves things to you.)
 - *Brace:* block, wedge doors and gears, hold something open while you slip past.
 - *Probe:* test water depth, tap walls, poke at things you're not sure about.
 

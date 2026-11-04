@@ -7,49 +7,49 @@
 [ext_resource type="Script" path="res://scripts/gap.gd" id="5_gap"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_north"]
-size = Vector2(28, 150)
+size = Vector2(32, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_slot"]
-size = Vector2(28, 28)
+size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_south"]
-size = Vector2(28, 150)
+size = Vector2(32, 144)
 
 [node name="HookRoom" type="Node2D"]
 
 [node name="RoomShell" parent="." instance=ExtResource("1_shell")]
 
 [node name="Chasm" type="StaticBody2D" parent="."]
-position = Vector2(320, 180)
+position = Vector2(320, 160)
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("5_gap")
 
 [node name="NorthShape" type="CollisionShape2D" parent="Chasm"]
-position = Vector2(0, -89)
+position = Vector2(0, -80)
 shape = SubResource("RectangleShape2D_north")
 
 [node name="BridgeSlot" type="CollisionShape2D" parent="Chasm"]
 shape = SubResource("RectangleShape2D_slot")
 
 [node name="SouthShape" type="CollisionShape2D" parent="Chasm"]
-position = Vector2(0, 89)
+position = Vector2(0, 88)
 shape = SubResource("RectangleShape2D_south")
 
 [node name="Visual" type="ColorRect" parent="Chasm"]
-offset_left = -14.0
-offset_top = -164.0
-offset_right = 14.0
-offset_bottom = 164.0
+offset_left = -16.0
+offset_top = -144.0
+offset_right = 16.0
+offset_bottom = 160.0
 color = Color(0.03, 0.03, 0.05, 1)
 
 [node name="Plank" parent="." instance=ExtResource("3_plank")]
-position = Vector2(368, 180)
+position = Vector2(368, 160)
 
 [node name="StrikeDummy" parent="." instance=ExtResource("4_dummy")]
-position = Vector2(130, 260)
+position = Vector2(136, 264)
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(150, 180)
+position = Vector2(152, 160)
 
 [connection signal="bridged" from="Plank" to="Chasm" method="bridge"]

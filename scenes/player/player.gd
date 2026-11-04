@@ -30,7 +30,7 @@ var _facing: Vector2 = Vector2.DOWN
 # Dust only appears above this speed, so a nudge or a stop doesn't puff.
 const DUST_MIN_SPEED: float = 20.0
 # Distance from the player's centre to the facing marker.
-const MARKER_DISTANCE: float = 10.0
+const MARKER_DISTANCE: float = 12.0
 
 
 ## Temporary: resting will move to benches, campfires and beds. Until

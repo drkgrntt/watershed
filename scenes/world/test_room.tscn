@@ -16,7 +16,7 @@ size = Vector2(48, 48)
 [node name="RoomShell" parent="." instance=ExtResource("0_shell")]
 
 [node name="Crate" type="StaticBody2D" parent="."]
-position = Vector2(320, 180)
+position = Vector2(328, 168)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Crate"]
 shape = SubResource("RectangleShape2D_crate")
@@ -29,7 +29,7 @@ offset_bottom = 24.0
 color = Color(0.55, 0.38, 0.22, 1)
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector2(160, 180)
+position = Vector2(168, 168)
 
 [node name="ClockHud" parent="." instance=ExtResource("2_hud")]
 
@@ -40,7 +40,7 @@ character_id = &"test_villager"
 dialogue = ExtResource("5_dialogue")
 
 [node name="StrikeDummyA" parent="." instance=ExtResource("6_dummy")]
-position = Vector2(230, 140)
+position = Vector2(232, 136)
 
 [node name="StrikeDummyB" parent="." instance=ExtResource("6_dummy")]
-position = Vector2(420, 210)
+position = Vector2(424, 216)

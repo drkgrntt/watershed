@@ -576,6 +576,6 @@ How to decide:
 - [ ] Who is the player? Leaning young surveyor's apprentice. Still open: local or outsider, and whether they're secretly tied to both sides
 - [ ] Is there any time pressure, like a fixed number of weeks before something happens, or is the world open-ended?
 - [ ] What were the valley people actually tending or guarding?
-- [x] Art direction: lit 2D, 640x360 viewport, 16px tiles and sprites (rooms 40x21 tiles plus a 24px HUD strip). Palette: start from an existing free palette, design our own town (warm ochre) and drowned (cool teal) ramps later if wanted. Pick mid-value-heavy palettes, since lantern darkness multiplies colours.
+- [x] Art direction: lit 2D, 640x360 viewport, 16px tiles and sprites (rooms 40x21 tiles plus a 24px HUD strip). Palette: start from Endesga 32 (32 colours, a deliberately tight limit), design our own town (warm ochre) and drowned (cool teal) ramps later if wanted. Pick mid-value-heavy palettes, since lantern darkness multiplies colours.
 - [ ] Name of the town, the valley, and the game
 - [ ] How many townsfolk to really know? Leaning 10 to 15

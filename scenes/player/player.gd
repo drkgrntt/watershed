@@ -24,6 +24,7 @@ var _facing: Vector2 = Vector2.DOWN
 @onready var _lantern: Lantern = $Lantern
 @onready var _staff: Staff = $Staff
 @onready var _hook: Hook = $Hook
+@onready var _body: Sprite2D = $Body
 @onready var _facing_marker: Polygon2D = $FacingMarker
 @onready var _dust: CPUParticles2D = $DustPuffs
 
@@ -31,6 +32,12 @@ var _facing: Vector2 = Vector2.DOWN
 const DUST_MIN_SPEED: float = 20.0
 # Distance from the player's centre to the facing marker.
 const MARKER_DISTANCE: float = 12.0
+# How fast the walking hop cycles per pixel of speed. Pure feel.
+const HOP_RATE: float = 0.2
+
+# Advances only while moving, so the hop pauses mid-stride on stopping
+# rather than snapping, and restarts from the same point.
+var _hop_time: float = 0.0
 
 
 ## Temporary: resting will move to benches, campfires and beds. Until
@@ -61,15 +68,29 @@ func _physics_process(delta: float) -> void:
 	var rate: float = acceleration if direction != Vector2.ZERO else deceleration
 	velocity = velocity.move_toward(direction * speed, rate * delta)
 	move_and_slide()
-	_update_feedback(using_staff)
+	_update_feedback(using_staff, delta)
 
 
-# Shape-only stand-ins for animation: a marker showing facing, and dust
-# while moving at pace.
-func _update_feedback(using_staff: bool) -> void:
+# Stand-ins for animation: the sprite flips to face left or right (it has
+# no up or down frames, so the marker carries the facing there), hops while
+# walking, and dust kicks up at pace.
+func _update_feedback(using_staff: bool, delta: float) -> void:
+	if _facing.x != 0.0:
+		_body.flip_h = _facing.x < 0.0
+	_update_hop(delta)
 	_facing_marker.position = _facing * MARKER_DISTANCE
 	_facing_marker.rotation = _facing.angle()
 	_dust.emitting = not using_staff and velocity.length() > DUST_MIN_SPEED
+
+
+# One pixel up on alternating half-cycles, never a fraction of a pixel.
+func _update_hop(delta: float) -> void:
+	var speed: float = velocity.length()
+	if speed < DUST_MIN_SPEED:
+		_body.position.y = 0.0
+		return
+	_hop_time += delta * speed * HOP_RATE
+	_body.position.y = -1.0 if sin(_hop_time) > 0.0 else 0.0
 
 
 func _is_using_staff() -> bool:

@@ -14,6 +14,10 @@ config/name="Watershed"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameClock="*res://autoload/game_clock.gd"
+
 [display]
 
 window/size/viewport_width=640

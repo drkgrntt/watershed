@@ -6,22 +6,22 @@
 [sub_resource type="Resource" id="Resource_morning"]
 script = ExtResource("2_entry")
 time_of_day = 0
-location = Vector2(500, 80)
+location = Vector2(504, 88)
 
 [sub_resource type="Resource" id="Resource_afternoon"]
 script = ExtResource("2_entry")
 time_of_day = 1
-location = Vector2(500, 280)
+location = Vector2(504, 280)
 
 [sub_resource type="Resource" id="Resource_evening"]
 script = ExtResource("2_entry")
 time_of_day = 2
-location = Vector2(140, 280)
+location = Vector2(136, 280)
 
 [sub_resource type="Resource" id="Resource_night"]
 script = ExtResource("2_entry")
 time_of_day = 3
-location = Vector2(140, 80)
+location = Vector2(136, 88)
 
 [resource]
 script = ExtResource("1_schedule")

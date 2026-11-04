@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/player/staff.gd" id="1_staff"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
-size = Vector2(24, 16)
+size = Vector2(16, 16)
 
 [node name="Staff" type="Area2D"]
 collision_layer = 0
@@ -14,11 +14,11 @@ script = ExtResource("1_staff")
 shape = SubResource("RectangleShape2D_hitbox")
 
 [node name="Pivot" type="Node2D" parent="."]
-position = Vector2(-18, 0)
+position = Vector2(-14, 0)
 
 [node name="Pole" type="ColorRect" parent="Pivot"]
 offset_left = 6.0
 offset_top = -2.0
-offset_right = 30.0
-offset_bottom = 2.0
+offset_right = 22.0
+offset_bottom = 1.0
 color = Color(0.8, 0.65, 0.4, 1)

@@ -9,15 +9,18 @@ extends CharacterBody2D
 @export var flash_color: Color = Color.WHITE
 @export var flash_time: float = 0.12
 
-var _base_color: Color
 var _tween: Tween
+# The flash is a shader on the sprite. The material is local to each
+# dummy (set in the scene), so flashing one doesn't flash them all.
+var _material: ShaderMaterial
 
-@onready var _body: ColorRect = $Body
+@onready var _body: Sprite2D = $Body
 @onready var _hurtbox: Hurtbox = $Hurtbox
 
 
 func _ready() -> void:
-	_base_color = _body.color
+	_material = _body.material as ShaderMaterial
+	_material.set_shader_parameter("flash_color", flash_color)
 	_hurtbox.struck.connect(_on_struck)
 
 
@@ -34,6 +37,9 @@ func _on_struck(direction: Vector2, force: float) -> void:
 func _flash() -> void:
 	if _tween:
 		_tween.kill()
-	_body.color = flash_color
 	_tween = create_tween()
-	_tween.tween_property(_body, "color", _base_color, flash_time)
+	_tween.tween_method(_set_flash, 1.0, 0.0, flash_time)
+
+
+func _set_flash(amount: float) -> void:
+	_material.set_shader_parameter("flash_amount", amount)

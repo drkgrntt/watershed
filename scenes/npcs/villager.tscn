@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scenes/npcs/villager.gd" id="1_villager"]
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="2_interactable"]
+
+[ext_resource type="Texture2D" path="res://assets/art/kenney_tiny_dungeon/tilemap_endesga.png" id="3_sheet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(12, 12)
@@ -13,12 +15,10 @@ radius = 10.0
 motion_mode = 1
 script = ExtResource("1_villager")
 
-[node name="Body" type="ColorRect" parent="."]
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-color = Color(0.35, 0.55, 0.8, 1)
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("3_sheet")
+region_enabled = true
+region_rect = Rect2(48, 128, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_body")

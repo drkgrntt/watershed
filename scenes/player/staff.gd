@@ -14,7 +14,7 @@ enum State { IDLE, WINDUP, ACTIVE, RECOVERY }
 @export var active_time: float = 0.10
 @export var recovery_time: float = 0.12
 ## Distance from the player's centre to the centre of the hitbox.
-@export var reach: float = 18.0
+@export var reach: float = 14.0
 ## Speed handed to whatever is struck. How far it flies depends on that
 ## thing's own friction.
 @export var knockback: float = 220.0

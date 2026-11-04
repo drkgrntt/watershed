@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/world/room_shell.tscn" id="0_shell"]
+
+[ext_resource type="Texture2D" path="res://assets/art/stand_in/crate.png" id="9_crate"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_crate_a"]
 size = Vector2(48, 48)
@@ -29,12 +31,14 @@ position = Vector2(296, 104)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CrateA"]
 shape = SubResource("RectangleShape2D_crate_a")
 
-[node name="Visual" type="ColorRect" parent="CrateA"]
+[node name="Visual" type="TextureRect" parent="CrateA"]
 offset_left = -24.0
 offset_top = -24.0
 offset_right = 24.0
 offset_bottom = 24.0
-color = Color(0.55, 0.38, 0.22, 1)
+texture = ExtResource("9_crate")
+expand_mode = 1
+stretch_mode = 1
 
 [node name="CrateB" type="StaticBody2D" parent="."]
 position = Vector2(424, 256)
@@ -42,12 +46,14 @@ position = Vector2(424, 256)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CrateB"]
 shape = SubResource("RectangleShape2D_crate_b")
 
-[node name="Visual" type="ColorRect" parent="CrateB"]
+[node name="Visual" type="TextureRect" parent="CrateB"]
 offset_left = -24.0
 offset_top = -16.0
 offset_right = 24.0
 offset_bottom = 16.0
-color = Color(0.55, 0.38, 0.22, 1)
+texture = ExtResource("9_crate")
+expand_mode = 1
+stretch_mode = 1
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector2(88, 168)

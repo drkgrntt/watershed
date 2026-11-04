@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/clock_hud.tscn" id="2_hud"]
@@ -7,6 +7,8 @@
 [ext_resource type="Resource" path="res://data/dialogue/test_villager.tres" id="5_dialogue"]
 [ext_resource type="PackedScene" path="res://scenes/world/strike_dummy.tscn" id="6_dummy"]
 [ext_resource type="PackedScene" path="res://scenes/world/room_shell.tscn" id="0_shell"]
+
+[ext_resource type="Texture2D" path="res://assets/art/stand_in/crate.png" id="9_crate"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
 size = Vector2(48, 48)
@@ -21,12 +23,14 @@ position = Vector2(328, 168)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Crate"]
 shape = SubResource("RectangleShape2D_crate")
 
-[node name="Visual" type="ColorRect" parent="Crate"]
+[node name="Visual" type="TextureRect" parent="Crate"]
 offset_left = -24.0
 offset_top = -24.0
 offset_right = 24.0
 offset_bottom = 24.0
-color = Color(0.55, 0.38, 0.22, 1)
+texture = ExtResource("9_crate")
+expand_mode = 1
+stretch_mode = 1
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector2(168, 168)

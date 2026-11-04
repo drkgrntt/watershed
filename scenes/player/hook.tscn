@@ -8,5 +8,5 @@ script = ExtResource("1_hook")
 [node name="Pole" type="Line2D" parent="."]
 visible = false
 points = PackedVector2Array(0, 0, 0, 0)
-width = 4.0
+width = 3.0
 default_color = Color(0.8, 0.65, 0.4, 1)

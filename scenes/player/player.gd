@@ -13,6 +13,7 @@ extends CharacterBody2D
 @export var deceleration: float = 1100.0
 
 @onready var _interact_sensor: Area2D = $InteractSensor
+@onready var _lantern: Lantern = $Lantern
 
 
 ## Temporary: resting will move to benches, campfires and beds. Until
@@ -20,6 +21,10 @@ extends CharacterBody2D
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("rest"):
 		GameClock.rest()
+	elif event.is_action_pressed("tool"):
+		# The lantern is the only tool so far. A selected-tool slot comes
+		# with the sling.
+		_lantern.toggle()
 	elif event.is_action_pressed("interact") and _try_interact():
 		# Stop the same press from also reaching the dialogue box.
 		get_viewport().set_input_as_handled()

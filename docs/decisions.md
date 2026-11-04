@@ -4,6 +4,12 @@ Why things are the way they are. Newest first. Design-level changes belong in `d
 
 ## 2026-11-04
 
+- *The lantern toggles on `tool` (K) and starts off.* The dark room is seen dark first, then solved with the key. `starts_on` is exported if that confuses testers. When the sling arrives, `tool` needs a selected-tool slot; for now it calls the lantern directly.
+- *The lantern is a child of the player, with a soft fade (0.15s).* The fade is an exported value. A hard cut felt wrong on paper; tune by eye.
+- *Light has no shadows yet.* Walls do not block light until they get `LightOccluder2D` nodes. See `ideas.md`.
+- *Darkness is a `CanvasModulate` in the room, not part of the lantern.* Rooms decide how dark they are. The lantern in `test_room` has a faint effect and is harmless there.
+- *`dark_room.tscn` is run on its own with F6.* No door or scene change between rooms yet; that is its own system and was not asked for.
+
 - *The whole game pauses while dialogue is open.* `DialogueBox` sets `get_tree().paused`, so the day clock and NPCs stop mid-conversation. Talking never costs schedule time. The future `pause` menu will also use tree pausing and must coexist with this.
 - *`DialogueBox` is an autoload scene.* Any NPC, sign or door can call `DialogueBox.show_lines(...)` with no wiring through the room.
 - *Interaction is player-driven.* The player owns a sensor `Area2D` (mask: "interactable" layer) and interacts with the nearest `Interactable` in reach. Things being interacted with only emit `interacted` and decide for themselves what happens.

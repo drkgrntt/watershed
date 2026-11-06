@@ -1,0 +1,81 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/interior_shell.tscn" id="1_shell"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/clock_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="4_door"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="5_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/villager.tscn" id="6_villager"]
+[ext_resource type="Resource" path="res://data/dialogue/amos_cobb.tres" id="7_dialogue"]
+[ext_resource type="Resource" path="res://data/schedules/amos_cobb.tres" id="8_schedule"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bed"]
+size = Vector2(24, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_desk"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
+size = Vector2(32, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smalldesk"]
+size = Vector2(40, 16)
+
+[node name="InnRoomAmos" type="Node2D"]
+
+[node name="InteriorShell" parent="." instance=ExtResource("1_shell")]
+size_tiles = Vector2i(12, 8)
+
+[node name="Bed" type="StaticBody2D" parent="."]
+position = Vector2(36, 44)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed"]
+shape = SubResource("RectangleShape2D_bed")
+
+[node name="Visual" type="ColorRect" parent="Bed"]
+offset_left = -12.0
+offset_top = -20.0
+offset_right = 12.0
+offset_bottom = 20.0
+color = Color(0.07, 0.31, 0.54, 1)
+
+[node name="Desk" type="StaticBody2D" parent="."]
+position = Vector2(150, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Desk"]
+shape = SubResource("RectangleShape2D_smalldesk")
+
+[node name="Visual" type="ColorRect" parent="Desk"]
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+color = Color(0.45, 0.24, 0.22, 1)
+
+[node name="Doormat" type="ColorRect" parent="."]
+offset_left = 80
+offset_top = 96
+offset_right = 112
+offset_bottom = 112
+color = Color(0.35, 0.22, 0.2, 1)
+
+[node name="ExitDoor" parent="." instance=ExtResource("4_door")]
+position = Vector2(96, 104)
+destination = "res://scenes/world/inn.tscn"
+arrival_id = &"room_b"
+
+[node name="Entrance" type="Marker2D" parent="."]
+position = Vector2(96, 80)
+script = ExtResource("5_spawn")
+id = &"entrance"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(96, 80)
+
+[node name="ClockHud" parent="." instance=ExtResource("3_hud")]
+
+[node name="AmosCobb" parent="." instance=ExtResource("6_villager")]
+position = Vector2(120, 72)
+schedule = ExtResource("8_schedule")
+character_id = &"amos_cobb"
+dialogue = ExtResource("7_dialogue")

@@ -42,6 +42,12 @@ var _hop_time: float = 0.0
 # Floats over whatever _try_interact would act on right now.
 var _prompt: InteractPrompt = InteractPrompt.new()
 
+# What the player is riding (an ore cart), if anything. While riding, the
+# vehicle decides where the player is; the player just goes along.
+var _mount: Node2D
+var _walk_layer: int = 0
+var _walk_mask: int = 0
+
 
 func _ready() -> void:
 	# The camera finds its target by group, so nothing has to be wired up.
@@ -65,7 +71,35 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## Climbs onto `vehicle` and stays on it until dismount(). No collision
+## while riding, so a cart can carry the player over a gap and the cart
+## doesn't bump its own rider.
+func mount(vehicle: Node2D) -> void:
+	_mount = vehicle
+	_walk_layer = collision_layer
+	_walk_mask = collision_mask
+	collision_layer = 0
+	collision_mask = 0
+	velocity = Vector2.ZERO
+
+
+## Gets off at `spot` and walks again.
+func dismount(spot: Vector2) -> void:
+	_mount = null
+	global_position = spot
+	collision_layer = _walk_layer
+	collision_mask = _walk_mask
+
+
+func is_riding() -> bool:
+	return _mount != null
+
+
 func _physics_process(delta: float) -> void:
+	if _mount != null:
+		global_position = _mount.global_position
+		_prompt.set_target(_nearest_interactable())
+		return
 	var direction: Vector2 = Input.get_vector(
 		"move_left", "move_right", "move_up", "move_down"
 	)

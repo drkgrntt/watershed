@@ -25,16 +25,26 @@ extends CharacterBody2D
 ## Top speed after strikes. Pushing alone never exceeds `max_speed`, but a
 ## cart already faster than that from a strike is not slowed by pushing.
 @export var strike_max_speed: float = 230.0
+## While riding: how fast the cart speeds up under the rider's own
+## push (pixels/sec squared), and the top speed that gets it to.
+@export var ride_acceleration: float = 200.0
+@export var ride_max_speed: float = 90.0
 ## The line the cart runs on. Only the axis matters (RIGHT and LEFT are
 ## the same rail).
 @export var axis: Vector2 = Vector2.RIGHT
 
+## Emitted when the player climbs on, and when they climb off.
+signal rider_boarded
+signal rider_left
+
 var _player: CharacterBody2D
+var _rider: Player
 
 
 func _ready() -> void:
 	_lock_axis(axis)
 	_add_hurtbox()
+	_add_interactable()
 
 
 func speed() -> float:
@@ -56,11 +66,13 @@ func redirect(direction: Vector2) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var push: Vector2 = _push_direction()
+	var push: Vector2 = _ride_direction() if _rider != null else _push_direction()
 	if push != Vector2.ZERO:
-		# Never pull a struck, faster-than-max cart back down to max_speed.
-		var limit: float = maxf(max_speed, velocity.length())
-		velocity += push * push_acceleration * delta
+		var top: float = ride_max_speed if _rider != null else max_speed
+		var rate: float = ride_acceleration if _rider != null else push_acceleration
+		# Never pull a struck, faster-than-top cart back down to top speed.
+		var limit: float = maxf(top, velocity.length())
+		velocity += push * rate * delta
 		velocity = velocity.limit_length(limit)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, roll_friction * delta)
@@ -110,6 +122,70 @@ func _on_struck(direction: Vector2, _force: float) -> void:
 		return
 	velocity += axis * signf(along) * strike_speed_gain
 	velocity = velocity.limit_length(strike_max_speed)
+
+
+# A rider steers by leaning along the rail: the move keys, along the axis.
+func _ride_direction() -> Vector2:
+	var lean: float = Input.get_vector(
+		"move_left", "move_right", "move_up", "move_down"
+	).dot(axis)
+	if absf(lean) < 0.5:
+		return Vector2.ZERO
+	return axis * signf(lean)
+
+
+func _add_interactable() -> void:
+	var interactable: Interactable = Interactable.new()
+	interactable.collision_layer = 2
+	interactable.collision_mask = 0
+	var shape: CollisionShape2D = CollisionShape2D.new()
+	var rect: RectangleShape2D = RectangleShape2D.new()
+	rect.size = Vector2(24, 24)
+	shape.shape = rect
+	interactable.add_child(shape)
+	add_child(interactable)
+	interactable.interacted.connect(_on_interacted)
+
+
+func _on_interacted() -> void:
+	if _rider == null:
+		_board()
+	else:
+		_leave()
+
+
+func _board() -> void:
+	var player: Player = get_tree().get_first_node_in_group("player") as Player
+	if player == null:
+		return
+	_rider = player
+	player.mount(self)
+	rider_boarded.emit()
+
+
+# Steps off to the nearest free spot beside or along the rail. If every
+# spot is wall or gap (mid-chasm), the rider stays on: you can't get off
+# over the drop.
+func _leave() -> void:
+	var side: Vector2 = axis.orthogonal() * 20.0
+	for offset: Vector2 in [side, -side, axis * 20.0, -axis * 20.0]:
+		if _spot_is_free(global_position + offset):
+			_rider.dismount(global_position + offset)
+			_rider = null
+			rider_left.emit()
+			return
+
+
+func _spot_is_free(spot: Vector2) -> bool:
+	var query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
+	var rect: RectangleShape2D = RectangleShape2D.new()
+	rect.size = Vector2(12, 12)
+	query.shape = rect
+	query.transform = Transform2D(0.0, spot)
+	# World (1) and gap (8): somewhere to stand means neither is there.
+	query.collision_mask = 1 | 8
+	query.exclude = [get_rid(), _rider.get_rid()]
+	return get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
 func _lock_axis(direction: Vector2) -> void:

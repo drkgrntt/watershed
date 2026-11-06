@@ -1,0 +1,111 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room_shell.tscn" id="1_shell"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/world/mine/rail_cart.tscn" id="3_cart"]
+[ext_resource type="PackedScene" path="res://scenes/world/mine/pressure_plate.tscn" id="4_plate"]
+[ext_resource type="PackedScene" path="res://scenes/world/mine/mine_gate.tscn" id="5_gate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
+size = Vector2(16, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
+size = Vector2(16, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_buffer"]
+size = Vector2(8, 20)
+
+[node name="UpperWorkingsPlate" type="Node2D"]
+
+[node name="RoomShell" parent="." instance=ExtResource("1_shell")]
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 624.0
+offset_bottom = 320.0
+color = Color(0.2, 0.17, 0.16, 1)
+
+[node name="BeyondMarker" type="ColorRect" parent="."]
+offset_left = 500.0
+offset_top = 120.0
+offset_right = 600.0
+offset_bottom = 200.0
+color = Color(0.13, 0.11, 0.11, 1)
+
+[node name="BeyondLabel" type="Label" parent="."]
+offset_left = 480.0
+offset_top = 206.0
+offset_right = 620.0
+offset_bottom = 229.0
+text = "(beyond the gate)"
+
+[node name="Rail" type="ColorRect" parent="."]
+offset_left = 64.0
+offset_top = 157.0
+offset_right = 308.0
+offset_bottom = 163.0
+color = Color(0.38, 0.32, 0.27, 1)
+
+[node name="Wall" type="StaticBody2D" parent="."]
+
+[node name="TopShape" type="CollisionShape2D" parent="Wall"]
+position = Vector2(440, 80)
+shape = SubResource("RectangleShape2D_wall_top")
+
+[node name="BottomShape" type="CollisionShape2D" parent="Wall"]
+position = Vector2(440, 248)
+shape = SubResource("RectangleShape2D_wall_bottom")
+
+[node name="TopVisual" type="ColorRect" parent="Wall"]
+offset_left = 432.0
+offset_top = 16.0
+offset_right = 448.0
+offset_bottom = 144.0
+color = Color(0.3, 0.27, 0.27, 1)
+
+[node name="BottomVisual" type="ColorRect" parent="Wall"]
+offset_left = 432.0
+offset_top = 176.0
+offset_right = 448.0
+offset_bottom = 320.0
+color = Color(0.3, 0.27, 0.27, 1)
+
+[node name="Buffers" type="StaticBody2D" parent="."]
+
+[node name="LeftBuffer" type="CollisionShape2D" parent="Buffers"]
+position = Vector2(60, 160)
+shape = SubResource("RectangleShape2D_buffer")
+
+[node name="PlateBuffer" type="CollisionShape2D" parent="Buffers"]
+position = Vector2(312, 160)
+shape = SubResource("RectangleShape2D_buffer")
+
+[node name="LeftVisual" type="ColorRect" parent="Buffers"]
+offset_left = 56.0
+offset_top = 150.0
+offset_right = 64.0
+offset_bottom = 170.0
+color = Color(0.55, 0.2, 0.2, 1)
+
+[node name="PlateVisual" type="ColorRect" parent="Buffers"]
+offset_left = 308.0
+offset_top = 150.0
+offset_right = 316.0
+offset_bottom = 170.0
+color = Color(0.55, 0.2, 0.2, 1)
+
+[node name="PressurePlate" parent="." instance=ExtResource("4_plate")]
+position = Vector2(301, 160)
+
+[node name="Gate" parent="." instance=ExtResource("5_gate")]
+position = Vector2(440, 160)
+
+[node name="RailCart" parent="." instance=ExtResource("3_cart")]
+position = Vector2(130, 160)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(90, 110)
+
+[connection signal="pressed" from="PressurePlate" to="Gate" method="open"]
+[connection signal="released" from="PressurePlate" to="Gate" method="close"]

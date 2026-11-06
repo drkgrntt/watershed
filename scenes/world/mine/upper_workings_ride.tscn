@@ -1,0 +1,91 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room_shell.tscn" id="1_shell"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/world/mine/rail_cart.tscn" id="3_cart"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chasm"]
+size = Vector2(64, 304)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_buffer_left"]
+size = Vector2(8, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_buffer_right"]
+size = Vector2(8, 20)
+
+[node name="UpperWorkingsRide" type="Node2D"]
+
+[node name="RoomShell" parent="." instance=ExtResource("1_shell")]
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 624.0
+offset_bottom = 320.0
+color = Color(0.2, 0.17, 0.16, 1)
+
+[node name="Chasm" type="StaticBody2D" parent="."]
+position = Vector2(320, 168)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chasm"]
+shape = SubResource("RectangleShape2D_chasm")
+
+[node name="Visual" type="ColorRect" parent="Chasm"]
+offset_left = -32.0
+offset_top = -152.0
+offset_right = 32.0
+offset_bottom = 152.0
+color = Color(0.03, 0.03, 0.05, 1)
+
+[node name="Rail" type="ColorRect" parent="."]
+offset_left = 64.0
+offset_top = 157.0
+offset_right = 576.0
+offset_bottom = 163.0
+color = Color(0.38, 0.32, 0.27, 1)
+
+[node name="Buffers" type="StaticBody2D" parent="."]
+
+[node name="LeftBuffer" type="CollisionShape2D" parent="Buffers"]
+position = Vector2(60, 160)
+shape = SubResource("RectangleShape2D_buffer_left")
+
+[node name="RightBuffer" type="CollisionShape2D" parent="Buffers"]
+position = Vector2(580, 160)
+shape = SubResource("RectangleShape2D_buffer_right")
+
+[node name="LeftVisual" type="ColorRect" parent="Buffers"]
+offset_left = 56.0
+offset_top = 150.0
+offset_right = 64.0
+offset_bottom = 170.0
+color = Color(0.55, 0.2, 0.2, 1)
+
+[node name="RightVisual" type="ColorRect" parent="Buffers"]
+offset_left = 576.0
+offset_top = 150.0
+offset_right = 584.0
+offset_bottom = 170.0
+color = Color(0.55, 0.2, 0.2, 1)
+
+[node name="FarSide" type="ColorRect" parent="."]
+offset_left = 460.0
+offset_top = 230.0
+offset_right = 540.0
+offset_bottom = 290.0
+color = Color(0.13, 0.11, 0.11, 1)
+
+[node name="FarSideLabel" type="Label" parent="."]
+offset_left = 440.0
+offset_top = 296.0
+offset_right = 620.0
+offset_bottom = 319.0
+text = "(far side)"
+
+[node name="RailCart" parent="." instance=ExtResource("3_cart")]
+position = Vector2(200, 160)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(150, 110)

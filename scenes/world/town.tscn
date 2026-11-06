@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="Script" uid="uid://cv23g50quy7bv" path="res://scenes/world/world_camera.gd" id="3_camera"]
 [ext_resource type="PackedScene" path="res://scenes/ui/clock_hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/villager.tscn" id="5_villager"]
+[ext_resource type="Resource" path="res://data/schedules/street_walker.tres" id="6_schedule"]
+[ext_resource type="Resource" path="res://data/dialogue/test_villager.tres" id="7_dialogue"]
 
 [node name="Town" type="Node2D" unique_id=1578479737]
 y_sort_enabled = true
@@ -25,6 +28,12 @@ tile_set = ExtResource("1_tiles")
 
 [node name="Player" parent="." unique_id=323215180 instance=ExtResource("2_player")]
 position = Vector2(328, 168)
+
+[node name="Villager" parent="." instance=ExtResource("5_villager")]
+position = Vector2(968, 200)
+schedule = ExtResource("6_schedule")
+character_id = &"test_villager"
+dialogue = ExtResource("7_dialogue")
 
 [node name="WorldCamera" type="Camera2D" parent="." unique_id=272140126]
 script = ExtResource("3_camera")

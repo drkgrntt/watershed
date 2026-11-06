@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/villager.tscn" id="6_villager"]
 [ext_resource type="Resource" path="res://data/dialogue/amos_cobb.tres" id="7_dialogue"]
 
-[node name="SurveyorOffice" type="Node2D"]
+[node name="Inn" type="Node2D"]
 
 [node name="InteriorShell" parent="." instance=ExtResource("1_shell")]
 size_tiles = Vector2i(16, 10)
@@ -23,7 +23,7 @@ color = Color(0.35, 0.22, 0.2, 1)
 [node name="ExitDoor" parent="." instance=ExtResource("4_door")]
 position = Vector2(128, 136)
 destination = "res://scenes/world/town.tscn"
-arrival_id = &"office_door"
+arrival_id = &"inn_door"
 
 [node name="Entrance" type="Marker2D" parent="."]
 position = Vector2(128, 112)

@@ -160,7 +160,7 @@ Names are everyday or period forms of biblical names whose stories match the cha
 
 Four acts separated by three reservoir drops. The beats always happen; *how* they happen depends on who trusts you. Every ending is a win for the player character, with the cost sitting quietly at the edge of the frame for whoever notices.
 
-*Prologue: Arrival.* You and Amos Cobb arrive to survey the valley for "a new project." You come in from the dry edge: bare dirt, a well that has run dry, a few weathered houses. Walk on and the green begins, first as one lawn kept greener than all the rest, then gardens, a busy well, kids and washing. The town is charming, and it is clearly kept alive by something, and you see where its edge is before you see the middle. The town is polite and wary. This is basically the first slice.
+*Prologue: Arrival.* You and Amos Cobb arrive to survey the valley for "a new project." You come in from the dry edge: bare dirt, a well that has run dry, a few weathered houses, one of them an inn where you and Amos are staying. Walk on and the green begins, first as one lawn kept greener than all the rest, then gardens, a busy well, kids and washing. The town is charming, and it is clearly kept alive by something, and you see where its edge is before you see the middle. The town is polite and wary. This is basically the first slice.
 
 *Act 1: The Surface.* Learn the town and its schedules, survey the near valley, first glimpse the valley people. First dungeon, probably the mine. The act ends with a sluice gate sabotaged at night, and the town blames the valley. *First drop:* the drowned settlement's rooftops break the surface.
 
@@ -389,6 +389,7 @@ south:                  [fields]      [reservoir     [reservoir]
 - *South is water.* Fields, then the reservoir shore and the reservoir itself. From the shore and dock the steeple tip shows above the water.
 - *One loop.* The dam road comes back down to the church, a shortcut to open once you have walked it from the far side.
 - *Screens are open to each other.* Trees close only the outer edge of the map. Between two screens the ground just continues, so the town reads as one place; gating comes from things in the world (water, fences, gates, the dam), not tree walls.
+- *The inn is on the arrival screen.* You and Amos are outsiders, so you stay at the inn, not an office: Amos keeps his maps there, Mr. Lott will stay there later, and a bed upstairs is the natural first real place to rest. The innkeeper, when added, is a background townsperson.
 - *Interiors are separate scenes* behind doors and do not count toward the screen total. They are house-sized (see `InteriorShell`).
 - *Space is kept for growth:* the corners (3, -1) and (0, 1) are empty on purpose, and the dam itself could sit past the dam road.
 

@@ -40,15 +40,15 @@ schedule = ExtResource("6_schedule")
 character_id = &"test_villager"
 dialogue = ExtResource("7_dialogue")
 
-[node name="OfficeDoor" parent="." unique_id=375856653 instance=ExtResource("8_door")]
+[node name="InnDoor" parent="." unique_id=375856653 instance=ExtResource("8_door")]
 position = Vector2(120, 112)
-destination = "res://scenes/world/surveyor_office.tscn"
+destination = "res://scenes/world/inn.tscn"
 arrival_id = &"entrance"
 
-[node name="OfficeDoorSpawn" type="Marker2D" parent="." unique_id=42917189]
+[node name="InnDoorSpawn" type="Marker2D" parent="." unique_id=42917189]
 position = Vector2(120, 136)
 script = ExtResource("9_spawn")
-id = &"office_door"
+id = &"inn_door"
 
 [node name="LedgerDoor" parent="." unique_id=1548084949 instance=ExtResource("8_door")]
 position = Vector2(904, -240)
@@ -86,9 +86,9 @@ position = Vector2(1608, 144)
 script = ExtResource("9_spawn")
 id = &"church_door"
 
-[node name="SignSurveyor" parent="." instance=ExtResource("12_sign")]
+[node name="SignInn" parent="." instance=ExtResource("12_sign")]
 position = Vector2(88, 168)
-text = "Surveyor"
+text = "Inn"
 draw_sprite = false
 
 [node name="SignSquare" parent="." instance=ExtResource("12_sign")]

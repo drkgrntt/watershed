@@ -9,6 +9,7 @@ Sources:
   0  Tiny Town sheet (12 x 11 tiles, no gaps)
   1  Water sheet (5 x 6 tiles, no gaps, last row's first two tiles are empty)
   2  Tiny Town, drought version (same layout as 0; see make_dry_sheet.py)
+  3  Church extras: spire, belfry, tower base, gravestones (3 x 2; see make_church_tiles.py)
 """
 import os
 
@@ -65,17 +66,20 @@ def source(sid: str, cols: int, rows: int, solid, skip=(), sort_origin=None) -> 
 
 def main() -> None:
     text = "\n".join([
-        '[gd_resource type="TileSet" load_steps=7 format=3]',
+        '[gd_resource type="TileSet" load_steps=8 format=3]',
         "",
         '[ext_resource type="Texture2D" path="res://assets/art/kenney_tiny_town/tilemap_endesga.png" id="town_tex"]',
         '[ext_resource type="Texture2D" path="res://assets/art/kenney_roguelike_water/water_endesga.png" id="water_tex"]',
         '[ext_resource type="Texture2D" path="res://assets/art/kenney_tiny_town/tilemap_dry.png" id="dry_tex"]',
+        '[ext_resource type="Texture2D" path="res://assets/art/stand_in/church_tiles.png" id="church_tex"]',
         "",
         source("town", 12, 11, town_solid, sort_origin=town_sort_origin),
         "",
         source("water", 5, 6, water_solid, skip=((0, 5), (1, 5))),
         "",
         source("dry", 12, 11, town_solid, sort_origin=town_sort_origin),
+        "",
+        source("church", 3, 2, lambda c, r: True, skip=((2, 1),)),
         "",
         "[resource]",
         "tile_size = Vector2i(16, 16)",
@@ -84,6 +88,7 @@ def main() -> None:
         'sources/0 = SubResource("TileSetAtlasSource_town")',
         'sources/1 = SubResource("TileSetAtlasSource_water")',
         'sources/2 = SubResource("TileSetAtlasSource_dry")',
+        'sources/3 = SubResource("TileSetAtlasSource_church")',
         "",
     ])
     with open(OUT, "w") as f:

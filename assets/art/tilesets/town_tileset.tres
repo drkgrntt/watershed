@@ -1,5 +1,6 @@
-[gd_resource type="TileSet" format=3 uid="uid://dvoc216wuxhnn"]
+[gd_resource type="TileSet" format=3 uid="uid://b5bj6weyvss1h"]
 
+[ext_resource type="Texture2D" uid="uid://cnsla72gjfd6y" path="res://assets/art/stand_in/church_tiles.png" id="church_tex"]
 [ext_resource type="Texture2D" uid="uid://demvcbvu4at4v" path="res://assets/art/kenney_tiny_town/tilemap_dry.png" id="dry_tex"]
 [ext_resource type="Texture2D" uid="uid://wfjmqv4p6nb" path="res://assets/art/kenney_tiny_town/tilemap_endesga.png" id="town_tex"]
 [ext_resource type="Texture2D" uid="uid://loa6b3ockx10" path="res://assets/art/kenney_roguelike_water/water_endesga.png" id="water_tex"]
@@ -521,9 +522,23 @@ texture = ExtResource("dry_tex")
 11:10/0 = 0
 11:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_church"]
+texture = ExtResource("church_tex")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
 [resource]
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_town")
 sources/1 = SubResource("TileSetAtlasSource_water")
 sources/2 = SubResource("TileSetAtlasSource_dry")
+sources/3 = SubResource("TileSetAtlasSource_church")

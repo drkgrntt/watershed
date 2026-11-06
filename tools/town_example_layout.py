@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pnglib  # noqa: E402
 
 W, H = 40, 21
-GREEN, WATER, DRY = 0, 1, 2   # tile sources: lush town sheet, water, drought town sheet
+GREEN, WATER, DRY, CHURCH = 0, 1, 2, 3   # tile sources: lush town sheet, water, drought town sheet
 
 GRASS, TUFT = (0, 0), (1, 0)
 DIRT_TOP, DIRT_MID, DIRT_BOT = (1, 1), (1, 2), (1, 3)
@@ -35,7 +35,7 @@ water: dict = {}
 
 
 def put(layer: dict, x: int, y: int, src: int, tile: tuple) -> None:
-    if 0 <= x < W * 2 and 0 <= y < H:
+    if 0 <= x < W * 4 and 0 <= y < H:
         layer[(x, y)] = (src, tile[0], tile[1])
 
 
@@ -180,12 +180,101 @@ def build_center() -> tuple:
         tree = TREE_TALL_ORANGE if x % 5 == 2 else TREE_TALL
         for y, tile in ((0, tree[0]), (1, tree[1]), (19, tree[0]), (20, tree[1])):
             put(p, x, y, src(x, y), tile)
-    for y in range(2, 19):
-        put(p, 79, y, DRY, TREE_SMALL)
     for x, y in ((42, 8), (51, 9), (72, 9), (75, 15), (42, 16), (70, 18), (58, 17)):
         put(p, x, y, src(x, y), TREE_SMALL)
     for x, y in ((74, 8), (57, 15), (68, 15)):
         put(p, x, y, src(x, y), BUSH)
+    water_sources = WATER_SOURCES
+    return g, p, w
+
+
+# --- Screen 3: the church and the bakery, columns 80 to 119 ---------------
+CHURCH_SOURCES = (
+    (100.0, 8.0, 10.0),  # the church garden, kept green on purpose
+    (85.0, 9.0, 5.0),    # a little green by the bakery, from the main well
+)
+
+
+def wide_house(x: int, y: int, width: int, layer: dict, red: bool = False) -> None:
+    """A house `width` tiles wide (odd, 3 or more) with the door in the middle.
+    Same tiles as house(), with the roof and wall middles repeated."""
+    c = 4 if red else 0
+    mid = width // 2
+    for dx in range(width):
+        left, right = dx == 0, dx == width - 1
+        roof = (c, 4) if left else (c + 2, 4) if right else (c + 1, 4)
+        row2 = (c, 5) if left else (c + 2, 5) if right else ((3 + (4 if red else 0), 5) if dx == mid else (c + 1, 5))
+        wall = (c, 7) if dx % 2 == 0 and dx != mid else (c + 1, 7) if dx == mid else (c, 6)
+        put(layer, x + dx, y, GREEN, roof)
+        put(layer, x + dx, y + 1, GREEN, row2)
+        put(layer, x + dx, y + 2, GREEN, wall)
+
+
+def build_church() -> tuple:
+    """Returns (ground, props, water) for columns 80 to 119."""
+    global water_sources
+    water_sources = CHURCH_SOURCES
+    g, p, w = {}, {}, {}
+    rng = random.Random(23)
+    for y in range(H):
+        for x in range(80, 120):
+            green = is_green(x, y)
+            roll = rng.random()
+            put(g, x, y, src(x, y), FLOWER if green and roll < 0.07 else TUFT if roll < 0.2 else GRASS)
+    # The main street carries on east.
+    for x in range(80, 120):
+        put(g, x, 11, src(x, 10), DIRT_TOP)
+        put(g, x, 12, DRY, DIRT_MID)
+        put(g, x, 13, src(x, 14), DIRT_BOT)
+    # The church door is the middle of a five-wide building at x 98-102.
+    # Its path runs to the street; the bakery has a short one too.
+    for y in range(8, 11):
+        put(g, 100, y, DRY, DIRT_MID)
+        put(g, 101, y, DRY, DIRT_MID)
+    for y in range(7, 11):
+        put(g, 87, y, DRY, DIRT_MID)
+    # The church, a plain grey-roofed hall for now (the steeple comes later).
+    wide_house(98, 5, 5, p)
+    # The steeple: spire and cross, belfry with a bell, then the tower base
+    # standing on the roof ridge.
+    for dy, tile in enumerate(((0, 0), (1, 0), (2, 0))):
+        put(p, 100, 2 + dy, CHURCH, tile)
+    # Mattie's bakery, a red-roofed house with a barrel and a sign.
+    house(86, 4, red=True, layer=p)
+    put(p, 85, 6, DRY, BARREL)
+    put(p, 90, 7, DRY, SIGN)
+    # The churchyard: a fence round the garden, open at the path.
+    for x in range(93, 108):
+        if x in (100, 101):
+            continue
+        put(p, x, 10, GREEN, FENCE_L if x == 93 else FENCE_R if x == 107 else FENCE_M)
+    for y in (7, 8, 9):
+        put(p, 93, y, GREEN, (11, 3))
+        put(p, 107, y, GREEN, (11, 3))
+    for x, y in ((95, 7), (105, 7), (96, 5), (104, 5)):
+        put(p, x, y, GREEN, BUSH)
+    # Graves: a few stones and wooden crosses beside the church.
+    for x, y, tile in ((95, 9, (0, 1)), (96, 8, (1, 1)), (104, 9, (0, 1)), (105, 8, (1, 1)), (97, 9, (1, 1))):
+        put(p, x, y, CHURCH, tile)
+    # South of the street: dry ground, a few stunted trees, a fenced paddock.
+    for x in range(110, 118):
+        put(p, x, 15, DRY, FENCE_L if x == 110 else FENCE_R if x == 117 else FENCE_M)
+        put(p, x, 18, DRY, FENCE_L if x == 110 else FENCE_R if x == 117 else FENCE_M)
+    for y in (16, 17):
+        put(p, 110, y, DRY, (11, 3))
+        put(p, 117, y, DRY, (11, 3))
+    for x, y in ((84, 16), (90, 18), (96, 15), (103, 17), (88, 8), (108, 7), (113, 8)):
+        put(p, x, y, src(x, y), TREE_SMALL)
+    for x, y in ((92, 16), (106, 16)):
+        put(p, x, y, src(x, y), BUSH)
+    put(p, 82, 10, DRY, SIGN)
+    # Tree lines top and bottom; a solid wall at the east end until screen 4.
+    for x in range(80, 120):
+        tree = TREE_TALL_ORANGE if x % 5 == 2 else TREE_TALL
+        for y, tile in ((0, tree[0]), (1, tree[1]), (19, tree[0]), (20, tree[1])):
+            put(p, x, y, src(x, y), tile)
+    for y in range(2, 19):
+        put(p, 119, y, DRY, TREE_SMALL)
     water_sources = WATER_SOURCES
     return g, p, w
 
@@ -231,7 +320,7 @@ func _paint(layer: TileMapLayer, cells: Array[int]) -> void:
         f.write(text)
 
 
-def write_rect_gd(path: str, name: str, x0: int, layers: tuple) -> None:
+def write_rect_gd(path: str, name: str, x0: int, layers: tuple, extra_erase: str = "") -> None:
     """Writes an EditorScript that paints only columns x0 to x0+39, leaving the
     rest of the map (including anything painted by hand) alone."""
     def flat(layer: dict) -> str:
@@ -267,7 +356,7 @@ func _paint(layer: TileMapLayer, cells: Array[int]) -> void:
 	for y: int in range(0, {H}):
 		for x: int in range({x0}, {x0 + 40}):
 			layer.erase_cell(Vector2i(x, y))
-	for i: int in range(0, cells.size(), 5):
+{extra_erase}	for i: int in range(0, cells.size(), 5):
 		layer.set_cell(Vector2i(cells[i], cells[i + 1]), cells[i + 2], Vector2i(cells[i + 3], cells[i + 4]))
 '''
     here = os.path.dirname(os.path.abspath(__file__))
@@ -281,6 +370,7 @@ def preview(path: str, x0: int = 0, tiles_wide: int = 40, layers=None) -> None:
         GREEN: pnglib.read_any(os.path.join(root, "kenney_tiny_town", "tilemap_endesga.png")),
         DRY: pnglib.read_any(os.path.join(root, "kenney_tiny_town", "tilemap_dry.png")),
         WATER: pnglib.read_any(os.path.join(root, "kenney_roguelike_water", "water_endesga.png")),
+        CHURCH: pnglib.read_any(os.path.join(root, "stand_in", "church_tiles.png")),
     }
     canvas = [bytearray([0, 0, 0, 255] * (tiles_wide * 16)) for _ in range(H * 16)]
     for layer in (layers or (ground, water, props)):
@@ -304,7 +394,13 @@ if __name__ == "__main__":
     write_gd()
     centre = build_center()
     write_rect_gd("paint_town_screen_2.gd", "Town screen 2", 40, centre)
+    church = build_church()
+    # Screen 2 used to end in a tree wall at column 79; open it up.
+    open_wall = "\tfor y: int in range(2, 19):\n\t\tlayer.erase_cell(Vector2i(79, y))\n"
+    write_rect_gd("paint_town_screen_3.gd", "Town screen 3", 80, church, open_wall)
     if len(sys.argv) > 1:
         preview(sys.argv[1])
     if len(sys.argv) > 2:
         preview(sys.argv[2], 40, 40, (centre[0], centre[2], centre[1]))
+    if len(sys.argv) > 3:
+        preview(sys.argv[3], 80, 40, (church[0], church[2], church[1]))

@@ -1,11 +1,10 @@
-[gd_resource type="Resource" script_class="NpcSchedule" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="NpcSchedule" format=3 uid="uid://ccffocdgho7br"]
 
-[ext_resource type="Script" path="res://scripts/npc_schedule.gd" id="1_schedule"]
-[ext_resource type="Script" path="res://scripts/schedule_entry.gd" id="2_entry"]
+[ext_resource type="Script" uid="uid://dcv61mysm31td" path="res://scripts/npc_schedule.gd" id="1_schedule"]
+[ext_resource type="Script" uid="uid://bvimn5ixjkvji" path="res://scripts/schedule_entry.gd" id="2_entry"]
 
 [sub_resource type="Resource" id="Resource_morning"]
 script = ExtResource("2_entry")
-time_of_day = 0
 location = Vector2(968, 200)
 
 [sub_resource type="Resource" id="Resource_afternoon"]

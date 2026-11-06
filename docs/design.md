@@ -542,6 +542,43 @@ No seeds. Variety comes from the player's own choices, which compound:
 
 Every variation is something to test, so it all lives as data: flags and conditions per character.
 
+## Difficulty
+
+*Low floor, high ceiling.* The main path is completable by a patient newcomer. The harder challenge lives in optional layers: devoted-tier favors, optional rooms and caves, parrying everything, no-hit bosses, faster routes, and the hidden scripture and cipher layers. Nobody has to touch those to see the whole story.
+
+### Four axes, tuned independently
+
+Difficulty is not one dial. Puzzle, combat, navigation, and survival are tuned on their own.
+
+- *Puzzle and navigation* carry most of the challenge. Reading the world, remembering where things are, and working out what a place wants from you is the heart of the game.
+- *Combat* defaults to roughly Zelda's level: readable and fair, with depth for players who want it (parrying everything, no-hit bosses), and never a wall. This fits "people are not enemies"; threats are animals and the environment.
+- *Survival* is light by design (see Health and survival). Thirst can be turned off.
+
+### How it teaches
+
+- *Teach, test, twist.* Every mechanic is shown safely first, then tested plainly, then combined with something else or flipped.
+- *Fair telegraphs.* Animals wind up visibly before they attack, so a hit always has a reason the player can see.
+- *Low punishment.* Dying restarts you at the room entrance with progress kept. Lose a little, never an afternoon.
+
+### Help without hand-holding
+
+Hints come in layers. People and the notebook nudge first. More direct hints arrive only if the player has been stuck a long time, or asks someone. The game never takes the puzzle away unasked.
+
+### Assist options, not Easy/Normal/Hard
+
+There is no difficulty select. A few separate toggles, each defaulting to a slightly forgiving middle:
+
+- *Thirst:* on or off.
+- *Damage taken:* half, normal, double.
+- *Parry window:* wide, normal, tight.
+- *Hint frequency:* how soon the direct hints appear.
+
+The assist menu is not built yet. In code, anything that affects difficulty (damage, parry window, telegraph time, thirst rate) must be an `@export` or live in a settings Resource, so the options can hook into it later.
+
+### Playtesting
+
+Watch without helping. Three testers, three jobs: a young player tests the floor, I test the ceiling, and a non-Zelda player tests the middle, which is who we tune for. Target for that middle player: stuck a few times per dungeon, never for more than about ten minutes, and bosses beaten in two or three tries.
+
 ## Playable for a 6-year-old
 
 Not easy, but enjoyable at 6 and still good at 40.

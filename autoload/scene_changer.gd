@@ -52,6 +52,22 @@ func go_to(scene_path: String, spawn_id: StringName) -> void:
 	_busy = false
 
 
+## Fades out, runs `action`, and fades back in, with everything paused.
+## For things that change the world without changing scene, like resting.
+func blink(action: Callable) -> void:
+	if _busy:
+		return
+	_busy = true
+	get_tree().paused = true
+	await _fade_to(1.0)
+	action.call()
+	# A beat in the dark, so the change reads as time passing.
+	await get_tree().create_timer(0.25, true).timeout
+	await _fade_to(0.0)
+	get_tree().paused = false
+	_busy = false
+
+
 func _place_player(spawn_id: StringName) -> void:
 	var player: Node2D = get_tree().get_first_node_in_group("player") as Node2D
 	if player == null:

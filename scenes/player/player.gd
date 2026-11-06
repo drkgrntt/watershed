@@ -49,10 +49,10 @@ func _ready() -> void:
 	add_child(_prompt)
 
 
-## Temporary: resting will move to benches, campfires and beds. Until
-## those exist, the rest key skips time from anywhere.
+## Resting happens at beds (RestSpot). The rest key stays as a dev shortcut
+## in debug builds only, so testing doesn't mean walking back to the inn.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("rest"):
+	if OS.is_debug_build() and event.is_action_pressed("rest"):
 		GameClock.rest()
 	elif event.is_action_pressed("tool"):
 		# The lantern is the only tool so far. A selected-tool slot comes

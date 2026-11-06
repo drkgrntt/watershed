@@ -18,6 +18,7 @@ The full design doc lives in `docs/design.md`. Read it before making design-leve
 - *Every system creates a choice or reinforces the theme.* Water matters; hunger and sleep meters do not exist.
 - *Faith, treated faithfully, never preachy.* Scripture is texture in the world, never the explanation. No character explains theology. People can fail; the game never implies God, the Bible, or faith is the problem.
 - *Playable by a 6-year-old, still good at 40.* Icons over text, low punishment, teach before testing.
+- *Low floor, high ceiling.* The main path is completable by a patient newcomer; harder challenge lives in optional layers. Difficulty is four independent axes (puzzle, combat, navigation, survival), and assist toggles replace Easy/Normal/Hard. Anything that affects difficulty (damage, parry window, telegraph time, thirst rate) is an `@export` or lives in a settings Resource so assists can hook in later. Don't build the assist menu yet. Details in `docs/design.md`.
 - *Small and finishable.* The target is town plus three dungeons, roughly 12 main characters. Resist scope creep.
 
 ## About me

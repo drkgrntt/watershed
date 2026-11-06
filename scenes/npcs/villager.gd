@@ -10,18 +10,23 @@ extends CharacterBody2D
 @export var dialogue: Dialogue
 
 var _target: Vector2
+# Someone who moves between scenes (Mattie: bakery, then the square) has a
+# copy of this node in each scene she can be in. Only the one whose scene
+# her current schedule entry names is "present"; the others hide.
+var _present: bool = true
+var _scene_path: String = ""
 
 @onready var _interactable: Interactable = $Interactable
+@onready var _collision: CollisionShape2D = $CollisionShape2D
 
 
 func _ready() -> void:
 	_target = global_position
+	# The scene file this node was placed in (its owner is that scene's root).
+	_scene_path = owner.scene_file_path if owner != null else ""
 	# Start in the right place for the current time so the world is
 	# already "in progress" when the scene loads.
-	var entry: ScheduleEntry = _entry_for(GameClock.time_of_day)
-	if entry:
-		global_position = entry.location
-		_target = entry.location
+	_apply_entry(_entry_for(GameClock.time_of_day), true)
 	GameClock.time_of_day_changed.connect(_on_time_of_day_changed)
 	_interactable.interacted.connect(_on_interacted)
 
@@ -46,9 +51,33 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_time_of_day_changed(period: GameClock.TimeOfDay) -> void:
-	var entry: ScheduleEntry = _entry_for(period)
-	if entry:
-		_target = entry.location
+	_apply_entry(_entry_for(period), false)
+
+
+# Sends the character where the entry says. If it is in another scene, they
+# just disappear from this one; if they were away and arrive here, they
+# appear in place (no walking through doors yet; see decisions.md).
+func _apply_entry(entry: ScheduleEntry, snap: bool) -> void:
+	if entry == null:
+		return
+	if not entry.is_in_scene(_scene_path):
+		_set_present(false)
+		return
+	if not _present:
+		snap = true
+	_set_present(true)
+	_target = entry.location
+	if snap:
+		global_position = entry.location
+
+
+# Hidden means gone: no sprite, no body to bump into, nothing to talk to.
+func _set_present(present: bool) -> void:
+	_present = present
+	visible = present
+	_collision.set_deferred("disabled", not present)
+	_interactable.set_deferred("monitorable", present)
+	set_physics_process(present)
 
 
 func _entry_for(period: GameClock.TimeOfDay) -> ScheduleEntry:

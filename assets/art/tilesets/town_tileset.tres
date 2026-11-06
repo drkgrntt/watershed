@@ -1,8 +1,8 @@
-[gd_resource type="TileSet" load_steps=7 format=3]
+[gd_resource type="TileSet" format=3 uid="uid://dvoc216wuxhnn"]
 
-[ext_resource type="Texture2D" path="res://assets/art/kenney_tiny_town/tilemap_endesga.png" id="town_tex"]
-[ext_resource type="Texture2D" path="res://assets/art/kenney_roguelike_water/water_endesga.png" id="water_tex"]
-[ext_resource type="Texture2D" path="res://assets/art/kenney_tiny_town/tilemap_dry.png" id="dry_tex"]
+[ext_resource type="Texture2D" uid="uid://demvcbvu4at4v" path="res://assets/art/kenney_tiny_town/tilemap_dry.png" id="dry_tex"]
+[ext_resource type="Texture2D" uid="uid://wfjmqv4p6nb" path="res://assets/art/kenney_tiny_town/tilemap_endesga.png" id="town_tex"]
+[ext_resource type="Texture2D" uid="uid://loa6b3ockx10" path="res://assets/art/kenney_roguelike_water/water_endesga.png" id="water_tex"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_town"]
 texture = ExtResource("town_tex")
@@ -522,7 +522,6 @@ texture = ExtResource("dry_tex")
 11:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [resource]
-tile_size = Vector2i(16, 16)
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_town")

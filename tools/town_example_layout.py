@@ -35,11 +35,11 @@ water: dict = {}
 
 
 def put(layer: dict, x: int, y: int, src: int, tile: tuple) -> None:
-    if 0 <= x < W and 0 <= y < H:
+    if 0 <= x < W * 2 and 0 <= y < H:
         layer[(x, y)] = (src, tile[0], tile[1])
 
 
-def house(x: int, y: int, red: bool) -> None:
+def house(x: int, y: int, red: bool, layer: dict | None = None) -> None:
     """A 3x3 house with its top-left corner at (x, y). Door at the bottom middle."""
     c = 4 if red else 0
     rows = [
@@ -49,7 +49,7 @@ def house(x: int, y: int, red: bool) -> None:
     ]
     for dy, row in enumerate(rows):
         for dx, tile in enumerate(row):
-            put(props, x + dx, y + dy, GREEN, tile)
+            put(props if layer is None else layer, x + dx, y + dy, GREEN, tile)
 
 
 # This is the arrival screen at the west edge of town, so at stage 0 only the
@@ -58,8 +58,12 @@ def house(x: int, y: int, red: bool) -> None:
 WATER_SOURCES = ((37.0, 7.0, 8.5),)
 
 
+
+water_sources: tuple = WATER_SOURCES
+
+
 def is_green(x: int, y: int) -> bool:
-    return any(((x - sx) ** 2 + ((y - sy) * 1.3) ** 2) ** 0.5 <= r for sx, sy, r in WATER_SOURCES)
+    return any(((x - sx) ** 2 + ((y - sy) * 1.3) ** 2) ** 0.5 <= r for sx, sy, r in water_sources)
 
 
 def src(x: int, y: int) -> int:
@@ -114,6 +118,78 @@ def build() -> None:
         put(props, x, y, src(x, y), tile)
 
 
+# --- Screen 2: the heart of town, columns 40 to 79 -------------------------
+FLOWER = (2, 0)
+CENTER_SOURCES = (
+    (38.0, 7.0, 8.0),    # Mr. Weller's lawn, carried over from the first screen
+    (60.0, 10.0, 12.0),  # the main well
+    (65.0, 16.0, 8.5),   # the pond
+    (50.0, 16.0, 6.0),   # a kitchen garden
+)
+
+
+def build_center() -> tuple:
+    """Returns (ground, props, water) for columns 40 to 79."""
+    global water_sources
+    water_sources = CENTER_SOURCES
+    g, p, w = {}, {}, {}
+    rng = random.Random(11)
+    road_rows = (11, 12, 13)
+    for y in range(H):
+        for x in range(40, 80):
+            green = is_green(x, y)
+            roll = rng.random()
+            tile = FLOWER if green and roll < 0.05 else TUFT if roll < 0.2 else GRASS
+            put(g, x, y, src(x, y), tile)
+    for x in range(40, 80):
+        put(g, x, 11, src(x, 10), DIRT_TOP)
+        put(g, x, 12, DRY, DIRT_MID)
+        put(g, x, 13, src(x, 14), DIRT_BOT)
+    # A bare square around the well, and paths from each door to the street.
+    for y in range(8, 11):
+        for x in range(57, 64):
+            put(g, x, y, DRY, DIRT_MID)
+    for door_x, door_y in ((46, 7), (56, 6), (69, 7)):
+        for y in range(door_y + 1, 11):
+            put(g, door_x, y, DRY, DIRT_MID)
+    # Houses north of the street, doors facing it.
+    house(45, 4, red=True, layer=p)
+    house(55, 3, red=False, layer=p)
+    house(68, 4, red=True, layer=p)
+    # The main well still has water.
+    put(p, 60, 9, GREEN, WELL[0])
+    put(p, 60, 10, GREEN, WELL[1])
+    for x in (59, 61):
+        put(p, x, 10, GREEN, BARREL)
+    # A pond with room to walk around it.
+    for dy in range(3):
+        for dx in range(3):
+            put(w, 64 + dx, 15 + dy, WATER, (2 + dx, dy))
+    # A fenced kitchen garden: fence on all four sides, a gap on the street side.
+    for x in range(46, 55):
+        put(p, x, 15, GREEN, FENCE_L if x == 46 else FENCE_R if x == 54 else FENCE_M)
+        put(p, x, 18, GREEN, FENCE_L if x == 46 else FENCE_R if x == 54 else FENCE_M)
+    for y in (16, 17):
+        put(p, 46, y, GREEN, (11, 3))
+        put(p, 54, y, GREEN, (11, 3))
+    for x, y in ((48, 16), (50, 17), (52, 16)):
+        put(p, x, y, GREEN, BUSH)
+    put(p, 44, 10, DRY, SIGN)
+    # Green trees where there is water, dry ones where there isn't.
+    for x in range(40, 80):
+        tree = TREE_TALL_ORANGE if x % 5 == 2 else TREE_TALL
+        for y, tile in ((0, tree[0]), (1, tree[1]), (19, tree[0]), (20, tree[1])):
+            put(p, x, y, src(x, y), tile)
+    for y in range(2, 19):
+        put(p, 79, y, DRY, TREE_SMALL)
+    for x, y in ((42, 8), (51, 9), (72, 9), (75, 15), (42, 16), (70, 18), (58, 17)):
+        put(p, x, y, src(x, y), TREE_SMALL)
+    for x, y in ((74, 8), (57, 15), (68, 15)):
+        put(p, x, y, src(x, y), BUSH)
+    water_sources = WATER_SOURCES
+    return g, p, w
+
+
 def write_gd() -> None:
     def flat(layer: dict) -> str:
         cells = sorted(layer.items(), key=lambda kv: (kv[0][1], kv[0][0]))
@@ -155,16 +231,63 @@ func _paint(layer: TileMapLayer, cells: Array[int]) -> void:
         f.write(text)
 
 
-def preview(path: str) -> None:
+def write_rect_gd(path: str, name: str, x0: int, layers: tuple) -> None:
+    """Writes an EditorScript that paints only columns x0 to x0+39, leaving the
+    rest of the map (including anything painted by hand) alone."""
+    def flat(layer: dict) -> str:
+        cells = sorted(layer.items(), key=lambda kv: (kv[0][1], kv[0][0]))
+        return ", ".join(f"{x}, {y}, {s}, {c}, {r}" for (x, y), (s, c, r) in cells)
+
+    text = f'''@tool
+extends EditorScript
+## Paints {name} (columns {x0} to {x0 + 39}) into the open town.tscn.
+## Generated by tools/town_example_layout.py. Open scenes/world/town.tscn,
+## then File > Run (Ctrl+Shift+X) in the script editor. Save the scene after.
+## It erases only these columns first, so the rest of the map is untouched.
+
+# Each cell is five numbers: x, y, tile source, atlas column, atlas row.
+const GROUND: Array[int] = [{flat(layers[0])}]
+const PROPS: Array[int] = [{flat(layers[1])}]
+const WATER: Array[int] = [{flat(layers[2])}]
+
+
+func _run() -> void:
+	var root: Node = get_scene()
+	if root == null or root.name != "Town":
+		push_error("Open scenes/world/town.tscn first.")
+		return
+	_paint(root.get_node("Ground") as TileMapLayer, GROUND)
+	_paint(root.get_node("Water") as TileMapLayer, WATER)
+	_paint(root.get_node("Props") as TileMapLayer, PROPS)
+	EditorInterface.mark_scene_as_unsaved()
+	print("{name} painted. Save the scene (Ctrl+S).")
+
+
+func _paint(layer: TileMapLayer, cells: Array[int]) -> void:
+	for y: int in range(0, {H}):
+		for x: int in range({x0}, {x0 + 40}):
+			layer.erase_cell(Vector2i(x, y))
+	for i: int in range(0, cells.size(), 5):
+		layer.set_cell(Vector2i(cells[i], cells[i + 1]), cells[i + 2], Vector2i(cells[i + 3], cells[i + 4]))
+'''
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, path), "w") as f:
+        f.write(text)
+
+
+def preview(path: str, x0: int = 0, tiles_wide: int = 40, layers=None) -> None:
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "art")
     sheets = {
         GREEN: pnglib.read_any(os.path.join(root, "kenney_tiny_town", "tilemap_endesga.png")),
         DRY: pnglib.read_any(os.path.join(root, "kenney_tiny_town", "tilemap_dry.png")),
         WATER: pnglib.read_any(os.path.join(root, "kenney_roguelike_water", "water_endesga.png")),
     }
-    canvas = [bytearray([0, 0, 0, 255] * (W * 16)) for _ in range(H * 16)]
-    for layer in (ground, water, props):
+    canvas = [bytearray([0, 0, 0, 255] * (tiles_wide * 16)) for _ in range(H * 16)]
+    for layer in (layers or (ground, water, props)):
         for (x, y), (src, col, row) in layer.items():
+            x -= x0
+            if not 0 <= x < tiles_wide:
+                continue
             _, _, rows = sheets[src]
             for ty in range(16):
                 for tx in range(16):
@@ -172,12 +295,16 @@ def preview(path: str) -> None:
                     if px[3]:
                         o = (x * 16 + tx) * 4
                         canvas[y * 16 + ty][o:o + 4] = px
-    scaled = pnglib.crop_scale(W * 16, H * 16, canvas, 0, 0, W * 16, H * 16, 2)
+    scaled = pnglib.crop_scale(tiles_wide * 16, H * 16, canvas, 0, 0, tiles_wide * 16, H * 16, 2)
     pnglib.write_png(path, *scaled)
 
 
 if __name__ == "__main__":
     build()
     write_gd()
+    centre = build_center()
+    write_rect_gd("paint_town_screen_2.gd", "Town screen 2", 40, centre)
     if len(sys.argv) > 1:
         preview(sys.argv[1])
+    if len(sys.argv) > 2:
+        preview(sys.argv[2], 40, 40, (centre[0], centre[2], centre[1]))

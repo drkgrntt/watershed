@@ -39,10 +39,14 @@ const HOP_RATE: float = 0.2
 # rather than snapping, and restarts from the same point.
 var _hop_time: float = 0.0
 
+# Floats over whatever _try_interact would act on right now.
+var _prompt: InteractPrompt = InteractPrompt.new()
+
 
 func _ready() -> void:
 	# The camera finds its target by group, so nothing has to be wired up.
 	add_to_group("player")
+	add_child(_prompt)
 
 
 ## Temporary: resting will move to benches, campfires and beds. Until
@@ -74,6 +78,7 @@ func _physics_process(delta: float) -> void:
 	velocity = velocity.move_toward(direction * speed, rate * delta)
 	move_and_slide()
 	_update_feedback(using_staff, delta)
+	_prompt.set_target(_nearest_interactable())
 
 
 # Stand-ins for animation: the sprite flips to face left or right (it has
@@ -113,6 +118,19 @@ func _update_facing(direction: Vector2) -> void:
 ## Interacts with the nearest Interactable in reach. Returns whether
 ## anything was there, so the caller knows if the press was used.
 func _try_interact() -> bool:
+	var nearest: Interactable = _nearest_interactable()
+	if nearest == null:
+		return false
+	# Hidden at once: the dialogue box pauses the game, so the next
+	# physics frame (which would hide it) doesn't run until it closes.
+	_prompt.set_target(null)
+	nearest.interact()
+	return true
+
+
+## The same pick for the prompt and for the press, so the arrow always
+## shows exactly what E will do.
+func _nearest_interactable() -> Interactable:
 	var nearest: Interactable = null
 	var nearest_distance: float = INF
 	for area: Area2D in _interact_sensor.get_overlapping_areas():
@@ -123,10 +141,7 @@ func _try_interact() -> bool:
 		if distance < nearest_distance:
 			nearest = interactable
 			nearest_distance = distance
-	if nearest == null:
-		return false
-	nearest.interact()
-	return true
+	return nearest
 
 
 ## One button, two verbs. Something hookable lined up just beyond strike

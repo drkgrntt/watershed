@@ -22,6 +22,7 @@ WorldState="*res://autoload/world_state.gd"
 DialogueBox="*res://scenes/ui/dialogue_box.tscn"
 HitStop="*res://autoload/hit_stop.gd"
 ScreenShake="*res://autoload/screen_shake.gd"
+SceneChanger="*res://autoload/scene_changer.gd"
 
 [display]
 

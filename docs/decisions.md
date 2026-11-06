@@ -2,6 +2,12 @@
 
 Why things are the way they are. Newest first. Design-level changes belong in `design.md`; this is for build-time choices, placeholder values, and known shortcuts.
 
+## 2026-11-05
+
+- *Interactables show a bobbing white arrow when one is in reach.* The player already picks the nearest `Interactable` in its sensor for the E press; that pick is now one function shared with an `InteractPrompt` (drawn in code, no art), so the arrow always sits over exactly what E will use. Each `Interactable` has a `prompt_offset` (default above a character's head; doors override it). Icon, not text, per the 6-year-old pillar. Throwaway look; a real icon replaces the triangle later. The arrow is hidden the instant you interact because the dialogue box pauses the game.
+- *Doors: `Door` + `SpawnPoint` + a `SceneChanger` autoload.* A door holds a destination scene *path* and an arrival id (path, not `PackedScene`: two scenes that preload each other are a circular dependency). `SceneChanger.go_to` pauses the tree, fades out, swaps the scene, places the player at the named `SpawnPoint`, fades in. Each scene has its own `Player`, because the alternative (one persistent player) means reparenting. Carry-over is free: the clock and trust live in autoloads, and villagers place themselves by the clock on load. Known shortcuts: a villager mid-walk resets to their scheduled spot when you return; the player arrives facing down whatever way they went in. `WorldCamera` snaps to the player on `SceneChanger.arrived` so a door on any screen shows the right screen.
+- *First interior: `surveyor_office.tscn`, a bare `room_shell` with an exit door.* Entered from the plain house with the sign on the arrival screen (Amos Cobb's office). Empty on purpose; no furniture or story yet.
+
 ## 2026-11-04
 
 - *The test villager now lives in the real town, on a `street_walker` schedule.* She stands at the main well in the morning, halfway along the street in the afternoon, near the dry well on the arrival screen in the evening, and back at the well at night. All stops are on the road's middle row (y=200), so her straight-line walks never cross a house, tree or fence. She reuses the test dialogue and the `test_villager` trust id, so her lines are still `TODO` text. Villagers use no pathfinding; routes that turn corners will need waypoints or navigation, which is for later.

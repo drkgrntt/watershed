@@ -26,6 +26,17 @@ func _ready() -> void:
 	if _target == null:
 		push_warning("WorldCamera: no node in the 'player' group")
 		return
+	SceneChanger.arrived.connect(_snap_to_target)
+	_snap_to_target()
+
+
+# Jumps straight to the player's screen. Used at load and after a door,
+# where sliding from the old spot would be wrong.
+func _snap_to_target() -> void:
+	if _target == null:
+		return
+	if _tween != null:
+		_tween.kill()
 	_screen = _screen_of(_target.global_position)
 	global_position = _center_of(_screen) if mode == Mode.SCREEN else _target.global_position
 

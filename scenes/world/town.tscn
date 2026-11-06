@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/villager.tscn" id="5_villager"]
 [ext_resource type="Resource" path="res://data/schedules/street_walker.tres" id="6_schedule"]
 [ext_resource type="Resource" path="res://data/dialogue/test_villager.tres" id="7_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="8_door"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="9_spawn"]
 
 [node name="Town" type="Node2D" unique_id=1578479737]
 y_sort_enabled = true
@@ -34,6 +36,16 @@ position = Vector2(968, 200)
 schedule = ExtResource("6_schedule")
 character_id = &"test_villager"
 dialogue = ExtResource("7_dialogue")
+
+[node name="OfficeDoor" parent="." instance=ExtResource("8_door")]
+position = Vector2(120, 112)
+destination = "res://scenes/world/surveyor_office.tscn"
+arrival_id = &"entrance"
+
+[node name="OfficeDoorSpawn" type="Marker2D" parent="."]
+position = Vector2(120, 136)
+script = ExtResource("9_spawn")
+id = &"office_door"
 
 [node name="WorldCamera" type="Camera2D" parent="." unique_id=272140126]
 script = ExtResource("3_camera")

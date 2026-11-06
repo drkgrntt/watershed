@@ -8,6 +8,10 @@ extends Area2D
 ## Emitted when the player presses interact while this is the nearest one.
 signal interacted
 
+## Where the "you can interact" arrow floats, relative to this node.
+## The default sits above a 16px character's head; doors override it.
+@export var prompt_offset: Vector2 = Vector2(0.0, -14.0)
+
 
 func interact() -> void:
 	interacted.emit()

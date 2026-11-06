@@ -19,7 +19,7 @@ location = Vector2(928, 168)
 script = ExtResource("2_entry")
 time_of_day = 2
 scene = "res://scenes/world/town.tscn"
-location = Vector2(1608, 152)
+location = Vector2(1624, 168)
 
 [sub_resource type="Resource" id="Resource_night"]
 script = ExtResource("2_entry")

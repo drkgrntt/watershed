@@ -16,3 +16,4 @@ Things worth keeping that we are not building now. Add the date and a line on wh
 - *Bats scatter from the lantern.* Already in the design doc; the light's radius is the thing they would react to.
 - *Clock HUD as a sun/moon icon instead of text.* Fits "icons over text" and the 6-year-old pillar.
 - *Pocket watch UI to choose a rest time.* Already floated in the design doc; the slice only skips to the next period.
+- *Signs with a small picture instead of (or beside) the words.* A loaf for the bakery, a cross for the church, a quill for the ledger office. Fits "icons over text" and a young reader. Signs show plain words for now.

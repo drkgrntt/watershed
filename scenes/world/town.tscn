@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://gdv3p08g2jhl" path="res://scripts/spawn_point.gd" id="9_spawn"]
 [ext_resource type="Resource" path="res://data/schedules/mattie.tres" id="10_mattie_schedule"]
 [ext_resource type="Resource" path="res://data/dialogue/mattie.tres" id="11_mattie_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/world/sign.tscn" id="12_sign"]
 
 [node name="Town" type="Node2D" unique_id=1578479737]
 y_sort_enabled = true
@@ -74,6 +75,50 @@ position = Vector2(928, 168)
 schedule = ExtResource("10_mattie_schedule")
 character_id = &"mattie"
 dialogue = ExtResource("11_mattie_dialogue")
+
+[node name="ChurchDoor" parent="." instance=ExtResource("8_door")]
+position = Vector2(1608, 128)
+destination = "res://scenes/world/church.tscn"
+arrival_id = &"entrance"
+
+[node name="ChurchDoorSpawn" type="Marker2D" parent="."]
+position = Vector2(1608, 144)
+script = ExtResource("9_spawn")
+id = &"church_door"
+
+[node name="SignSurveyor" parent="." instance=ExtResource("12_sign")]
+position = Vector2(88, 168)
+text = "Surveyor"
+draw_sprite = false
+
+[node name="SignSquare" parent="." instance=ExtResource("12_sign")]
+position = Vector2(712, 168)
+text = "Town Square"
+draw_sprite = false
+
+[node name="SignBakery" parent="." instance=ExtResource("12_sign")]
+position = Vector2(1448, 120)
+text = "Bakery"
+draw_sprite = false
+
+[node name="SignStreetEast" parent="." instance=ExtResource("12_sign")]
+position = Vector2(1320, 168)
+text = "Bakery, Church"
+draw_sprite = false
+
+[node name="SignChurch" parent="." instance=ExtResource("12_sign")]
+position = Vector2(1592, 152)
+text = "Church"
+
+[node name="SignLedger" parent="." instance=ExtResource("12_sign")]
+position = Vector2(952, -216)
+text = "Ledger Office"
+draw_sprite = false
+
+[node name="SignDamRoad" parent="." instance=ExtResource("12_sign")]
+position = Vector2(1176, -200)
+text = "Dam Road"
+draw_sprite = false
 
 [node name="WorldCamera" type="Camera2D" parent="." unique_id=272140126]
 script = ExtResource("3_camera")

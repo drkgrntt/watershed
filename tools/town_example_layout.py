@@ -88,7 +88,8 @@ def build() -> None:
         for y in range(door_y + 1, 11):
             put(ground, door_x, y, DRY, DIRT_MID)
     # A plain house with barrels and a sign, and one more across the street.
-    house(6, 4, red=False)
+    # The inn: bigger than the houses, door at x=7 where the old house's was.
+    inn(4, 3, 7)
     house(16, 3, red=False)
     # Mr. Weller's house at the east edge, with the first green and its fence.
     house(33, 3, red=True)
@@ -208,6 +209,23 @@ def wide_house(x: int, y: int, width: int, layer: dict, red: bool = False) -> No
         put(layer, x + dx, y, GREEN, roof)
         put(layer, x + dx, y + 1, GREEN, row2)
         put(layer, x + dx, y + 2, GREEN, wall)
+
+
+def inn(x: int, y: int, width: int = 7, layer: dict | None = None) -> None:
+    """A two-storey building `width` tiles wide and four tall, top-left at
+    (x, y), with the door in the middle of the ground floor. Same tiles as
+    house(): roof, roof with a dormer, a row of upstairs windows, then the
+    ground floor."""
+    target = props if layer is None else layer
+    mid = width // 2
+    for dx in range(width):
+        left, right = dx == 0, dx == width - 1
+        roof = (0, 4) if left else (2, 4) if right else (1, 4)
+        row2 = (0, 5) if left else (2, 5) if right else ((3, 5) if dx == mid else (1, 5))
+        upstairs = (0, 7) if dx % 2 == 0 else (0, 6)
+        ground_floor = (1, 7) if dx == mid else (0, 7) if dx % 2 == 0 else (0, 6)
+        for dy, tile in enumerate((roof, row2, upstairs, ground_floor)):
+            put(target, x + dx, y + dy, GREEN, tile)
 
 
 def build_church() -> tuple:

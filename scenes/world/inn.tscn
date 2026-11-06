@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/interior_shell.tscn" id="1_shell"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -7,35 +7,147 @@
 [ext_resource type="Script" path="res://scripts/spawn_point.gd" id="5_spawn"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/villager.tscn" id="6_villager"]
 [ext_resource type="Resource" path="res://data/dialogue/amos_cobb.tres" id="7_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/world/interior_wall.tscn" id="8_wall"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bed"]
+size = Vector2(24, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_desk"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
+size = Vector2(32, 24)
 
 [node name="Inn" type="Node2D"]
 
 [node name="InteriorShell" parent="." instance=ExtResource("1_shell")]
-size_tiles = Vector2i(16, 10)
+size_tiles = Vector2i(32, 18)
+
+[node name="HallWallA" parent="." instance=ExtResource("8_wall")]
+position = Vector2(16, 112)
+size = Vector2(56, 16)
+
+[node name="HallWallB" parent="." instance=ExtResource("8_wall")]
+position = Vector2(104, 112)
+size = Vector2(128, 16)
+
+[node name="HallWallC" parent="." instance=ExtResource("8_wall")]
+position = Vector2(264, 112)
+size = Vector2(136, 16)
+
+[node name="HallWallD" parent="." instance=ExtResource("8_wall")]
+position = Vector2(432, 112)
+size = Vector2(64, 16)
+
+[node name="RoomWallAB" parent="." instance=ExtResource("8_wall")]
+position = Vector2(160, 16)
+size = Vector2(16, 96)
+
+[node name="RoomWallBC" parent="." instance=ExtResource("8_wall")]
+position = Vector2(320, 16)
+size = Vector2(16, 96)
+
+[node name="BedPlayer" type="StaticBody2D" parent="."]
+position = Vector2(40, 56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BedPlayer"]
+shape = SubResource("RectangleShape2D_bed")
+
+[node name="Visual" type="ColorRect" parent="BedPlayer"]
+offset_left = -12.0
+offset_top = -20.0
+offset_right = 12.0
+offset_bottom = 20.0
+color = Color(0.07, 0.31, 0.54, 1)
+
+[node name="BedAmos" type="StaticBody2D" parent="."]
+position = Vector2(200, 56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BedAmos"]
+shape = SubResource("RectangleShape2D_bed")
+
+[node name="Visual" type="ColorRect" parent="BedAmos"]
+offset_left = -12.0
+offset_top = -20.0
+offset_right = 12.0
+offset_bottom = 20.0
+color = Color(0.07, 0.31, 0.54, 1)
+
+[node name="BedGuest" type="StaticBody2D" parent="."]
+position = Vector2(360, 56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BedGuest"]
+shape = SubResource("RectangleShape2D_bed")
+
+[node name="Visual" type="ColorRect" parent="BedGuest"]
+offset_left = -12.0
+offset_top = -20.0
+offset_right = 12.0
+offset_bottom = 20.0
+color = Color(0.07, 0.31, 0.54, 1)
+
+[node name="FrontDesk" type="StaticBody2D" parent="."]
+position = Vector2(400, 184)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FrontDesk"]
+shape = SubResource("RectangleShape2D_desk")
+
+[node name="Visual" type="ColorRect" parent="FrontDesk"]
+offset_left = -48.0
+offset_top = -8.0
+offset_right = 48.0
+offset_bottom = 8.0
+color = Color(0.45, 0.24, 0.22, 1)
+
+[node name="TableA" type="StaticBody2D" parent="."]
+position = Vector2(72, 176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TableA"]
+shape = SubResource("RectangleShape2D_table")
+
+[node name="Visual" type="ColorRect" parent="TableA"]
+offset_left = -16.0
+offset_top = -12.0
+offset_right = 16.0
+offset_bottom = 12.0
+color = Color(0.45, 0.24, 0.22, 1)
+
+[node name="TableB" type="StaticBody2D" parent="."]
+position = Vector2(136, 176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TableB"]
+shape = SubResource("RectangleShape2D_table")
+
+[node name="Visual" type="ColorRect" parent="TableB"]
+offset_left = -16.0
+offset_top = -12.0
+offset_right = 16.0
+offset_bottom = 12.0
+color = Color(0.45, 0.24, 0.22, 1)
 
 [node name="Doormat" type="ColorRect" parent="."]
-offset_left = 112.0
-offset_top = 128.0
-offset_right = 144.0
-offset_bottom = 144.0
+offset_left = 240.0
+offset_top = 256.0
+offset_right = 272.0
+offset_bottom = 272.0
 color = Color(0.35, 0.22, 0.2, 1)
 
 [node name="ExitDoor" parent="." instance=ExtResource("4_door")]
-position = Vector2(128, 136)
+position = Vector2(256, 264)
 destination = "res://scenes/world/town.tscn"
 arrival_id = &"inn_door"
 
 [node name="Entrance" type="Marker2D" parent="."]
-position = Vector2(128, 112)
+position = Vector2(256, 240)
 script = ExtResource("5_spawn")
 id = &"entrance"
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(128, 112)
+position = Vector2(256, 240)
 
 [node name="ClockHud" parent="." instance=ExtResource("3_hud")]
 
 [node name="AmosCobb" parent="." instance=ExtResource("6_villager")]
-position = Vector2(176, 56)
+position = Vector2(272, 64)
 character_id = &"amos_cobb"
 dialogue = ExtResource("7_dialogue")

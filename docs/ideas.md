@@ -2,6 +2,10 @@
 
 Things worth keeping that we are not building now. Add the date and a line on why it might matter. Move to `design.md` if adopted.
 
+## 2026-11-06
+
+- *A better downhill visual.* The slope's animated chevrons and darkening tint (`RailSlope._draw`) are a stand-in. Wanted: something that reads as a real drop at a glance, e.g. rail ties that foreshorten, a shaded lip, dust and pebbles sliding down, a sound. Everything slope-related is in `rail_slope.gd` `_draw`, so it can be swapped without touching the logic.
+
 ## 2026-11-04
 
 - *Highlight hook points that are currently hookable.* Shows the player what J will do before they press it. Fits "teach before testing", and `_find_point` already knows the answer.

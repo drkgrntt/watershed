@@ -42,7 +42,7 @@ func _physics_process(_delta: float) -> void:
 func _cart_resting() -> bool:
 	for body: Node2D in _sensor.get_overlapping_bodies():
 		var cart: RailCart = body as RailCart
-		if cart == null or cart.speed() > settle_speed:
+		if cart == null or cart.actual_speed() > settle_speed:
 			continue
 		var offset: Vector2 = (cart.global_position - global_position).abs()
 		if offset.x <= activate_radius and offset.y <= activate_radius:

@@ -96,14 +96,19 @@ func is_riding() -> bool:
 
 
 func _physics_process(delta: float) -> void:
-	if _mount != null:
-		global_position = _mount.global_position
-		_prompt.set_target(_nearest_interactable())
-		return
 	var direction: Vector2 = Input.get_vector(
 		"move_left", "move_right", "move_up", "move_down"
 	)
 	var using_staff: bool = _is_using_staff()
+	if _mount != null:
+		# The vehicle moves the player, but facing still follows the keys, so
+		# a rider can aim the staff at something beside the track.
+		if not using_staff:
+			_update_facing(direction)
+		_update_feedback(using_staff, delta)
+		global_position = _mount.global_position
+		_prompt.set_target(_nearest_interactable())
+		return
 	# The facing is locked during a swing so the hitbox can't be steered.
 	if not using_staff:
 		_update_facing(direction)

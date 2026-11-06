@@ -25,6 +25,9 @@ extends CharacterBody2D
 ## Top speed after strikes. Pushing alone never exceeds `max_speed`, but a
 ## cart already faster than that from a strike is not slowed by pushing.
 @export var strike_max_speed: float = 230.0
+## The fastest that slopes alone can make the cart go (pixels/sec).
+## Strikes can still take it past this.
+@export var terminal_speed: float = 200.0
 ## While riding: how fast the cart speeds up under the rider's own
 ## push (pixels/sec squared), and the top speed that gets it to.
 @export var ride_acceleration: float = 200.0
@@ -38,7 +41,10 @@ signal rider_boarded
 signal rider_left
 
 var _player: CharacterBody2D
+# Gravity gathered this frame from any RailSlopes the cart is on.
+var _pull: Vector2 = Vector2.ZERO
 var _rider: Player
+var _hurtbox: Hurtbox
 
 
 func _ready() -> void:
@@ -51,11 +57,25 @@ func speed() -> float:
 	return velocity.length()
 
 
+## How fast the cart is really moving, from the distance it actually
+## covered last frame. Unlike speed(), a cart shoved against a wall reads
+## zero here, however hard it is pushed. Use this for anything that cares
+## about an impact or about being at rest.
+func actual_speed() -> float:
+	return get_real_velocity().length()
+
+
 ## The direction of travel, or ZERO when (nearly) at rest.
 func heading() -> Vector2:
 	if velocity.length() < 1.0:
 		return Vector2.ZERO
 	return velocity.normalized()
+
+
+## Adds a downhill pull for this frame (pixels/sec squared). Called by a
+## RailSlope each physics frame the cart is on it.
+func apply_pull(acceleration: Vector2) -> void:
+	_pull += acceleration
 
 
 ## Turns the cart onto a new rail heading, keeping its speed. Called by
@@ -76,6 +96,13 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.limit_length(limit)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, roll_friction * delta)
+	var speed_before: float = velocity.length()
+	velocity += _pull * delta
+	_pull = Vector2.ZERO
+	if velocity.length() > speed_before:
+		# Gravity may speed it up to terminal speed, but never trims a
+		# cart that a strike already made faster.
+		velocity = velocity.limit_length(maxf(terminal_speed, speed_before))
 	# Whatever happened, a cart on rails can only go along the rails.
 	velocity = axis * velocity.dot(axis)
 	move_and_slide()
@@ -103,6 +130,7 @@ func _push_direction() -> Vector2:
 # extra nodes; slightly larger than the body so a swing at it lands.
 func _add_hurtbox() -> void:
 	var hurtbox: Hurtbox = Hurtbox.new()
+	_hurtbox = hurtbox
 	hurtbox.collision_layer = 4
 	hurtbox.collision_mask = 0
 	var shape: CollisionShape2D = CollisionShape2D.new()
@@ -160,6 +188,9 @@ func _board() -> void:
 		return
 	_rider = player
 	player.mount(self)
+	# The rider's own staff mustn't hit the cart they stand in. Deferred:
+	# areas can't change while physics is mid-step.
+	_hurtbox.set_deferred("monitorable", false)
 	rider_boarded.emit()
 
 
@@ -172,6 +203,7 @@ func _leave() -> void:
 		if _spot_is_free(global_position + offset):
 			_rider.dismount(global_position + offset)
 			_rider = null
+			_hurtbox.set_deferred("monitorable", true)
 			rider_left.emit()
 			return
 

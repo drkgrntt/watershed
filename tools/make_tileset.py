@@ -16,7 +16,14 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "
 SQUARE = "PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)"
 
 
+# Tall trees are two tiles: a canopy on top of a trunk. Only the trunk blocks,
+# so you can walk behind a tree and be covered by its canopy.
+TALL_TREE_CANOPIES = ((3, 0), (4, 0))
+
+
 def town_solid(col: int, row: int) -> bool:
+    if (col, row) in TALL_TREE_CANOPIES:
+        return False
     if 3 <= col <= 11 and row <= 2:        # trees, bushes, mushrooms
         return True
     if col <= 7 and 4 <= row <= 7:         # building roofs, walls, doors
@@ -32,11 +39,16 @@ def town_solid(col: int, row: int) -> bool:
     return False
 
 
+def town_sort_origin(col: int, row: int) -> int:
+    # A canopy sorts as if it stood at its trunk's base: one tile lower.
+    return 16 if (col, row) in TALL_TREE_CANOPIES else 0
+
+
 def water_solid(col: int, row: int) -> bool:
     return True
 
 
-def source(sid: str, cols: int, rows: int, solid, skip=()) -> str:
+def source(sid: str, cols: int, rows: int, solid, skip=(), sort_origin=None) -> str:
     lines = [f'[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_{sid}"]',
              f'texture = ExtResource("{sid}_tex")']
     for row in range(rows):
@@ -44,6 +56,8 @@ def source(sid: str, cols: int, rows: int, solid, skip=()) -> str:
             if (col, row) in skip:
                 continue
             lines.append(f"{col}:{row}/0 = 0")
+            if sort_origin is not None and sort_origin(col, row):
+                lines.append(f"{col}:{row}/0/y_sort_origin = {sort_origin(col, row)}")
             if solid(col, row):
                 lines.append(f"{col}:{row}/0/physics_layer_0/polygon_0/points = {SQUARE}")
     return "\n".join(lines)
@@ -57,11 +71,11 @@ def main() -> None:
         '[ext_resource type="Texture2D" path="res://assets/art/kenney_roguelike_water/water_endesga.png" id="water_tex"]',
         '[ext_resource type="Texture2D" path="res://assets/art/kenney_tiny_town/tilemap_dry.png" id="dry_tex"]',
         "",
-        source("town", 12, 11, town_solid),
+        source("town", 12, 11, town_solid, sort_origin=town_sort_origin),
         "",
         source("water", 5, 6, water_solid, skip=((0, 5), (1, 5))),
         "",
-        source("dry", 12, 11, town_solid),
+        source("dry", 12, 11, town_solid, sort_origin=town_sort_origin),
         "",
         "[resource]",
         "tile_size = Vector2i(16, 16)",

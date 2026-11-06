@@ -1,8 +1,8 @@
-[gd_resource type="TileSet" format=3 uid="uid://b45a4y6etao37"]
+[gd_resource type="TileSet" load_steps=7 format=3]
 
-[ext_resource type="Texture2D" uid="uid://demvcbvu4at4v" path="res://assets/art/kenney_tiny_town/tilemap_dry.png" id="dry_tex"]
-[ext_resource type="Texture2D" uid="uid://wfjmqv4p6nb" path="res://assets/art/kenney_tiny_town/tilemap_endesga.png" id="town_tex"]
-[ext_resource type="Texture2D" uid="uid://loa6b3ockx10" path="res://assets/art/kenney_roguelike_water/water_endesga.png" id="water_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/kenney_tiny_town/tilemap_endesga.png" id="town_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/kenney_roguelike_water/water_endesga.png" id="water_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/kenney_tiny_town/tilemap_dry.png" id="dry_tex"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_town"]
 texture = ExtResource("town_tex")
@@ -10,9 +10,9 @@ texture = ExtResource("town_tex")
 1:0/0 = 0
 2:0/0 = 0
 3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0/y_sort_origin = 16
 4:0/0 = 0
-4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0/y_sort_origin = 16
 5:0/0 = 0
 5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 6:0/0 = 0
@@ -298,9 +298,9 @@ texture = ExtResource("dry_tex")
 1:0/0 = 0
 2:0/0 = 0
 3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0/y_sort_origin = 16
 4:0/0 = 0
-4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0/y_sort_origin = 16
 5:0/0 = 0
 5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 6:0/0 = 0
@@ -522,6 +522,7 @@ texture = ExtResource("dry_tex")
 11:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [resource]
+tile_size = Vector2i(16, 16)
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_town")

@@ -118,4 +118,14 @@ The goal is to learn Godot and prove the core feel. Placeholder art only.
 - [x] The staff, with strike and hook
 - [x] A dark room that needs the lantern (2D lights)
 
+## Next milestone: the mine
+
+The first dungeon, in five areas (design in `docs/design.md`, "The mine"). Greybox only until each area plays well.
+
+- [ ] Upper workings: carts, timber and probing, taught safely
+- [ ] Middle galleries: bad air and the lantern; the official map stops matching
+- [ ] Flooded lower levels: pumps and water; the dungeon tool (iron-shod tip) is found here
+- [ ] The sealed section: Jonas Pell's secret
+- [ ] The den: the bear, and the way out to the hills
+
 After the slice: (pixel scale settled: 640x360, 16px; palette is hybrid, see `docs/decisions.md`) build *town plus one dungeon*.

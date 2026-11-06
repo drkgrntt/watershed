@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/mine/track_switch.gd" id="1_switch"]
+[ext_resource type="Script" path="res://scripts/hurtbox.gd" id="2_hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(20, 20)
+
+[node name="TrackSwitch" type="Node2D"]
+script = ExtResource("1_switch")
+
+[node name="Plate" type="ColorRect" parent="."]
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+color = Color(0.25, 0.22, 0.2, 1)
+
+[node name="Sensor" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sensor"]
+shape = SubResource("RectangleShape2D_sensor")
+
+[node name="Lever" type="Node2D" parent="."]
+position = Vector2(0, -16)
+
+[node name="Base" type="ColorRect" parent="Lever"]
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 4.0
+offset_bottom = 3.0
+color = Color(0.25, 0.22, 0.2, 1)
+
+[node name="Arm" type="ColorRect" parent="Lever"]
+offset_left = -2.0
+offset_top = -12.0
+offset_right = 2.0
+color = Color(0.45, 0.75, 0.45, 1)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -16)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")

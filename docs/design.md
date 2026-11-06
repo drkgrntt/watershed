@@ -403,11 +403,37 @@ Every dungeon is a real place with a reason to exist, so the dungeon *is* the lo
 | --- | --- | --- |
 | The drowned settlement | The valley people's old home, under the reservoir. Reachable only as the water drops | Water rising back while you're inside |
 | The ghost town | Farmsteads abandoned during the drought years, unable to pay the stewards | Scavenger crew who've claimed it |
-| The mine | Sealed early, officially for safety | A bear den in the old workings |
+| The mine | Sealed early, officially for safety | A desperate bear in the old workings, driven out (see "The mine" below) |
 | The founders' crypt | Where the founding story is buried, literally. Has a sealed room | Founders' traps protecting what they hid |
 | The dam and power plant | The stewards' heart. Restricted | Failing turbine, getting through without being caught |
 | The steward mansion | Family records, old letters, what they knew | Stealth, a locked archive |
 | The caves above the valley | Where the valley people go, and won't say why | The uncanny starts here |
+
+### The mine
+
+The first dungeon. Every mechanic is something that would really be in an old mine.
+
+- *Ore carts and rails.* Switch tracks to route a cart, ride one across a gap, send an empty cart down to smash a rotten barricade, push one as a moving block.
+- *Timber supports.* Brace a sagging beam with the staff to slip under it. Knock out a rotten prop on purpose to collapse a path behind you or open one below.
+- *Bad air.* The lantern flame flickers and dims in bad air and goes out in the worst pockets. Light is a timer and a sensor. Jonas Pell's helmet lamp (a trust keepsake) works in the deepest sections.
+- *Flooded lower galleries.* Old pumps and sluices drain or flood galleries (local water, owned by the room). The drought lowered the water table, which is why the deep workings are reachable now.
+- *Buckets and lifts.* Counterweighted ore buckets. Load stones or a cart on one side to ride the other up.
+- *Probing walls.* Tap rock with the staff's probe to hear hollow spots and find sealed passages.
+- *Old blasting charges.* Rare: one or two special moments only. Light with the lantern and get clear. Not a general bomb item.
+
+*The surveyor's twist.* The official mine map is wrong. As the player maps the real tunnels, their map diverges from the official one, and the difference points to the sealed section. This ties to Jonas Pell's secret about why the mine was really closed.
+
+*The bear.* A desperate animal, not a monster. The drought drove it underground for cool air and seeping water, through a hillside collapse the stewards never knew about. The boss is driving it back with light, noise (bells, falling carts) and the environment until it breaks out through the hillside. That opening becomes a shortcut from the mine to the valley people's hills.
+
+*Structure (teach, test, twist):*
+
+1. *Upper workings.* Teach carts, timber and probing safely.
+2. *Middle galleries.* Bad air and the lantern; the official map stops matching.
+3. *Flooded lower levels.* Pumps and water; the dungeon tool is found here.
+4. *The sealed section.* Jonas's secret.
+5. *The den.* The bear, and the way out to the hills.
+
+*Dungeon tool: an iron-shod staff tip.* It breaks loose rock and rotten timber, opening the deeper mine and cracked rock across the valley. (Strike already breaks brittle things like a rotten barricade; the tip is what handles *rock*. It is a separate, heavier end from the hook's iron tip described above, so the two must read differently in the art.)
 
 Not all of these need to ship. Town plus one or two of these is a real first game.
 

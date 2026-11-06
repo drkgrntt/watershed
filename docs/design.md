@@ -14,7 +14,7 @@ Touchstones: *Majora's Mask* for the town and the people, *Metroid* for the worl
 
 The core story is a contradiction between what people say and what the world shows. The town tells one founding story; the valley quietly tells another. Let the player notice it.
 
-- *The one green lawn.* The town is dust and cracked gardens, except the stewards' house, where someone is watering roses.
+- *Where the green is.* The town starts as an oasis. Green lives wherever the dam's water is sent: the stewards' lawn and roses, the church garden, the ground around the main well, the fields by the reservoir. Away from the water the ground is already brown. Each time the reservoir drops, the green pulls back toward the water, and who keeps theirs longest says who the stewards care about.
 - *High-water lines.* Stains on walls and rocks show where the reservoir used to be, creeping lower as the game goes on.
 - *The steeple.* Early on, just its tip pokes out of the reservoir and nobody mentions it. Later you walk through the church it belongs to.
 - *Two versions of the founding.* A proud mural in the town square, a crude carving in the caves showing the same moment from the other side.
@@ -23,7 +23,7 @@ The core story is a contradiction between what people say and what the world sho
 - *No opening text crawl.* The player walks into town with a surveyor's kit and figures out the rest.
 - *A sketched notebook.* It fills in with drawings of who goes where and when, the way a surveyor would record it, rather than written summaries.
 
-This also makes the game readable for a 6-year-old: a green lawn in a dead town lands without any reading.
+This also makes the game readable for a 6-year-old: green shrinking back from the edges of the town lands without any reading.
 
 Safety net: mysterious is fine, confusing isn't. Some players will miss the mural or never visit the cemetery at night, so people and notebook prompts can nudge toward things without spelling out the answer.
 
@@ -160,7 +160,7 @@ Names are everyday or period forms of biblical names whose stories match the cha
 
 Four acts separated by three reservoir drops. The beats always happen; *how* they happen depends on who trusts you. Every ending is a win for the player character, with the cost sitting quietly at the edge of the frame for whoever notices.
 
-*Prologue: Arrival.* You and Amos Cobb arrive to survey the valley for "a new project." Dusty streets, dry wells, one green lawn. The town is polite and wary. This is basically the first slice.
+*Prologue: Arrival.* You and Amos Cobb arrive to survey the valley for "a new project." You come in from the dry edge: bare dirt, a well that has run dry, a few weathered houses. Walk on and the green begins, first as one lawn kept greener than all the rest, then gardens, a busy well, kids and washing. The town is charming, and it is clearly kept alive by something, and you see where its edge is before you see the middle. The town is polite and wary. This is basically the first slice.
 
 *Act 1: The Surface.* Learn the town and its schedules, survey the near valley, first glimpse the valley people. First dungeon, probably the mine. The act ends with a sluice gate sabotaged at night, and the town blames the valley. *First drop:* the drowned settlement's rooftops break the surface.
 
@@ -466,6 +466,7 @@ Time is split into separate clocks, each with one job. Nothing requires waiting.
 
 - *Day clock.* MM-style schedules. Skip ahead by resting at a bench, campfire, or bed, maybe choosing a time on the surveyor's pocket watch.
 - *Season clock.* Each big story beat drops the reservoir a notch, visible on a gauge at the dam and along the shoreline. Each drop exposes more of the drowned settlement, so the water level is a metroidvania gate that moves on its own. A handful of water states, not a continuous simulation, which keeps it buildable and testable.
+- *The town dries with the water.* The town is charming at stage 0, an oasis kept green by the dam. Each drop dries it further: green ground is swapped for dry ground (the same swapped-tile-layer idea as the shoreline), wells run dry at the edges first, gardens brown, shops shutter, and people leave. Green always sits closest to where water is sent, so the order in which it goes is itself a story signal. Everything painted dry at stage 0 stays dry; there is no re-greening except by choices that return water (see the endings).
 - *Local water.* A believable water temple: you move water yourself to solve puzzles, which ties the main mechanic to the main theme.
 - *Rain.* Rare, so it always means something. Later it feeds the uncanny question of whether the land is responding.
 

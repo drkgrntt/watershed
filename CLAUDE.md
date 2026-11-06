@@ -110,11 +110,11 @@ When writing any in-game text (dialogue, UI, item descriptions):
 
 The goal is to learn Godot and prove the core feel. Placeholder art only.
 
-- [ ] Player moves around a room with collision
-- [ ] GameClock autoload, time shown on screen, rest to skip ahead
-- [ ] One villager walks between points on a data-driven schedule
-- [ ] Talk to the villager; dialogue changes based on one trust value
-- [ ] The staff, with strike and hook
-- [ ] A dark room that needs the lantern (2D lights)
+- [x] Player moves around a room with collision
+- [x] GameClock autoload, time shown on screen, rest to skip ahead
+- [x] One villager walks between points on a data-driven schedule
+- [x] Talk to the villager; dialogue changes based on one trust value
+- [x] The staff, with strike and hook
+- [x] A dark room that needs the lantern (2D lights)
 
 After the slice: (pixel scale settled: 640x360, 16px; palette is hybrid, see `docs/decisions.md`) build *town plus one dungeon*.

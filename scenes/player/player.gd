@@ -40,6 +40,11 @@ const HOP_RATE: float = 0.2
 var _hop_time: float = 0.0
 
 
+func _ready() -> void:
+	# The camera finds its target by group, so nothing has to be wired up.
+	add_to_group("player")
+
+
 ## Temporary: resting will move to benches, campfires and beds. Until
 ## those exist, the rest key skips time from anywhere.
 func _unhandled_input(event: InputEvent) -> void:

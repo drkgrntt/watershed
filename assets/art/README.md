@@ -9,3 +9,4 @@ Stand-in art only. Everything here is CC0 and can be replaced.
   - columns 2-4, rows 0-2: a 3x3 pond with a grass shore (corners, edges, centre)
   - columns 2-4, rows 3-5: a 3x3 pond with a stone rim
   The original sheet is not kept; the rest of that pack's art is not used.
+- `kenney_tiny_town/tilemap_dry.png`: the town sheet with its greens swapped for straw and dusty brown (grass, trees, bushes), and the well's water at column 8, row 8 swapped for a dark shaft. Made by `tools/make_dry_sheet.py`. The green sheet is kept for the one lawn that is still watered.

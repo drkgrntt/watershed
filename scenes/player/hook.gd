@@ -49,6 +49,12 @@ func try_fire(facing: Vector2) -> bool:
 	return true
 
 
+## The point a press would hook right now, or null. Same pick as
+## try_fire, without firing, so the player can show a prompt.
+func peek(facing: Vector2) -> HookPoint:
+	return null if is_busy() else _find_point(facing)
+
+
 func _physics_process(delta: float) -> void:
 	if state == State.IDLE:
 		return

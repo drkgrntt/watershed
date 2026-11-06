@@ -590,6 +590,15 @@ Difficulty is not one dial. Puzzle, combat, navigation, and survival are tuned o
 
 Hints come in layers. People and the notebook nudge first. More direct hints arrive only if the player has been stuck a long time, or asks someone. The game never takes the puzzle away unasked.
 
+### Signposting special spots
+
+Things the staff can do something unusual to (probe a wall, brace a beam, hook a ring, strike a prop, break a sealed wall) need a cue, in the way Zelda marks bombable walls with cracks and a different colour. Two layers:
+
+- *In the world.* The real signal. Cracks, newer or darker stone, rubble at the foot of a wall, dust sifting from a hollow seam, a draught that flickers the lantern, a surveyor's chalk tick. This is what ships.
+- *The icon.* A small glyph over the target when the staff button would do something special there (`StaffPrompt`). It is a stand-in for art while greyboxing, and later becomes an assist: the hint-frequency setting decides how often it shows.
+
+How strong a cue is follows layered hints. Anything on the main path is unmistakable: a clear in-world cue, and the icon at its default setting. Optional secrets carry only the in-world cue, subtle but findable. A secret that needs no cue at all is a bug, not a challenge.
+
 ### Assist options, not Easy/Normal/Hard
 
 There is no difficulty select. A few separate toggles, each defaulting to a slightly forgiving middle:

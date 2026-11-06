@@ -8,7 +8,6 @@ Things worth keeping that we are not building now. Add the date and a line on wh
 
 ## 2026-11-04
 
-- *Highlight hook points that are currently hookable.* Shows the player what J will do before they press it. Fits "teach before testing", and `_find_point` already knows the answer.
 - *More things to hook.* Crates to drag into stepping stones, levers to pull, rings. The plank is the first; `HookPoint.hooked` is the extension point.
 - *Hook onto a fixed anchor to move yourself.* Rails and ledges you can catch and heave across or up. Distinct from the plank: here the player moves, so it needs a believable, effortful animation. Good fit for climbing ledges, per the design doc.
 - *Gravity slide.* Hook a sloped rail or ledge and slide along it, carried by the slope rather than by the hook. The staff is the grip, gravity does the work. Needs sloped geometry and a direction, so likely a dungeon feature.

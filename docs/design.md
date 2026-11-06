@@ -371,6 +371,29 @@ For the smaller version, roughly Link's Awakening's island: 60 to 100 screens, t
 
 Open question: screen-by-screen camera (classic Zelda, easier to build and design puzzles for, and it feels like a surveyor's grid) versus continuous scrolling. Leaning screens for the overworld and dungeons; try both in the slice.
 
+### The town's shape
+
+The town is a spine with branches, not a line or a full grid: nine or ten screens, densest in the middle, with the reservoir pulling one side of the map down. Screens sit on a grid, north is up, and the arrival screen is (0, 0).
+
+```
+              x0            x1            x2            x3
+north:    [mine road]   [stewards']   [dam road]
+middle:   [arrival] -   [square]   -  [church]   -  [shore, dock]
+south:                  [fields]      [reservoir     [reservoir]
+                                       shore]
+```
+
+- *The street is the spine.* It runs west to east through arrival, square and church to the shore. You come in from the dry edge and walk toward the water.
+- *The water is south-east.* Dry is north-west. How green a place is follows how near it is to the water, or to where the stewards send it, so when the reservoir drops the green pulls back toward the south-east in rings, not along one line. The square is the one four-way screen, so most schedules cross it and walks stay short.
+- *North is power.* The mine road is next to arrival, so the first dungeon is visible from the start. The stewards' hill (the Weller house, the ledgers) and the dam road are up where the water is controlled.
+- *South is water.* Fields, then the reservoir shore and the reservoir itself. From the shore and dock the steeple tip shows above the water.
+- *One loop.* The dam road comes back down to the church, a shortcut to open once you have walked it from the far side.
+- *Screens are open to each other.* Trees close only the outer edge of the map. Between two screens the ground just continues, so the town reads as one place; gating comes from things in the world (water, fences, gates, the dam), not tree walls.
+- *Interiors are separate scenes* behind doors and do not count toward the screen total. They are house-sized (see `InteriorShell`).
+- *Space is kept for growth:* the corners (3, -1) and (0, 1) are empty on purpose, and the dam itself could sit past the dam road.
+
+`tools/town_plan.py` holds this plan as data (screens, links, the reservoir) and roughs in every screen that isn't hand-built yet.
+
 ## Dungeons
 
 Every dungeon is a real place with a reason to exist, so the dungeon *is* the lore. Each one is a bit like a crime scene you piece together. Bosses are big set pieces rather than monsters: a huge animal, a machine failing, a chase, a flood.

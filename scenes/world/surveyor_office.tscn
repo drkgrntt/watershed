@@ -1,33 +1,41 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/world/room_shell.tscn" id="1_shell"]
+[ext_resource type="PackedScene" path="res://scenes/world/interior_shell.tscn" id="1_shell"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/clock_hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://scenes/world/door.tscn" id="4_door"]
 [ext_resource type="Script" path="res://scripts/spawn_point.gd" id="5_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/villager.tscn" id="6_villager"]
+[ext_resource type="Resource" path="res://data/dialogue/amos_cobb.tres" id="7_dialogue"]
 
 [node name="SurveyorOffice" type="Node2D"]
 
-[node name="RoomShell" parent="." instance=ExtResource("1_shell")]
+[node name="InteriorShell" parent="." instance=ExtResource("1_shell")]
+size_tiles = Vector2i(16, 10)
 
 [node name="Doormat" type="ColorRect" parent="."]
-offset_left = 304.0
-offset_top = 304.0
-offset_right = 336.0
-offset_bottom = 320.0
+offset_left = 112.0
+offset_top = 128.0
+offset_right = 144.0
+offset_bottom = 144.0
 color = Color(0.35, 0.22, 0.2, 1)
 
 [node name="ExitDoor" parent="." instance=ExtResource("4_door")]
-position = Vector2(320, 312)
+position = Vector2(128, 136)
 destination = "res://scenes/world/town.tscn"
 arrival_id = &"office_door"
 
 [node name="Entrance" type="Marker2D" parent="."]
-position = Vector2(320, 280)
+position = Vector2(128, 112)
 script = ExtResource("5_spawn")
 id = &"entrance"
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(320, 280)
+position = Vector2(128, 112)
 
 [node name="ClockHud" parent="." instance=ExtResource("3_hud")]
+
+[node name="AmosCobb" parent="." instance=ExtResource("6_villager")]
+position = Vector2(176, 56)
+character_id = &"amos_cobb"
+dialogue = ExtResource("7_dialogue")

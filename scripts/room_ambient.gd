@@ -12,7 +12,7 @@ extends CanvasModulate
 ## Colours multiplied over the whole picture. Mid-value on purpose: dim
 ## should read as a place, not as a blackout.
 @export var lit_color: Color = Color(1.0, 1.0, 1.0)
-@export var dim_color: Color = Color(0.5, 0.48, 0.56)
+@export var dim_color: Color = Color(0.64, 0.62, 0.7)
 @export var dark_color: Color = Color(0.06, 0.06, 0.12)
 ## How quickly the colour eases to the new level. Higher is quicker.
 @export var ease_speed: float = 4.0

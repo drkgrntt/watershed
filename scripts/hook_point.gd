@@ -18,6 +18,10 @@ const GROUP: StringName = &"hook_points"
 ## Seconds the hook holds on while the thing moves. Shared by the staff's
 ## animation and the owner's own movement so the two stay in step.
 @export var drag_time: float = 0.25
+## Nearest distance the hook will catch this from. Negative uses the
+## hook's own minimum (it leaves close range to the strike); a point that
+## has no strike alternative can set it small so it can be pulled up close.
+@export var min_range: float = -1.0
 
 
 func _ready() -> void:

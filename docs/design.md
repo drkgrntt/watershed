@@ -498,9 +498,9 @@ Guardrails:
 *Air.* Each room owns its air, like local water. An air zone has one of three levels:
 - *Clean.* Normal lantern.
 - *Thin.* The flame flickers and the light shrinks. Nothing else happens. This is the warning.
-- *Dead.* The lantern goes out and cannot be relit until the player is out of the zone. The room is dark, but nothing hurts. No damage, no timer, no fail state: dark is the whole cost, so a 6-year-old can walk it and a 40-year-old can find the better route.
+- *Dead.* Every light burns small and low, the lantern included, but nothing goes out. Nothing hurts. No damage, no timer, no fail state: a short reach of light is the whole cost, so a 6-year-old can walk it and a 40-year-old can find the better route.
 
-*Using the dark sparingly (revised after the first test).* Full dark is too hard to solve puzzles in, so the mine is not dark everywhere. Most of the middle galleries are *dim* (the player can read the layout without the lantern, and the lantern adds detail: probe marks, chalk, writing, what is in the corner), and the lantern's job is to reveal, not to make navigation possible. Believable reasons for the difference: miners kept lamps burning along the main haulage and at junctions, and daylight comes down the shafts; side galleries and the far workings were never lit. Dead air is rare, one or two short pockets, always with a guide through it (a rail to follow, a lit lamp at the far end), and never the place for a hard puzzle. Even in dead air a faint ember of light stays around the player, so it is dim rather than black. Ambient darkness is a per-room setting, in three steps (lit, dim, dark), with dark kept for a screen or two.
+*Light is the only air signal (revised after playtest 4).* The whole floor is dim, at the level of the old side-gallery dark room, and the air is invisible: no tint, no change in ambient light, so there is nothing to see into from the next patch over and nothing that changes on entering. What air changes is how well a light burns. Lamps are the strong light: they shine far and light most of a screen. The player's lantern does a decent job on its own. In thin air a light flickers and shrinks a little; in dead air it shrinks a lot and burns low. Nothing is ever snuffed, so a lamp or the lantern can always be lit. Rooms can be split in two air qualities (the hall and the timber run are half thin), so a lamp or the lantern visibly swells when you cross into clean air. Dead air is rare, one or two short pockets, always with a guide through it, and never the place for a hard puzzle.
 
 *Reading the air (signposting).* The flame leans toward fresh air, so a draught is something you can follow. Dead zones have a chalk tick and a still, heavy look at the edge. Thin air always comes before dead air on the main path.
 
@@ -508,16 +508,20 @@ Guardrails:
 
 *The official map.* A framed copy of the company's plan hangs at the landing. It is wrong in three small ways that the player discovers by walking: a drift it shows is really a collapse, a gallery it omits is the real way on, and a blank block in the middle is the size of the sealed section. For now it is a readable prop with placeholder art. It becomes a notebook page later, which fills in the real tunnels beside the official ones. Unreadable-by-design text is never needed; it is a picture.
 
-*Layout (about nine screens, one scene, same method as the upper workings).*
-1. *Landing.* Stairs, the official map, a first thin-air patch. Teaches the flicker and the lean.
-2. *Draught hall.* Follow the lean to a shaft ring; hook it to open the shutter and clear the hall.
-3. *Dead gallery.* A dead pocket on the only rail. The lantern goes out; ride a cart through it by feel.
-4. *Timber run.* Props and beams in thin air. Knock one out to open a way, but it fouls the next room.
-5. *Two-vent room.* Two plates, two carts, one vent to purge a pocket that holds a key lever. Reuses the AND gate.
-6. *Mismatch room.* The map's drift is rubble. Probe in the dark to find the real way, a hollow wall a cart can break.
-7. *Loop back.* A one-way shortcut to the landing, opened from the far side.
-8. *Side gallery (optional).* Dead air and a reward (TODO).
-9. *Stairs down.* Locked by the last vent (clear the final pocket) so the player has to have understood air.
+*Puzzle rules for this floor.* A trigger and the thing it changes share a screen, or are joined by something the player can see and follow (a cart on a rail, a draught, a lamp seen through a doorway). The one exception is the *master lever*: it and every gate it opens share a tint (amber bands). Those gates are met locked earlier, on more than one screen, so throwing the lever reads as "all those paths I wasn't sure about are open now". Rooms are *chains*: each step enables the next, and the player can see the next one waiting.
+
+*Layout (built, greybox: nine screens in one scene, `middle_galleries.tscn`).*
+1. *Landing (0,0).* Lit by lamps, the stairs up, the official map (placeholder), a thin patch where the flame leans back toward the entrance. The pile in the south wall opens only from the loop-back side.
+2. *Draught hall (1,0).* A chain: knock the prop (from either side) to clear the partition pile; push the cart in the east chamber onto the plate; the plate lifts the gate to a small alcove; inside, strike or hook the ring. The ring opens the shutter (clears the thin air) and the gate in the south doorway.
+3. *Dead gallery (1,1).* A chain: knock the prop to clear the pile on the cart's rail; ride the cart, bracing the beam, across the chasm in dead air. Two amber-banded gates here are locked: south (to the mismatch room) and west (to the loop-back).
+4. *Timber run (2,1).* A chain: knock the prop to clear the pile on the branch north; flip the switch so the cart turns north; ride up, bracing a beam, into the two-vent room.
+5. *Two-vent room (2,0).* A chain: flip the switch so the carried cart turns onto line B and rests on its plate; the local cart rests on plate A; the shutter (needs both) purges the dead pocket and lifts the alcove gate; the master lever is inside. Throw it and the three amber gates open (dead gallery south and west, loop-back south). A prop on the west side clears a pile into the draught hall: the way back to the dead gallery.
+6. *Loop back (0,1).* Brace past a beam, knock a prop, and the pile in the landing's south wall opens. The amber gate in the south wall leads to the side gallery.
+7. *Side gallery (0,2), optional.* Thin air and dark, with chalk ticks to a reward (TODO). Light the lamps along the trail by hand, and knock the prop at the far end to clear the map's drift: the pile that blocks the mismatch room's west door from the other side. A one-way shortcut, opened from the far side.
+8. *Mismatch room (1,2).* A chain and a deduction. Knock the prop to clear the pile on the cart's rail. The rail forks three times with three switches, leading to four wall ends (north, east, south, and a fourth off the south branch). Probe all four: exactly one is hollow, and it is the end of the longest route (south branch, then east). Set the switches to send the cart there, and it smashes the boards. The map's west drift is a collapse from this side.
+9. *Stairs down (2,2).* A chain: the cart rolls through the broken wall down a slope onto a plate well short of the doorway, which lifts the gate; inside, a lever and a ring open a shutter and clear the dead air. The stairs are a marker for now. A prop here opens a pile into the timber run: a shortcut back up.
+
+*Lamps.* Old oil lamps on posts are the answer to "where do I go" and to eye strain. Lit lamps mark the way on (the next exit glows); the rest start unlit. Touch an unlit lamp with the lit lantern and it stays lit. Some can only be lit by the room (a vent opening, a wall breaking), so they double as progress markers. A lamp in bad air burns smaller and lower, and swells when a vent clears the air, which is the visible reward for a vent puzzle. The whole floor is dim, so lamps are what make a room readable.
 
 *Build order (small steps).* (a) An air zone and the lantern's flicker, tested in one room. (b) Vent shutter with a plate, a hooked ring and a lever input. (c) Dead air and the relight rule. (d) The nine screens, generated like the upper workings. (e) The map prop. Greybox only.
 

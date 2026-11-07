@@ -2,6 +2,72 @@
 
 Why things are the way they are. Newest first. Design-level changes belong in `design.md`; this is for build-time choices, placeholder values, and known shortcuts.
 
+## 2026-11-07: Cart drift after dismount, found
+
+- A temporary trace showed the cart moving 0.15 px with zero velocity, its only contact the Player. That was the cart's own collision recovery against the player's body as they stepped off, enough to slip off a plate (the centre tolerance is 6 px and carts often rest near the edge). The cart now has a collision exception for the player: it never reacts to the player's body, and the player still collides with it. Pushing is unchanged (read from the player's slide collisions). Trace removed. The held-key and 15-frame guards stay.
+
+## 2026-11-07: Cart drift after dismount (third fix)
+
+- Still happening in the two-vent room after parking the cart on dismount. I could not reproduce it (no Godot binary here), so the cause is still unconfirmed. Rather than guess a fourth specific cause, a cart now only counts a push when the player is holding a move key in that direction (`_player_means_it`), and ignores pushes for 15 frames after a dismount. That rules out every accidental contact (landing against the cart, wall depenetration, stale collisions). If it still moves, the cause is not the player: look at the plate, the switch snap, or `_stay_on_rail`.
+
+## 2026-11-07: Probe room, matching ends
+
+- The three decoy ends had buffer stops and rails that stopped short; the real end had neither (a plain wall over the barricade, rail running to it). That gave it away. Buffers removed and all four rails now run to about 18 px from a plain wall, so the four ends look the same until probed. Decoy carts just stop against the wall.
+
+## 2026-11-07: Cart drifts after dismount (second fix)
+
+- The earlier fixes (`_stay_on_rail`, lower slope pull) did not cover this. Likely causes: the rider's speed (up to 90) carried the cart on after stepping off, and the player's stale slide collisions (none update while riding) read as a push for a frame or two. Now stepping off zeroes the cart's velocity and ignores pushes for 3 physics frames. Slopes still pull a parked cart. Unconfirmed on the real thing.
+
+## 2026-11-07: Playtest 4 follow-ups (rings, probe room, lamps)
+
+- *Rings.* Derek did not want to hit them, just pull them from near. `HookPoint.min_range` (negative means use the hook's default) lets a point be caught from close; `VentPull.close_range` sets it to 6. A strike still works as a fallback.
+- *Probe room.* Only the real route had a downhill, so the slope gave the answer away. All four routes now end on a slope. Not changed: the pile and prop at the start, and the real route still needs two diverted switches. If it is still too easy, next ideas are a second real-looking hollow-sounding end, or hiding which switches matter.
+- *Lamps.* Side gallery down to one lamp (the middle one). Added a lit `MapLamp` beside the official map in the landing.
+
+## 2026-11-07: Light effectiveness is the air signal (playtest 4)
+
+- *Why.* Tinted air zones let the player see into bad air from good air, then the view dropped on entering. Clunky. Also too many things were visible, so the air did not read as bad.
+- *What changed.* The floor's ambient default is now DARK (the side-gallery look Derek liked); LandingLit and SideDark zones removed. `AirZone` draws only in the editor. The lantern no longer snuffs or refuses to light in dead air: `dead_scale` 0.45, `dead_energy` 0.6 (replacing the ember), thin `thin_scale` 0.7. Lamps are bigger and brighter (scale 2.8, energy 1.3) and read the air at their own position with `AirZone.level_at()`: thin 0.75 size and 0.85 energy, dead 0.5 and 0.55. HallThin and TimberThin are now half-rooms.
+- *Placeholder values.* All of the above are exports, untested for feel. Lamps at 2.8 may flood the screen; try 2.2.
+- *Known gaps.* `air_test.tscn` and `air_vent_test.tscn` still use the old ambient zones. Probe rings and chalk are not dimmed or revealed by light specifically.
+
+## 2026-11-07: Playtest 3 (stairs room, side gallery, probe puzzle)
+
+- *Stairs room.* The cart stopped right in front of the gate and blocked the way in. The plate and buffer moved well back (to x=326 and 340 in the room), and the doorway moved to y=240 to match the mismatch room's new exit.
+- *Side gallery.* The lamp did nothing because the room was dead air, where the lantern will not light. That was not by design. Now thin air (the lantern works), still dark, with three hand-lit lamps along the chalk trail. The room also had a pile with no way through; the map's drift can now be cleared from this side by a prop (a one-way shortcut into the mismatch room), which keeps the twist (the drift exists on the map; it is collapsed from the mismatch side).
+- *Probe puzzle.* The probe room was too obvious (the rail led straight to the wall). Now the rails fork three times to four wall ends, one hollow. Probing decides where to route the cart, so probing is a deduction, not a confirmation. The hollow end is deliberately the longest route (two diverted switches). The last stretch has a slope so the cart arrives fast enough.
+- Untested. Risk: the cart needs to keep enough speed through two corners; the slope is meant to cover it.
+
+## 2026-11-07: Puzzles reworked into chains, one master lever
+
+- Playtest: remote levers (a switch that opens a door elsewhere) read as obtuse. New rule: trigger and effect share a screen or are joined by something visible (a rail with a cart on it). Exception: the master lever, whose gates all share an amber tint and are seen locked beforehand.
+- Removed: key lever opening the dead-gallery gate, the timber-run plate opening a mismatch gate, the key lever as a stairs shutter input. Banded gates (dead gallery south and west, loop-back south) are tinted with `modulate` on the gate, so no script change.
+- The master lever sits in the two-vent room's alcove, so that room is on the required path: timber run, two-vent room, then back through the west pile into the hall and down. Required length is now back to the whole spine.
+- Every room is a chain of three or four steps. New pieces in the scene: a branch off the dead-gallery line (switch in the timber run) that carries the cart into the two-vent room (switch there to line B); a rail from the mismatch room through the broken wall, with a slope, to a plate in the stairs room; a partition, cart and plate in the draught hall.
+- The stairs room's shutter lost the key-lever input; it is lever and ring, inside the gate.
+- Known risks, all untested: the cart's speed through the broken wall and down the slope; the carried cart turning at two switches; the rider bracing a beam going north; the hall partition pile blocking the return path without a second prop (there is one on each side).
+
+## 2026-11-07: Lamps, interconnection, ring fix
+
+- `MineLamp`: a lamp with a wide warm light. `starts_lit` marks the way on; `touch_to_light` lets the lit lantern light it by hand (via `Player.has_lit_lantern()` so the lamp doesn't reach into the player); with touch off only `light()` works, wired from a signal. Lamps stay lit (no dousing). Placeholder art: a post and a flame square. 14 lamps in the middle galleries. The "lightable lamps" idea left `ideas.md`.
+- Interconnection: a plate on the end of the dead-gallery line (the ridden cart) opens a gate on the mismatch room's cart rail; the key lever is also the stairs shutter's third input (`inputs_required` 3); a new link and pile joins the timber run to the stairs room, opened from the stairs side.
+- Rings: they were only hookable in a 32 to 72px band, so standing close did a swing that missed. `VentPull` now also has a Hurtbox, so a strike works up close and the hook works further off. The dead band between the two is about 10px. Ring a bit bigger.
+- Untested; the linear-first-pass idea is shelved for now, to see how it plays with lamps.
+
+## 2026-11-07: Less dark after the first playtest
+
+- Playtest: straining to see in the dark rooms is eye strain, not challenge, and wandering without a sense of being on the right track feels off.
+- Quick fix: dim is brighter (0.5/0.48/0.56 to 0.64/0.62/0.7), and the dark zones in the draught hall and the mismatch room are gone. Only the optional side gallery is still dark. The mismatch room's probe-in-the-dark idea is dropped for now.
+- Not done, proposed instead: lit lamps marking the way on (wayfinding and a believable light source), and a more linear first pass. See the reply for this step.
+
+## 2026-11-07: The nine middle galleries (step d)
+
+- Generated by `tools/mine_middle.py` into `middle_galleries.tscn`, importing helpers from `tools/mine_upper.py` (same rule: stop running it once hand-edited in the editor). Components are all existing ones plus the vents; no new scripts.
+- Cross-room wiring is plain signals in one scene (the two-vent room's lever opens the dead gallery's gate; the loop-back prop opens the landing's pile). It is what makes the floor send you elsewhere.
+- Deviations from the design: the timber run does not foul the next room (dropped); the side gallery's east door is blocked by a permanent pile (the map's drift is shared with the mismatch room's west door).
+- Known rough edges: probe rings and chalk are dimmed by the dark (no light-immune drawing yet, so "probe rings stay visible in the dark" only holds near the lantern); the stairs down is a marker; the landing's stairs up is a marker with no link to the upper workings (`from_above` spawn exists, nothing uses it); gates re-close if their shutter closes; no reward items.
+- Never run: all of this is untested in the editor. Expect to find mistakes in positions and wiring.
+
 ## 2026-11-07: Vents (middle galleries step b)
 
 - `VentShutter`: a louvred shutter with the same `open()`/`close()` counter as MineGate (so `inputs_required` 2 is an AND of two inputs), reporting `opened`/`closed`. It does not touch air itself: the room connects `opened` to an AirZone's new `clear()` and `closed` to `foul()`. `foul()` goes back to whatever level the zone had in the scene, so a vent can never make air worse than it started.

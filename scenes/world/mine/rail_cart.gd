@@ -51,12 +51,28 @@ var _rider: Player
 # through this point. Set whenever the axis is locked.
 var _rail_origin: Vector2 = Vector2.ZERO
 var _hurtbox: Hurtbox
+# Physics frames to ignore pushing after the rider steps off. The player's
+# last slide collisions are stale while riding (no move_and_slide runs), so
+# without this the old shove from before boarding would nudge the cart.
+var _push_ignore_frames: int = 0
 
 
 func _ready() -> void:
 	_lock_axis(axis)
 	_add_hurtbox()
 	_add_interactable()
+	# Deferred: the player may not be in its group yet.
+	_ignore_player.call_deferred()
+
+
+# The cart never reacts to the player's body itself (pushing is done by
+# reading the player's slide collisions). Otherwise the cart's own collision
+# recovery, when the player steps off beside it, nudges it off the rail
+# position by a fraction of a pixel: enough to drop off a pressure plate.
+func _ignore_player() -> void:
+	var player: PhysicsBody2D = get_tree().get_first_node_in_group("player") as PhysicsBody2D
+	if player != null:
+		add_collision_exception_with(player)
 
 
 func speed() -> float:
@@ -105,7 +121,13 @@ func redirect(direction: Vector2) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var push: Vector2 = _ride_direction() if _rider != null else _push_direction()
+	var push: Vector2 = Vector2.ZERO
+	if _rider != null:
+		push = _ride_direction()
+	elif _push_ignore_frames > 0:
+		_push_ignore_frames -= 1
+	else:
+		push = _push_direction()
 	if push != Vector2.ZERO:
 		var top: float = ride_max_speed if _rider != null else max_speed
 		var rate: float = ride_acceleration if _rider != null else push_acceleration
@@ -143,9 +165,17 @@ func _push_direction() -> Vector2:
 		if collision.get_collider() != self:
 			continue
 		var along: float = (-collision.get_normal()).dot(axis)
-		if absf(along) >= push_alignment:
+		if absf(along) >= push_alignment and _player_means_it(axis * signf(along)):
 			return axis * signf(along)
 	return Vector2.ZERO
+
+
+# A push only counts if the player is holding a move key that way. Without
+# this, anything that merely brings the player against the cart (stepping
+# off, being nudged out of a wall) would shove it along the rail.
+func _player_means_it(direction: Vector2) -> bool:
+	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	return input.dot(direction) > 0.5
 
 
 # The staff only hits Hurtboxes. Built here so the cart scene needs no
@@ -223,6 +253,10 @@ func _leave() -> void:
 	var side: Vector2 = axis.orthogonal() * 20.0
 	for offset: Vector2 in [side, -side, axis * 20.0, -axis * 20.0]:
 		if _spot_is_free(global_position + offset):
+			# Stepping off parks the cart: otherwise the rider's speed
+			# carries it on down the rail, which reads as it shifting.
+			velocity = Vector2.ZERO
+			_push_ignore_frames = 15
 			_rider.dismount(global_position + offset)
 			_rider = null
 			_hurtbox.set_deferred("monitorable", true)

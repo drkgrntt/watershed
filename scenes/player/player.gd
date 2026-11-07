@@ -109,6 +109,11 @@ func dismount(spot: Vector2) -> void:
 	collision_mask = _walk_mask
 
 
+## Whether the lantern is lit right now (a lamp asks before it catches).
+func has_lit_lantern() -> bool:
+	return _lantern.is_on
+
+
 func is_riding() -> bool:
 	return _mount != null
 

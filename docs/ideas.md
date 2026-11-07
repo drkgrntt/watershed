@@ -20,7 +20,3 @@ Things worth keeping that we are not building now. Add the date and a line on wh
 - *Clock HUD as a sun/moon icon instead of text.* Fits "icons over text" and the 6-year-old pillar.
 - *Pocket watch UI to choose a rest time.* Already floated in the design doc; the slice only skips to the next period.
 - *Signs with a small picture instead of (or beside) the words.* A loaf for the bakery, a cross for the church, a quill for the ledger office. Fits "icons over text" and a young reader. Signs show plain words for now.
-
-## Lightable lamps (2026-11-07)
-
-Old oil lamps on posts along the mine's main drift. Touch one with the lit lantern and it stays lit, lighting a patch of the room for good. Gives a believable reason for lit and unlit areas, a visible record of progress, and a safe spot in dead air. Not building now; revisit when the per-room ambient setting exists.

@@ -96,7 +96,8 @@ func _find_point(facing: Vector2) -> HookPoint:
 		var offset: Vector2 = point.global_position - global_position
 		var forward: float = offset.dot(facing)
 		var sideways: float = absf(offset.cross(facing))
-		if forward < min_range or forward > max_range or sideways > aim_half_width:
+		var nearest: float = min_range if point.min_range < 0.0 else point.min_range
+		if forward < nearest or forward > max_range or sideways > aim_half_width:
 			continue
 		if forward < best_forward:
 			best = point

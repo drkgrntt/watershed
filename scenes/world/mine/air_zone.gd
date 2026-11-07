@@ -1,8 +1,8 @@
 @tool
 class_name AirZone
 extends Node2D
-## A patch of air in a room: clean, thin (the lantern flickers) or dead (the
-## lantern goes out). It has no collision; whoever cares asks `contains()`,
+## A patch of air in a room: clean, thin (lights flicker and shrink) or dead
+## (lights burn low). Nothing is snuffed. It has no collision; whoever cares asks `contains()`,
 ## like HookPoint and ProbePoint. A vent or shutter changes it with
 ## set_level(), and the room wires that up.
 ## @tool so the patch shows (and resizes) in the editor.
@@ -64,9 +64,23 @@ func contains(point: Vector2) -> bool:
 	return Rect2(global_position - size * 0.5, size).has_point(point)
 
 
-# Greybox look only: a tint by level and arrows along the draught. Real
-# signposting (dust, chalk, stillness) comes with art.
+## The worst air at `point` among all zones in the tree. Light sources that
+## are not the player (lamps) use this to know how well they burn.
+static func level_at(tree: SceneTree, point: Vector2) -> Level:
+	var worst: Level = Level.CLEAN
+	for node: Node in tree.get_nodes_in_group(GROUP):
+		var zone: AirZone = node as AirZone
+		if zone != null and zone.level > worst and zone.contains(point):
+			worst = zone.level
+	return worst
+
+
+# Editor aid only. In the game the air is invisible: you could otherwise see
+# into bad air from good air, and the room would seem to change on entering.
+# The only signal is how well the light burns.
 func _draw() -> void:
+	if not Engine.is_editor_hint():
+		return
 	var tint: Color = Color(0, 0, 0, 0)
 	match level:
 		Level.THIN:
@@ -81,6 +95,6 @@ func _draw() -> void:
 	var x: float = -size.x * 0.5 + step * 0.5
 	while x < size.x * 0.5:
 		var centre: Vector2 = Vector2(x, 0.0)
-		draw_line(centre - draught * 6.0 + across * 4.0, centre + draught * 6.0, Color(1, 1, 1, 0.15), 1.0)
-		draw_line(centre - draught * 6.0 - across * 4.0, centre + draught * 6.0, Color(1, 1, 1, 0.15), 1.0)
+		draw_line(centre - draught * 6.0 + across * 4.0, centre + draught * 6.0, Color(1, 1, 1, 0.4), 1.0)
+		draw_line(centre - draught * 6.0 - across * 4.0, centre + draught * 6.0, Color(1, 1, 1, 0.4), 1.0)
 		x += step

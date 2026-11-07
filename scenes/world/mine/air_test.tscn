@@ -1,9 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/clock_hud.tscn" id="2_hud"]
 [ext_resource type="Script" path="res://scenes/world/mine/air_zone.gd" id="3_air"]
 [ext_resource type="Script" path="res://scenes/world/world_camera.gd" id="4_cam"]
+[ext_resource type="Script" path="res://scripts/room_ambient.gd" id="5_ambient"]
+[ext_resource type="Script" path="res://scripts/ambient_zone.gd" id="6_zone"]
 
 [sub_resource type="RectangleShape2D" id="Wall_h"]
 size = Vector2(640, 16)
@@ -13,8 +15,20 @@ size = Vector2(16, 336)
 
 [node name="AirTest" type="Node2D"]
 
-[node name="Darkness" type="CanvasModulate" parent="."]
-color = Color(0.06, 0.06, 0.12, 1)
+[node name="Ambient" type="CanvasModulate" parent="."]
+script = ExtResource("5_ambient")
+
+[node name="LitZone" type="Node2D" parent="."]
+position = Vector2(103, 168)
+script = ExtResource("6_zone")
+size = Vector2(174, 300)
+level = 0
+
+[node name="DarkZone" type="Node2D" parent="."]
+position = Vector2(517, 168)
+script = ExtResource("6_zone")
+size = Vector2(214, 300)
+level = 2
 
 [node name="Ground" type="ColorRect" parent="."]
 offset_left = 0.0

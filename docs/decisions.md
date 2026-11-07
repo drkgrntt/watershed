@@ -2,6 +2,13 @@
 
 Why things are the way they are. Newest first. Design-level changes belong in `design.md`; this is for build-time choices, placeholder values, and known shortcuts.
 
+## 2026-11-07: Ambient light setting
+
+- `RoomAmbient` (a CanvasModulate, one per scene) plus `AmbientZone` rectangles in `scripts/`. Default level everywhere, zones override it, darker wins on overlap. Zones rather than one value per scene, because the mine is one scene of many screens and the floor needs lit, dim and dark parts. Colours ease between levels (`ease_speed`), so the camera sliding to the next screen never snaps.
+- Placeholder colours: lit white, dim (0.5, 0.48, 0.56), dark (0.06, 0.06, 0.12, the same as before). All exports, tune by eye.
+- Zones read the player by group each frame, like the air zones. Zones draw only in the editor.
+- Wired into `air_test.tscn` only (lit on the west, dim in the middle, dark on the east). `upper_workings.tscn` is untouched, so it stays fully lit.
+
 ## 2026-11-07: Lantern range 0.6 to 0.9
 
 - The light's `texture_scale` went from 0.6 (about 77px radius) to 0.9 (about 115px), so a lit lantern shows more of a screen in dim and dark rooms. It applies everywhere the player goes, including the first-slice dark room. Thin air and the ember scale from this base, so they grew too.

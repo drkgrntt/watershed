@@ -2,6 +2,25 @@
 
 Why things are the way they are. Newest first. Design-level changes belong in `design.md`; this is for build-time choices, placeholder values, and known shortcuts.
 
+## 2026-11-07: Hook-a-rail-across-a-pit
+
+- Reused Plank and Gap unchanged. The pit's Gap is on layers 8 and 1 (player and cart), so the cart stops at the edge; bridging opens only the plank's lane. New scene content only, no new scripts.
+- The pit sits in the lower half of the plate room, so the player can walk round it; only the cart needs the bridge. The rail is cut into two pieces around it, with the plank carrying a rail strip.
+- Known: if the cart is already pushed against the pit edge, it blocks the hooking spot (the hook reaches 72px). Hook first, then push. Not guarded.
+
+## 2026-11-07: Mine feedback pass (brace on foot, carried cart, probe purpose)
+
+- *Brace lesson on foot.* Two beams in the mouth-to-yard doorway, before any cart. The chasm beam is now the combination test.
+- *Carried cart.* The chasm rail runs through the east doorway into the plate room and ends on a plate there. The room has no cart for it, so the player has to ride the chasm cart over. Removed the plate room's first local cart and line.
+- *Probe purpose.* A wall-coloured cover hides a rotten barricade in the probe screen's wall; tapping the hollow spot hides the cover. A cart on a short vertical rail (it ends at the blank wall, which is the in-world hint) smashes it open to an alcove. Reward is a TODO. Known shortcut: the cart can be pushed into the wall without probing, since the cover is only visual.
+- Added no new scripts; all done by `tools/mine_upper.py` plus the `found` signal wired to `hide`.
+
+## 2026-11-07: Shortcut rail (seen early, solved later)
+
+- The brace room's shortcut doorway moved to y=250. A rail runs from a cart in that room, through the wall, to a plate in the cart yard that opens a nook. In the yard the rail comes out of the rubble pile, so the player sees it before they can use it.
+- The yard nook has a placeholder reward marker and a "TODO: reward" label (the label sits in the open yard, so it is visible without the puzzle; remove it when the real reward exists).
+- Known: the weak-wall cart's rail crosses this one in the brace room. Carts only move along their own axes and the two never meet, but the crossing may look odd.
+
 ## 2026-11-06
 
 - *Mine depth pass on the upper workings.* Each screen now has more than one step, and the pacing budget (30 to 45 minutes a first run; 25 to 30 screens over three floors) is in `design.md`. Changes in `tools/mine_upper.py`: the mouth's prop takes two hits; the cart yard has two carts, a plate on the straight line, and a gate on the branch (cart A parks on the plate, cart B goes down the branch; a cart sent down first waits at the gate, and needs a strike once the gate opens because the slope ends just before the barricade); the chasm has a `SaggingBeam` across the rail, braced from the cart (the ride and the brace combine); the plate room has two carts, two plates and a gate that needs both (`MineGate.inputs_required`, counting `open()` calls), with a rise on the second line that needs a strike; the brace screen has a prop and a pile in its west wall, a one-way shortcut back to the cart yard. `SaggingBeam`'s clear-sensor is now a little narrower than the beam, so something waiting right against it does not keep it from dropping. Not done: more screens (the floor target is 8 to 10; there are 5), the chasm's lever from the cart, rewards for the optional detours (there is no item system), and any timing of a real playthrough.

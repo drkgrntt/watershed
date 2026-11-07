@@ -2,6 +2,22 @@
 
 Why things are the way they are. Newest first. Design-level changes belong in `design.md`; this is for build-time choices, placeholder values, and known shortcuts.
 
+## 2026-11-07: Lantern range 0.6 to 0.9
+
+- The light's `texture_scale` went from 0.6 (about 77px radius) to 0.9 (about 115px), so a lit lantern shows more of a screen in dim and dark rooms. It applies everywhere the player goes, including the first-slice dark room. Thin air and the ember scale from this base, so they grew too.
+
+## 2026-11-07: Lantern ember, dark used sparingly
+
+- After trying the air test: full dark in dead air is too hard for puzzles. Dead air now leaves an ember glow (`ember_energy` 0.3, `ember_scale` 0.4) around the player instead of nothing, whether or not the lantern was lit.
+- Design change: most of the floor is dim rather than dark, dead air is one or two short guided pockets, and ambient darkness becomes a per-room three-step setting (lit, dim, dark). Written into `design.md`. Not built yet: the per-room ambient setting and the lit lamps. Lightable lamps (the lantern relights an old lamp, which stays lit) are a good fit and go to `ideas.md`.
+
+## 2026-11-07: Middle galleries step (a), air zones and the lantern
+
+- `AirZone` (Node2D, @tool): a rectangle with a level (clean, thin, dead) and a draught direction. No collision; `AirSense` (a code-built child of the player, like Probe) reads the zones by group each frame and hands the worst one to the lantern. `set_level()` and `level_changed` are there for the vents in the next step.
+- Lantern: thin air shrinks the light (0.65x), flickers it with noise, and leans it toward the draught by 8px; dead air snuffs it and refuses to light. A lantern snuffed while lit relights by itself on leaving the dead air, so a young player isn't stuck in the dark after getting out. All of it is `@export` for tuning.
+- Greybox look: zones tint themselves (amber for thin, teal-dark for dead) and draw faint draught arrows. This is a stand-in for the in-world cues (stillness, chalk), not the ship look.
+- Test bed: `scenes/world/mine/air_test.tscn`. Not wired to anything yet.
+
 ## 2026-11-07: Bigger plate
 
 - The plate was 20x20, the same as a cart, so a cart hid it completely and the pressed colour was invisible. Now 26x26 with a 24x24 face, leaving a 2px lit border around a resting cart (32x32 was tried first and read as huge). The trigger (sensor and centring radius) is unchanged.

@@ -45,6 +45,8 @@ var _hop_time: float = 0.0
 # The staff's probe and brace, built in code so the player scene stays as is.
 var _probe: Probe = Probe.new()
 var _brace: Brace = Brace.new()
+# Tells the lantern about bad air.
+var _air_sense: AirSense = AirSense.new()
 # Shows what the staff button would do special right now.
 var _staff_prompt: StaffPrompt = StaffPrompt.new()
 
@@ -65,6 +67,8 @@ func _ready() -> void:
 	add_child(_probe)
 	add_child(_brace)
 	add_child(_staff_prompt)
+	_air_sense.lantern = _lantern
+	add_child(_air_sense)
 
 
 ## Resting happens at beds (RestSpot). The rest key stays as a dev shortcut

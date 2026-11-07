@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Generates scenes/world/mine/upper_workings.tscn: the mine's upper
+workings as five connected screens (one scene, so puzzle state persists
+between screens, with the screen-by-screen WorldCamera).
+
+Run: python3 tools/mine_upper.py
+
+This is scaffolding. Re-running overwrites the scene, so once the layout is
+hand-edited in the Godot editor, stop running it (the same rule as the town
+blockout). Screen (sx, sy) starts at pixel (sx*640, sy*336).
+
+Layout (north up):
+
+    (0,0) mouth --> (1,0) cart yard         (2,0) brace and probe
+                        |                        ^
+                        v                        |
+                    (1,1) chasm ride ------> (2,1) cart and plate
+"""
+import math
+
+SW, SH = 640, 336
+WALL = 16
+GAP = 32
+
+# ---- data ---------------------------------------------------------------
+SCREENS = [(0, 0), (1, 0), (1, 1), (2, 1), (2, 0)]
+# (screen, edge, position along the edge in screen-local pixels)
+LINKS = [
+    ((0, 0), "E", 160),
+    ((1, 0), "S", 240),
+    ((1, 1), "E", 120),
+    ((2, 1), "N", 480),
+]
+OPPOSITE = {"E": "W", "W": "E", "N": "S", "S": "N"}
+STEP = {"E": (1, 0), "W": (-1, 0), "S": (0, 1), "N": (0, -1)}
+
+GROUND = (0.2, 0.17, 0.16)
+WALL_COLOR = (0.3, 0.27, 0.27)
+RAIL = (0.38, 0.32, 0.27)
+BUFFER = (0.55, 0.2, 0.2)
+CHASM = (0.03, 0.03, 0.05)
+
+
+def origin(screen):
+    return screen[0] * SW, screen[1] * SH
+
+
+def gaps():
+    """{(screen, edge): [position, ...]} including each link's far side."""
+    out = {}
+    for screen, edge, pos in LINKS:
+        out.setdefault((screen, edge), []).append(pos)
+        dx, dy = STEP[edge]
+        other = (screen[0] + dx, screen[1] + dy)
+        out.setdefault((other, OPPOSITE[edge]), []).append(pos)
+    return out
+
+
+def split(lo, hi, holes):
+    """Segments of [lo, hi] left after cutting a GAP-wide hole at each centre."""
+    cuts = sorted((c - GAP // 2, c + GAP // 2) for c in holes)
+    segs, cursor = [], lo
+    for a, b in cuts:
+        if a > cursor:
+            segs.append((cursor, a))
+        cursor = b
+    if cursor < hi:
+        segs.append((cursor, hi))
+    return segs
+
+
+def border_walls():
+    rects = []
+    g = gaps()
+    for screen in SCREENS:
+        ox, oy = origin(screen)
+        for edge in "NSWE":
+            holes = g.get((screen, edge), [])
+            if edge in "NS":
+                y = 0 if edge == "N" else SH - WALL
+                for a, b in split(0, SW, holes):
+                    rects.append((ox + a, oy + y, b - a, WALL))
+            else:
+                x = 0 if edge == "W" else SW - WALL
+                for a, b in split(0, SH, holes):
+                    rects.append((ox + x, oy + a, WALL, b - a))
+    return rects
+
+
+# ---- scene text builder -------------------------------------------------
+class Scene:
+    def __init__(self):
+        self.ext = {}      # id -> (type, path)
+        self.sub = {}      # id -> size
+        self.nodes = []
+        self.connections = []
+
+    def ext_res(self, key, rtype, path):
+        self.ext[key] = (rtype, path)
+        return f'ExtResource("{key}")'
+
+    def shape(self, w, h):
+        key = f"Rect_{w}x{h}"
+        self.sub[key] = (w, h)
+        return f'SubResource("{key}")'
+
+    def node(self, name, ntype, parent=None, props=None, instance=None):
+        head = f'[node name="{name}"'
+        if instance:
+            head += f' parent="{parent}" instance={instance}]'
+        else:
+            head += f' type="{ntype}"'
+            if parent is not None:
+                head += f' parent="{parent}"'
+            head += "]"
+        lines = [head]
+        for k, v in (props or {}).items():
+            lines.append(f"{k} = {v}")
+        self.nodes.append("\n".join(lines))
+
+    def connect(self, signal, src, dst, method):
+        self.connections.append(
+            f'[connection signal="{signal}" from="{src}" to="{dst}" method="{method}"]'
+        )
+
+    def text(self):
+        parts = [f"[gd_scene load_steps={1 + len(self.ext) + len(self.sub)} format=3]", ""]
+        for key, (rtype, path) in self.ext.items():
+            parts.append(f'[ext_resource type="{rtype}" path="{path}" id="{key}"]')
+        parts.append("")
+        for key, (w, h) in self.sub.items():
+            parts.append(f'[sub_resource type="RectangleShape2D" id="{key}"]')
+            parts.append(f"size = Vector2({w}, {h})")
+            parts.append("")
+        parts.append("\n\n".join(self.nodes))
+        if self.connections:
+            parts.append("")
+            parts.append("\n".join(self.connections))
+        return "\n".join(parts) + "\n"
+
+
+def v(x, y):
+    return f"Vector2({x}, {y})"
+
+
+def col(c, a=1):
+    return f"Color({c[0]}, {c[1]}, {c[2]}, {a})"
+
+
+def rect_props(x, y, w, h, color):
+    return {
+        "offset_left": float(x), "offset_top": float(y),
+        "offset_right": float(x + w), "offset_bottom": float(y + h),
+        "color": col(color),
+    }
+
+
+def build():
+    s = Scene()
+    PACK = "PackedScene"
+    shell_unused = None
+    player = s.ext_res("player", PACK, "res://scenes/player/player.tscn")
+    hud = s.ext_res("hud", PACK, "res://scenes/ui/clock_hud.tscn")
+    door = s.ext_res("door", PACK, "res://scenes/world/door.tscn")
+    spawn = s.ext_res("spawn", "Script", "res://scripts/spawn_point.gd")
+    cart = s.ext_res("cart", PACK, "res://scenes/world/mine/rail_cart.tscn")
+    switch = s.ext_res("switch", PACK, "res://scenes/world/mine/track_switch.tscn")
+    barricade = s.ext_res("barricade", PACK, "res://scenes/world/mine/rotten_barricade.tscn")
+    slope = s.ext_res("slope", PACK, "res://scenes/world/mine/rail_slope.tscn")
+    plate = s.ext_res("plate", PACK, "res://scenes/world/mine/pressure_plate.tscn")
+    gate = s.ext_res("gate", PACK, "res://scenes/world/mine/mine_gate.tscn")
+    prop = s.ext_res("prop", PACK, "res://scenes/world/mine/timber_prop.tscn")
+    rubble = s.ext_res("rubble", PACK, "res://scenes/world/mine/rubble.tscn")
+    beam = s.ext_res("beam", PACK, "res://scenes/world/mine/sagging_beam.tscn")
+    probe = s.ext_res("probe", "Script", "res://scripts/probe_point.gd")
+    camera = s.ext_res("camera", "Script", "res://scenes/world/world_camera.gd")
+
+    s.node("UpperWorkings", "Node2D")
+
+    # Floors, one per screen.
+    for i, screen in enumerate(SCREENS):
+        ox, oy = origin(screen)
+        s.node(f"Ground{i}", "ColorRect", ".", rect_props(ox, oy, SW, SH, GROUND))
+
+    # The chasm: blocks the player (layer 4), not carts.
+    cx, cy, cw, ch = 940, 352, 64, 304
+    s.node("Chasm", "StaticBody2D", ".", {
+        "position": v(cx + cw // 2, cy + ch // 2),
+        "collision_layer": 8, "collision_mask": 0,
+    })
+    s.node("CollisionShape2D", "CollisionShape2D", "Chasm", {"shape": s.shape(cw, ch)})
+    s.node("Visual", "ColorRect", "Chasm", rect_props(-cw // 2, -ch // 2, cw, ch, CHASM))
+
+    # Rails (visual only; carts are held to them in code).
+    rails = [
+        (736, 157, 320, 6),      # cart yard, main line
+        (877, 160, 6, 176),      # cart yard, branch down to the barricade
+        (877, 336, 6, 104),      # chasm screen, where the first cart parks
+        (716, 563, 488, 6),      # chasm screen, the cart that crosses
+        (1336, 513, 259, 6),     # plate screen
+    ]
+    for i, r in enumerate(rails):
+        s.node(f"Rail{i}", "ColorRect", ".", rect_props(*r, RAIL))
+
+    # A trestle carries the rail over the chasm: a plank deck under it. It is
+    # drawn after the chasm and rails so the line visibly crosses the drop.
+    s.node("TrestleDeck", "ColorRect", ".", rect_props(936, 559, 72, 14, (0.33, 0.24, 0.16)))
+    for i in range(5):
+        s.node(f"TrestleTie{i}", "ColorRect", ".", rect_props(942 + i * 14, 557, 5, 18, (0.42, 0.3, 0.2)))
+    s.node("TrestleRail", "ColorRect", ".", rect_props(936, 563, 72, 6, RAIL))
+
+    # Walls: screen borders with doorways, plus the interior ones.
+    walls = border_walls()
+    walls += [
+        (1296, 142, 448, 16),    # brace screen divider, west of the beam
+        (1776, 142, 128, 16),    # ... and east of it
+        (1320, 200, 240, 16),    # the probe wall
+    ]
+    s.node("Walls", "StaticBody2D", ".")
+    for i, (x, y, w, h) in enumerate(walls):
+        s.node(f"Shape{i}", "CollisionShape2D", "Walls",
+               {"position": v(x + w / 2, y + h / 2), "shape": s.shape(w, h)})
+        s.node(f"Visual{i}", "ColorRect", "Walls", rect_props(x, y, w, h, WALL_COLOR))
+
+    # Rail stoppers.
+    buffers = [
+        (732, 160, 8, 20), (1060, 160, 8, 20),     # cart yard
+        (880, 446, 20, 8),                          # first cart parks here
+        (712, 566, 8, 20), (1208, 566, 8, 20),     # across the chasm
+        (1332, 516, 8, 20), (1591, 516, 8, 20),    # plate screen (the second stops a cart on the plate)
+    ]
+    s.node("Buffers", "StaticBody2D", ".")
+    for i, (x, y, w, h) in enumerate(buffers):
+        s.node(f"Shape{i}", "CollisionShape2D", "Buffers",
+               {"position": v(x, y), "shape": s.shape(w, h)})
+        s.node(f"Visual{i}", "ColorRect", "Buffers",
+               rect_props(x - w / 2, y - h / 2, w, h, BUFFER))
+
+    # Daylight at the mouth, and the mat in front of the exit door.
+    s.node("Daylight", "ColorRect", ".", rect_props(0, 144, 16, 32, (0.85, 0.8, 0.55)))
+    s.node("Doormat", "ColorRect", ".", rect_props(20, 148, 32, 24, (0.24, 0.2, 0.19)))
+    s.node("ExitDoor", "Node2D", ".", {
+        "position": v(36, 160),
+        "destination": '"res://scenes/world/town.tscn"',
+        "arrival_id": '&"mine_door"',
+    }, instance=door)
+    s.node("Entrance", "Marker2D", ".", {
+        "position": v(72, 160), "script": f'ExtResource("spawn")', "id": '&"entrance"',
+    })
+
+    # (0,0) the mouth: knock out the prop to clear the rubble.
+    s.node("MouthRubble", "StaticBody2D", ".", {"position": v(640, 160), "size": v(32, 32)},
+           instance=rubble)
+    s.node("MouthProp", "StaticBody2D", ".", {"position": v(580, 120)}, instance=prop)
+    s.connect("knocked_out", "MouthProp", "MouthRubble", "clear")
+
+    # (1,0) the cart yard: route the cart down the branch to the barricade.
+    s.node("YardCart", "CharacterBody2D", ".", {"position": v(800, 160)}, instance=cart)
+    s.node("YardSwitch", "Node2D", ".", {"position": v(880, 160)}, instance=switch)
+    s.node("YardSlope", "Area2D", ".", {
+        # Starts at the junction, so a cart that turns onto the branch at any
+        # speed starts rolling instead of stalling on a flat stretch first.
+        "position": v(880, 238), "size": v(32, 156), "downhill": v(0, 1), "pull": 90.0,
+    }, instance=slope)
+    s.node("YardBarricade", "StaticBody2D", ".", {"position": v(880, 336)}, instance=barricade)
+
+    # (1,1) the chasm: ride the second cart across.
+    s.node("ChasmCart", "CharacterBody2D", ".", {"position": v(840, 566)}, instance=cart)
+
+    # (2,1) the plate: park a cart on it to open the gate north.
+    s.node("PlateCart", "CharacterBody2D", ".", {"position": v(1390, 516)}, instance=cart)
+    s.node("Plate", "Node2D", ".", {"position": v(1580, 516)}, instance=plate)
+    s.node("PlateGate", "StaticBody2D", ".", {
+        "position": v(1760, 336), "rotation": round(math.pi / 2, 5),
+    }, instance=gate)
+    s.connect("pressed", "Plate", "PlateGate", "open")
+    s.connect("released", "Plate", "PlateGate", "close")
+
+    # (2,0) brace the beam to get north; probe the wall for something hollow.
+    s.node("Beam", "StaticBody2D", ".", {
+        "position": v(1760, 150), "rotation": round(math.pi / 2, 5),
+    }, instance=beam)
+    for i, (x, hollow) in enumerate([(1380, False), (1440, True), (1500, False)]):
+        props = {"position": v(x, 218), "script": 'ExtResource("probe")'}
+        if hollow:
+            props["hollow"] = "true"
+        s.node(f"Probe{i}", "Node2D", ".", props)
+    s.node("StairsDown", "ColorRect", ".", rect_props(1720, 40, 80, 50, (0.1, 0.09, 0.09)))
+    s.node("StairsLabel", "Label", ".", {
+        "offset_left": 1690.0, "offset_top": 96.0, "offset_right": 1850.0,
+        "offset_bottom": 119.0, "text": '"(down to the middle galleries)"',
+    })
+
+    s.node("Player", "CharacterBody2D", ".", {"position": v(72, 160)}, instance=player)
+    s.node("WorldCamera", "Camera2D", ".", {"script": 'ExtResource("camera")'})
+    s.node("HudStrip", "CanvasLayer", ".")
+    s.node("Strip", "ColorRect", "HudStrip", {
+        "offset_top": 336.0, "offset_right": 640.0, "offset_bottom": 360.0,
+        "color": col((0.094, 0.078, 0.145)),
+    })
+    s.node("ClockHud", "CanvasLayer", ".", instance=hud)
+    return s
+
+
+if __name__ == "__main__":
+    out = "scenes/world/mine/upper_workings.tscn"
+    with open(out, "w") as f:
+        f.write(build().text())
+    print("wrote", out)

@@ -433,6 +433,8 @@ The first dungeon. Every mechanic is something that would really be in an old mi
 4. *The sealed section.* Jonas's secret.
 5. *The den.* The bear, and the way out to the hills.
 
+*Upper workings layout (built, greybox).* Five screens in one scene, so a puzzle's state carries between them: the *mouth* (strike a rotten prop to clear the rubble; teaches that the staff breaks brittle things), the *cart yard* (flip the switch with a strike and send a cart down a slope to smash a barricade; teaches switches, momentum, gravity), the *chasm* (ride a second cart across a gap; teaches riding), the *plate room* (park a cart on a plate to open a gate; teaches the cart as a weight), and the *brace and probe screen* (brace a sagging beam to slip under it; tap the wall to find the hollow spot). The hollow spot opens nothing until the iron-shod tip exists. The way on, down to the middle galleries, is a marker for now.
+
 *Dungeon tool: an iron-shod staff tip.* It breaks loose rock and rotten timber, opening the deeper mine and cracked rock across the valley. (Strike already breaks brittle things like a rotten barricade; the tip is what handles *rock*. It is a separate, heavier end from the hook's iron tip described above, so the two must read differently in the art.)
 
 Not all of these need to ship. Town plus one or two of these is a real first game.

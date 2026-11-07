@@ -43,6 +43,8 @@ signal rider_left
 var _player: CharacterBody2D
 # Gravity gathered this frame from any RailSlopes the cart is on.
 var _pull: Vector2 = Vector2.ZERO
+# Real speed over the last few physics frames, newest last.
+var _recent_speeds: Array[float] = [0.0, 0.0, 0.0, 0.0]
 var _rider: Player
 var _hurtbox: Hurtbox
 
@@ -63,6 +65,19 @@ func speed() -> float:
 ## about an impact or about being at rest.
 func actual_speed() -> float:
 	return get_real_velocity().length()
+
+
+## The fastest real speed over the last few frames (about 70 ms). A fast
+## cart can go from full speed to stopped inside one frame when it hits
+## something, so anything that asks "how hard did it hit?" must use this,
+## not actual_speed(), which by then already reads the stop.
+func recent_speed() -> float:
+	return _recent_speeds.max()
+
+
+## Whether the player is riding this cart.
+func has_rider() -> bool:
+	return _rider != null
 
 
 ## The direction of travel, or ZERO when (nearly) at rest.
@@ -106,6 +121,8 @@ func _physics_process(delta: float) -> void:
 	# Whatever happened, a cart on rails can only go along the rails.
 	velocity = axis * velocity.dot(axis)
 	move_and_slide()
+	_recent_speeds.pop_front()
+	_recent_speeds.append(actual_speed())
 
 
 # The player's move_and_slide() records what it bumped into last frame.

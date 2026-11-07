@@ -33,7 +33,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	for body: Node2D in _sensor.get_overlapping_bodies():
 		var cart: RailCart = body as RailCart
-		if cart != null and cart.actual_speed() >= min_smash_speed:
+		if cart != null and cart.recent_speed() >= min_smash_speed:
 			_break()
 			return
 
@@ -54,7 +54,7 @@ func _break() -> void:
 # A slow bump rattles the boards so the player can see it was close.
 func _on_body_entered(body: Node2D) -> void:
 	var cart: RailCart = body as RailCart
-	if _broken or cart == null or cart.actual_speed() >= min_smash_speed:
+	if _broken or cart == null or cart.recent_speed() >= min_smash_speed:
 		return
 	if _tween:
 		_tween.kill()

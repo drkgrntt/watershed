@@ -16,6 +16,11 @@ signal broken
 @export var break_shake: float = 3.0
 @export var break_shake_time: float = 0.15
 
+## While concealed the boards cannot be broken, however fast the cart. A
+## room uses this for a wall that must be found (probed) before it can be
+## smashed, so the two always happen in that order. Call reveal() to arm it.
+@export var concealed: bool = false
+
 var _broken: bool = false
 var _tween: Tween
 
@@ -28,8 +33,13 @@ func _ready() -> void:
 	_sensor.body_entered.connect(_on_body_entered)
 
 
+## Arms the boards: from now on a fast enough cart breaks them.
+func reveal() -> void:
+	concealed = false
+
+
 func _physics_process(_delta: float) -> void:
-	if _broken:
+	if _broken or concealed:
 		return
 	for body: Node2D in _sensor.get_overlapping_bodies():
 		var cart: RailCart = body as RailCart
@@ -54,7 +64,7 @@ func _break() -> void:
 # A slow bump rattles the boards so the player can see it was close.
 func _on_body_entered(body: Node2D) -> void:
 	var cart: RailCart = body as RailCart
-	if _broken or cart == null or cart.recent_speed() >= min_smash_speed:
+	if _broken or concealed or cart == null or cart.recent_speed() >= min_smash_speed:
 		return
 	if _tween:
 		_tween.kill()

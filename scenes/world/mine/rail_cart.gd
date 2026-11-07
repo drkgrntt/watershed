@@ -46,6 +46,10 @@ var _pull: Vector2 = Vector2.ZERO
 # Real speed over the last few physics frames, newest last.
 var _recent_speeds: Array[float] = [0.0, 0.0, 0.0, 0.0]
 var _rider: Player
+# A point on the rail the cart is on. Collisions (the rider stepping off, a
+# wall) can nudge the cart sideways, so each frame it is put back on the line
+# through this point. Set whenever the axis is locked.
+var _rail_origin: Vector2 = Vector2.ZERO
 var _hurtbox: Hurtbox
 
 
@@ -121,6 +125,7 @@ func _physics_process(delta: float) -> void:
 	# Whatever happened, a cart on rails can only go along the rails.
 	velocity = axis * velocity.dot(axis)
 	move_and_slide()
+	_stay_on_rail()
 	_recent_speeds.pop_front()
 	_recent_speeds.append(actual_speed())
 
@@ -239,3 +244,11 @@ func _spot_is_free(spot: Vector2) -> bool:
 
 func _lock_axis(direction: Vector2) -> void:
 	axis = Vector2(absf(direction.x), absf(direction.y)).normalized()
+	_rail_origin = global_position
+
+
+# Velocity is already along the axis, but sliding off the rider or a corner
+# can still move the cart across it. Without this it could end up off the
+# rail with no way back.
+func _stay_on_rail() -> void:
+	global_position = _rail_origin + axis * (global_position - _rail_origin).dot(axis)

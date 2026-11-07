@@ -274,6 +274,13 @@ def build():
         "position": v(72, 160), "script": f'ExtResource("spawn")', "id": '&"entrance"',
     })
 
+    # Plates go in before any cart so a cart is drawn on top of the plate it
+    # rests on, not under it.
+    s.node("YardPlate", "Node2D", ".", {"position": v(1049, 160)}, instance=plate)
+    s.node("PlateOne", "Node2D", ".", {"position": v(1580, 566)}, instance=plate)
+    s.node("PlateTwo", "Node2D", ".", {"position": v(1580, 606)}, instance=plate)
+    s.node("NookPlate", "Node2D", ".", {"position": v(1108, 250)}, instance=plate)
+
     # (0,0) the mouth: a sturdier prop, so the first strike wobbles it and the
     # player learns to keep hitting.
     s.node("MouthRubble", "StaticBody2D", ".", {"position": v(640, 160), "size": v(32, 32)},
@@ -302,7 +309,6 @@ def build():
     s.node("YardPlateSlope", "Area2D", ".", {
         "position": v(965, 160), "size": v(160, 40), "downhill": v(1, 0), "pull": 60.0,
     }, instance=slope)
-    s.node("YardPlate", "Node2D", ".", {"position": v(1049, 160)}, instance=plate)
     s.node("YardGate", "StaticBody2D", ".", {
         "position": v(880, 328), "rotation": round(math.pi / 2, 5),
     }, instance=gate)
@@ -320,11 +326,9 @@ def build():
     # plate is on the end of the chasm line and has no cart of its own: bring
     # the one you rode over. The second line has a local cart and a rise in
     # it, so that cart needs a strike.
-    s.node("PlateOne", "Node2D", ".", {"position": v(1580, 566)}, instance=plate)
     s.node("PlateCartTwo", "CharacterBody2D", ".", {"position": v(1380, 606)}, instance=cart)
-    s.node("PlateTwo", "Node2D", ".", {"position": v(1580, 606)}, instance=plate)
     s.node("PlateRise", "Area2D", ".", {
-        "position": v(1490, 606), "size": v(120, 40), "downhill": v(-1, 0), "pull": 70.0,
+        "position": v(1490, 606), "size": v(120, 40), "downhill": v(-1, 0), "pull": 30.0,
     }, instance=slope)
     # A rail section lies beyond the pit. Hook its eye bolt from the near
     # edge to drag it across; then the cart can roll over.
@@ -354,9 +358,10 @@ def build():
         s.node(f"Probe{i}", "Node2D", ".", props)
     # The wall at x=1440 is thin: a cart on the rail below runs up to it. A
     # cover the colour of the wall hides the planks until the spot is probed.
-    s.node("WeakWall", "StaticBody2D", ".", {"position": v(1440, 208)}, instance=barricade)
+    s.node("WeakWall", "StaticBody2D", ".", {"position": v(1440, 208), "concealed": "true"}, instance=barricade)
     s.node("WeakWallCover", "ColorRect", ".", rect_props(1424, 200, 32, 16, WALL_COLOR))
     s.connect("found", "Probe1", "WeakWallCover", "hide")
+    s.connect("found", "Probe1", "WeakWall", "reveal")
     s.node("WeakRail", "ColorRect", ".", rect_props(1437, 224, 6, 76, RAIL))
     s.node("WeakCart", "CharacterBody2D", ".", {
         "position": v(1440, 290), "axis": v(0, 1),
@@ -375,7 +380,6 @@ def build():
     # ride the cart on the rail below out of this room, through the wall, and
     # park it on the plate.
     s.node("ShortcutCart", "CharacterBody2D", ".", {"position": v(1600, 250)}, instance=cart)
-    s.node("NookPlate", "Node2D", ".", {"position": v(1108, 250)}, instance=plate)
     s.node("NookGate", "StaticBody2D", ".", {
         "position": v(1216, 286), "rotation": round(math.pi / 2, 5),
     }, instance=gate)

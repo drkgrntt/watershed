@@ -493,6 +493,32 @@ Guardrails:
 - No circular dependencies (A needs B, B needs A) and no chains that a timing window can silently break for anything essential.
 - Keep it as data, and have a small validation script check the trust graph for cycles and unreachable rewards. Good job for Claude Code.
 
+*Middle galleries (the test floor), design.* Reached by the stairs from the upper workings. The player knows carts, timber, brace, probe and hook by now; this floor tests them in the dark and adds one new idea, bad air.
+
+*Air.* Each room owns its air, like local water. An air zone has one of three levels:
+- *Clean.* Normal lantern.
+- *Thin.* The flame flickers and the light shrinks. Nothing else happens. This is the warning.
+- *Dead.* The lantern goes out and cannot be relit until the player is out of the zone. The room is dark, but nothing hurts. No damage, no timer, no fail state: dark is the whole cost, so a 6-year-old can walk it and a 40-year-old can find the better route.
+
+*Reading the air (signposting).* The flame leans toward fresh air, so a draught is something you can follow. Dead zones have a chalk tick and a still, heavy look at the edge. Thin air always comes before dead air on the main path.
+
+*Changing the air.* Vents and shutters are gates that clear or fill a zone: a plate under a cart, a hooked ring, a lever. Knocking out a timber prop can collapse a pile onto a vent and foul a room on purpose. Carts and tools work in the dark, and the probe's rings stay visible in the dark, so probing is how you read a dark room.
+
+*The official map.* A framed copy of the company's plan hangs at the landing. It is wrong in three small ways that the player discovers by walking: a drift it shows is really a collapse, a gallery it omits is the real way on, and a blank block in the middle is the size of the sealed section. For now it is a readable prop with placeholder art. It becomes a notebook page later, which fills in the real tunnels beside the official ones. Unreadable-by-design text is never needed; it is a picture.
+
+*Layout (about nine screens, one scene, same method as the upper workings).*
+1. *Landing.* Stairs, the official map, a first thin-air patch. Teaches the flicker and the lean.
+2. *Draught hall.* Follow the lean to a shaft ring; hook it to open the shutter and clear the hall.
+3. *Dead gallery.* A dead pocket on the only rail. The lantern goes out; ride a cart through it by feel.
+4. *Timber run.* Props and beams in thin air. Knock one out to open a way, but it fouls the next room.
+5. *Two-vent room.* Two plates, two carts, one vent to purge a pocket that holds a key lever. Reuses the AND gate.
+6. *Mismatch room.* The map's drift is rubble. Probe in the dark to find the real way, a hollow wall a cart can break.
+7. *Loop back.* A one-way shortcut to the landing, opened from the far side.
+8. *Side gallery (optional).* Dead air and a reward (TODO).
+9. *Stairs down.* Locked by the last vent (clear the final pocket) so the player has to have understood air.
+
+*Build order (small steps).* (a) An air zone and the lantern's flicker, tested in one room. (b) Vent shutter with a plate, a hooked ring and a lever input. (c) Dead air and the relight rule. (d) The nine screens, generated like the upper workings. (e) The map prop. Greybox only.
+
 ### Collectibles
 
 Two tiers, so they matter *and* there's always something nearby to find.

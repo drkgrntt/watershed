@@ -2,6 +2,28 @@
 
 Why things are the way they are. Newest first. Design-level changes belong in `design.md`; this is for build-time choices, placeholder values, and known shortcuts.
 
+## 2026-11-07: Bigger plate
+
+- The plate was 20x20, the same as a cart, so a cart hid it completely and the pressed colour was invisible. Now 26x26 with a 24x24 face, leaving a 2px lit border around a resting cart (32x32 was tried first and read as huge). The trigger (sensor and centring radius) is unchanged.
+
+## 2026-11-07: Playtest fixes (plates, rise, weak wall)
+
+- *Cart under the plate.* Draw order follows scene order, and the plates were added after the carts. The generator now adds every plate before any cart.
+- *Cart rolled back when the rider got off.* Most likely the rise in the plate room's second line: its pull (70) beat roll friction (35), so a cart left on it ran back down the moment the rider stopped pushing. Pull is now 30, under friction, so a cart parks anywhere on it. The rise now only slows a climb; a strike still helps. Not reproduced, so if it still happens it needs another look.
+- *Weak wall.* Found out of order: a cart could smash the boards before the wall was probed, since the cover was only visual. RottenBarricade gained `concealed` and `reveal()`. The weak wall starts concealed and the probe's `found` signal reveals it (and hides the cover), so the order is always probe, then break. A concealed barricade is just solid and does not rattle.
+
+## 2026-11-07: Carts are held on their rail line
+
+- Stepping off a cart could nudge it sideways off the rail, with no way to get it back. The cart now remembers a point on its rail (set when the axis locks, which includes at a switch, where the cart is already snapped to the junction) and projects itself back onto that line after each move. Cause not confirmed (likely the dismount overlapping the cart); the clamp fixes it whatever the source.
+
+## 2026-11-07: Middle galleries design pass
+
+- Bad air has three levels (clean, thin, dead) and no damage. Dead air only puts the lantern out. Why: the low-floor pillar; dark is already a meaningful cost, and a hurt-by-air system would need balance and an assist toggle.
+- The flame leans toward fresh air, so the signpost is in the world (matches the signposting rule). Thin air always precedes dead air on the main path.
+- Air is owned by the room, not a global (same rule as local water).
+- The official map is a prop with placeholder art for now; the notebook version comes later.
+- Not built yet: nothing in this entry is code. First build step is the air zone and the lantern flicker.
+
 ## 2026-11-07: Hook-a-rail-across-a-pit
 
 - Reused Plank and Gap unchanged. The pit's Gap is on layers 8 and 1 (player and cart), so the cart stops at the edge; bridging opens only the plank's lane. New scene content only, no new scripts.

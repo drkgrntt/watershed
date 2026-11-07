@@ -22,6 +22,11 @@ var _tween: Tween
 
 
 func _ready() -> void:
+	# Just inside the beam's own footprint, so something waiting right up
+	# against it (a cart that has stopped at the beam) does not count as "under".
+	var sensor_shape: RectangleShape2D = RectangleShape2D.new()
+	sensor_shape.size = Vector2(12, 30)
+	($ClearSensor/CollisionShape2D as CollisionShape2D).shape = sensor_shape
 	_point.braced.connect(_on_braced)
 	_point.released.connect(_on_released)
 

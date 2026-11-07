@@ -8,10 +8,14 @@ signal opened
 signal closed
 
 @export var starts_open: bool = false
+## How many open() calls must be standing before the gate opens. 2 makes it
+## an "and" of two plates. Each close() takes one back.
+@export var inputs_required: int = 1
 ## Seconds the bars take to slide away.
 @export var slide_time: float = 0.2
 
 var is_open: bool = false
+var _inputs: int = 0
 var _tween: Tween
 
 @onready var _collision: CollisionShape2D = $CollisionShape2D
@@ -24,13 +28,15 @@ func _ready() -> void:
 
 
 func open() -> void:
-	if not is_open:
+	_inputs += 1
+	if _inputs >= inputs_required and not is_open:
 		_set_open(true, true)
 		opened.emit()
 
 
 func close() -> void:
-	if is_open:
+	_inputs = maxi(_inputs - 1, 0)
+	if _inputs < inputs_required and is_open:
 		_set_open(false, true)
 		closed.emit()
 

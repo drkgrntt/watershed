@@ -30,6 +30,7 @@ LINKS = [
     ((1, 0), "S", 240),
     ((1, 1), "E", 120),
     ((2, 1), "N", 480),
+    ((2, 0), "W", 230),     # the shortcut back to the cart yard, opened from this side
 ]
 OPPOSITE = {"E": "W", "W": "E", "N": "S", "S": "N"}
 STEP = {"E": (1, 0), "W": (-1, 0), "S": (0, 1), "N": (0, -1)}
@@ -197,7 +198,8 @@ def build():
         (877, 160, 6, 176),      # cart yard, branch down to the barricade
         (877, 336, 6, 104),      # chasm screen, where the first cart parks
         (716, 563, 488, 6),      # chasm screen, the cart that crosses
-        (1336, 513, 259, 6),     # plate screen
+        (1336, 513, 259, 6),     # plate screen, first line
+        (1336, 603, 259, 6),     # plate screen, second line (with a rise in it)
     ]
     for i, r in enumerate(rails):
         s.node(f"Rail{i}", "ColorRect", ".", rect_props(*r, RAIL))
@@ -224,10 +226,11 @@ def build():
 
     # Rail stoppers.
     buffers = [
-        (732, 160, 8, 20), (1060, 160, 8, 20),     # cart yard
+        (732, 160, 8, 20), (1060, 160, 8, 20),     # cart yard (the second stops a cart on the plate)
         (880, 446, 20, 8),                          # first cart parks here
         (712, 566, 8, 20), (1208, 566, 8, 20),     # across the chasm
         (1332, 516, 8, 20), (1591, 516, 8, 20),    # plate screen (the second stops a cart on the plate)
+        (1332, 606, 8, 20), (1591, 606, 8, 20),    # plate screen, second line
     ]
     s.node("Buffers", "StaticBody2D", ".")
     for i, (x, y, w, h) in enumerate(buffers):
@@ -248,35 +251,63 @@ def build():
         "position": v(72, 160), "script": f'ExtResource("spawn")', "id": '&"entrance"',
     })
 
-    # (0,0) the mouth: knock out the prop to clear the rubble.
+    # (0,0) the mouth: a sturdier prop, so the first strike wobbles it and the
+    # player learns to keep hitting.
     s.node("MouthRubble", "StaticBody2D", ".", {"position": v(640, 160), "size": v(32, 32)},
            instance=rubble)
-    s.node("MouthProp", "StaticBody2D", ".", {"position": v(580, 120)}, instance=prop)
+    s.node("MouthProp", "StaticBody2D", ".", {"position": v(580, 120), "hits_to_break": 2},
+           instance=prop)
     s.connect("knocked_out", "MouthProp", "MouthRubble", "clear")
 
-    # (1,0) the cart yard: route the cart down the branch to the barricade.
-    s.node("YardCart", "CharacterBody2D", ".", {"position": v(800, 160)}, instance=cart)
+    # (1,0) the cart yard. Two carts, one plate at the end of the straight
+    # line, and a gate on the branch that the plate opens. Park one cart on
+    # the plate, then send the other down the branch to the barricade.
+    s.node("YardCartA", "CharacterBody2D", ".", {"position": v(840, 160)}, instance=cart)
+    s.node("YardCartB", "CharacterBody2D", ".", {"position": v(770, 160)}, instance=cart)
     s.node("YardSwitch", "Node2D", ".", {"position": v(880, 160)}, instance=switch)
+    # Starts at the junction, so a cart that turns onto the branch at any
+    # speed starts rolling instead of stalling on a flat stretch first.
     s.node("YardSlope", "Area2D", ".", {
-        # Starts at the junction, so a cart that turns onto the branch at any
-        # speed starts rolling instead of stalling on a flat stretch first.
         "position": v(880, 238), "size": v(32, 156), "downhill": v(0, 1), "pull": 90.0,
     }, instance=slope)
-    s.node("YardBarricade", "StaticBody2D", ".", {"position": v(880, 336)}, instance=barricade)
-
-    # (1,1) the chasm: ride the second cart across.
-    s.node("ChasmCart", "CharacterBody2D", ".", {"position": v(840, 566)}, instance=cart)
-
-    # (2,1) the plate: park a cart on it to open the gate north.
-    s.node("PlateCart", "CharacterBody2D", ".", {"position": v(1390, 516)}, instance=cart)
-    s.node("Plate", "Node2D", ".", {"position": v(1580, 516)}, instance=plate)
-    s.node("PlateGate", "StaticBody2D", ".", {
-        "position": v(1760, 336), "rotation": round(math.pi / 2, 5),
+    # A gentle fall on the straight line, so a cart pushed at walking pace
+    # still reaches the plate.
+    s.node("YardPlateSlope", "Area2D", ".", {
+        "position": v(965, 160), "size": v(160, 40), "downhill": v(1, 0), "pull": 60.0,
+    }, instance=slope)
+    s.node("YardPlate", "Node2D", ".", {"position": v(1049, 160)}, instance=plate)
+    s.node("YardGate", "StaticBody2D", ".", {
+        "position": v(880, 328), "rotation": round(math.pi / 2, 5),
     }, instance=gate)
-    s.connect("pressed", "Plate", "PlateGate", "open")
-    s.connect("released", "Plate", "PlateGate", "close")
+    s.node("YardBarricade", "StaticBody2D", ".", {"position": v(880, 344)}, instance=barricade)
+    s.connect("pressed", "YardPlate", "YardGate", "open")
+    s.connect("released", "YardPlate", "YardGate", "close")
+
+    # (1,1) the chasm: ride the second cart across, but a low beam is across
+    # the rail first. Stop at it, hold the staff on it to brace it up, and
+    # ride on while holding.
+    s.node("ChasmCart", "CharacterBody2D", ".", {"position": v(840, 566)}, instance=cart)
+    s.node("ChasmBeam", "StaticBody2D", ".", {"position": v(900, 566)}, instance=beam)
+
+    # (2,1) the plate room: two carts, two plates, one gate that needs both.
+    # The second line has a rise in it, so that cart needs a strike.
+    s.node("PlateCartOne", "CharacterBody2D", ".", {"position": v(1390, 516)}, instance=cart)
+    s.node("PlateOne", "Node2D", ".", {"position": v(1580, 516)}, instance=plate)
+    s.node("PlateCartTwo", "CharacterBody2D", ".", {"position": v(1380, 606)}, instance=cart)
+    s.node("PlateTwo", "Node2D", ".", {"position": v(1580, 606)}, instance=plate)
+    s.node("PlateRise", "Area2D", ".", {
+        "position": v(1490, 606), "size": v(120, 40), "downhill": v(-1, 0), "pull": 70.0,
+    }, instance=slope)
+    s.node("PlateGate", "StaticBody2D", ".", {
+        "position": v(1760, 336), "rotation": round(math.pi / 2, 5), "inputs_required": 2,
+    }, instance=gate)
+    for plate_name in ("PlateOne", "PlateTwo"):
+        s.connect("pressed", plate_name, "PlateGate", "open")
+        s.connect("released", plate_name, "PlateGate", "close")
 
     # (2,0) brace the beam to get north; probe the wall for something hollow.
+    # A prop on this side clears the pile in the west wall: the shortcut
+    # back to the cart yard, which only opens from here.
     s.node("Beam", "StaticBody2D", ".", {
         "position": v(1760, 150), "rotation": round(math.pi / 2, 5),
     }, instance=beam)
@@ -285,6 +316,10 @@ def build():
         if hollow:
             props["hollow"] = "true"
         s.node(f"Probe{i}", "Node2D", ".", props)
+    s.node("ShortcutRubble", "StaticBody2D", ".", {"position": v(1280, 230), "size": v(32, 32)},
+           instance=rubble)
+    s.node("ShortcutProp", "StaticBody2D", ".", {"position": v(1324, 262)}, instance=prop)
+    s.connect("knocked_out", "ShortcutProp", "ShortcutRubble", "clear")
     s.node("StairsDown", "ColorRect", ".", rect_props(1720, 40, 80, 50, (0.1, 0.09, 0.09)))
     s.node("StairsLabel", "Label", ".", {
         "offset_left": 1690.0, "offset_top": 96.0, "offset_right": 1850.0,

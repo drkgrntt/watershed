@@ -1,0 +1,167 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/clock_hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://scenes/world/world_camera.gd" id="camera"]
+[ext_resource type="Script" path="res://scenes/world/mine/air_zone.gd" id="air"]
+[ext_resource type="Script" path="res://scripts/room_ambient.gd" id="ambient"]
+[ext_resource type="Script" path="res://scripts/ambient_zone.gd" id="zone"]
+[ext_resource type="PackedScene" path="res://scenes/world/mine/vent_shutter.tscn" id="shutter"]
+[ext_resource type="PackedScene" path="res://scenes/world/mine/vent_pull.tscn" id="pull"]
+[ext_resource type="PackedScene" path="res://scenes/world/mine/mine_lever.tscn" id="lever"]
+[ext_resource type="PackedScene" path="res://scenes/world/mine/rail_cart.tscn" id="cart"]
+[ext_resource type="PackedScene" path="res://scenes/world/mine/pressure_plate.tscn" id="plate"]
+
+[sub_resource type="RectangleShape2D" id="Rect_640x16"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_16x336"]
+size = Vector2(16, 336)
+
+[sub_resource type="RectangleShape2D" id="Rect_8x20"]
+size = Vector2(8, 20)
+
+[node name="AirVentTest" type="Node2D"]
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+script = ExtResource("ambient")
+
+[node name="LitZone" type="Node2D" parent="."]
+position = Vector2(83, 168)
+script = ExtResource("zone")
+size = Vector2(134, 300)
+level = 0
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 336.0
+color = Color(0.2, 0.17, 0.16, 1)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Shape0" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320.0, 8.0)
+shape = SubResource("Rect_640x16")
+
+[node name="Visual0" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 16.0
+color = Color(0.3, 0.27, 0.27, 1)
+
+[node name="Shape1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320.0, 328.0)
+shape = SubResource("Rect_640x16")
+
+[node name="Visual1" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 320.0
+offset_right = 640.0
+offset_bottom = 336.0
+color = Color(0.3, 0.27, 0.27, 1)
+
+[node name="Shape2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8.0, 168.0)
+shape = SubResource("Rect_16x336")
+
+[node name="Visual2" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 16.0
+offset_bottom = 336.0
+color = Color(0.3, 0.27, 0.27, 1)
+
+[node name="Shape3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(632.0, 168.0)
+shape = SubResource("Rect_16x336")
+
+[node name="Visual3" type="ColorRect" parent="Walls"]
+offset_left = 624.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 336.0
+color = Color(0.3, 0.27, 0.27, 1)
+
+[node name="AirOne" type="Node2D" parent="."]
+position = Vector2(210, 168)
+script = ExtResource("air")
+size = Vector2(120, 304)
+level = 1
+draught = Vector2(0, -1)
+
+[node name="AirTwo" type="Node2D" parent="."]
+position = Vector2(330, 168)
+script = ExtResource("air")
+size = Vector2(120, 304)
+level = 2
+
+[node name="AirThree" type="Node2D" parent="."]
+position = Vector2(485, 168)
+script = ExtResource("air")
+size = Vector2(150, 304)
+level = 1
+draught = Vector2(0, -1)
+
+[node name="ShutterOne" parent="." instance=ExtResource("shutter")]
+position = Vector2(230, 28)
+
+[node name="ShutterTwo" parent="." instance=ExtResource("shutter")]
+position = Vector2(330, 28)
+
+[node name="ShutterThree" parent="." instance=ExtResource("shutter")]
+position = Vector2(485, 28)
+
+[node name="Ring" parent="." instance=ExtResource("pull")]
+position = Vector2(190, 48)
+
+[node name="Lever" parent="." instance=ExtResource("lever")]
+position = Vector2(262, 120)
+
+[node name="Rail" type="ColorRect" parent="."]
+offset_left = 440.0
+offset_top = 247.0
+offset_right = 540.0
+offset_bottom = 253.0
+color = Color(0.38, 0.32, 0.27, 1)
+
+[node name="Stop" type="StaticBody2D" parent="."]
+position = Vector2(534, 250)
+
+[node name="StopShape" type="CollisionShape2D" parent="Stop"]
+shape = SubResource("Rect_8x20")
+
+[node name="StopVisual" type="ColorRect" parent="Stop"]
+offset_left = -4.0
+offset_top = -10.0
+offset_right = 4.0
+offset_bottom = 10.0
+color = Color(0.55, 0.2, 0.2, 1)
+
+[node name="Plate" parent="." instance=ExtResource("plate")]
+position = Vector2(520, 250)
+
+[node name="Cart" parent="." instance=ExtResource("cart")]
+position = Vector2(455, 250)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(60, 168)
+
+[node name="WorldCamera" type="Camera2D" parent="."]
+script = ExtResource("camera")
+
+[node name="ClockHud" parent="." instance=ExtResource("hud")]
+
+[connection signal="pulled" from="Ring" to="ShutterOne" method="open"]
+[connection signal="switched_on" from="Lever" to="ShutterTwo" method="open"]
+[connection signal="switched_off" from="Lever" to="ShutterTwo" method="close"]
+[connection signal="pressed" from="Plate" to="ShutterThree" method="open"]
+[connection signal="released" from="Plate" to="ShutterThree" method="close"]
+[connection signal="opened" from="ShutterOne" to="AirOne" method="clear"]
+[connection signal="closed" from="ShutterOne" to="AirOne" method="foul"]
+[connection signal="opened" from="ShutterTwo" to="AirTwo" method="clear"]
+[connection signal="closed" from="ShutterTwo" to="AirTwo" method="foul"]
+[connection signal="opened" from="ShutterThree" to="AirThree" method="clear"]
+[connection signal="closed" from="ShutterThree" to="AirThree" method="foul"]

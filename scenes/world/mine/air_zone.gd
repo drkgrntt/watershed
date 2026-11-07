@@ -35,13 +35,29 @@ const GROUP: StringName = &"air_zones"
 		queue_redraw()
 
 
+# The air the zone goes back to when a vent closes: whatever it was in the
+# scene. A zone that starts clean has nothing to go back to.
+var _fouled_level: Level = Level.CLEAN
+
+
 func _ready() -> void:
 	if not Engine.is_editor_hint():
+		_fouled_level = level
 		add_to_group(GROUP)
 
 
 func set_level(new_level: Level) -> void:
 	level = new_level
+
+
+## A vent opened: fresh air.
+func clear() -> void:
+	level = Level.CLEAN
+
+
+## A vent closed: back to how it started.
+func foul() -> void:
+	level = _fouled_level
 
 
 func contains(point: Vector2) -> bool:

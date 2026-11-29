@@ -234,6 +234,17 @@ Each column is itself built from several people and actions.
 - Liked: Amos saw the ring while drawing the dam line, asked about it, and let it go.
 - Whoever built the dam was flooding a settlement anyway, so the ring needs no special explanation or contempt from them. Even knowing it was a grave, it was no worse than flooding anything else. They did not much care.
 
+### Living side by side
+- The two lived nearby but distinct: the town up high, the valley people down by their wells and the stones. The dam was the rift, using what the earlier trade allowed. This replaces any picture of them being driven out at the founding.
+- Most moved to the hills when the dam went in, with the town's door open behind them, and resented it. Some had already moved toward the hills at or after the founding out of discomfort, so it was not a sudden surprise.
+- The discomfort comes from the newcomers' ways more than prejudice: new works making old ones look poor or unintentionally harming them, or systems the valley people did not want.
+- Idea: a naming difference. The valley people use the plain name of their home, the town calls it "Old" something. Whose name the player writes on the map can matter. The name itself is not chosen.
+- Agreed: the town's deeper wells can be part of why the valley people's shallow wells failed and they fell short, but it stays uncertain. It was also a dry year, and nobody knew at the time.
+- Suggestion: fences, and a counted ledger where people used to give without counting, as smaller everyday frictions.
+- Agreed: one of Eben's parents first claimed the town's wells were the cause, and it was dismissed as unfounded. Later the dam went in over those wells.
+- Suggestion: Eben, raised on that story, raises it again (when going to Mr. Weller for the child, or in the new drought) and hears it dismissed a second time.
+- Suggestion: surveying lets the player compare the old wells with the town's deep ones. It makes the claim plausible without proving it, and who they show matters.
+
 ## Open
 
 ### The center
@@ -289,6 +300,8 @@ Each column is itself built from several people and actions.
 ## Conflicts with the design doc
 
 To resolve when `docs/design.md` is updated.
+
+- It, and the summary in `CLAUDE.md`, say the founders pushed the valley people out. The current leaning is that they lived side by side until the dam.
 
 - It includes a ghost town, now dropped, as the home of the scavenger fight and one inscription (Lamentations 5:4).
 - It speaks of the founders' sin, a land grab justified by a verse, and Naboth's vineyard. The crypt inscription about building a town with blood may now read as too much of a verdict.

@@ -4,3 +4,6 @@
 
 # Python bytecode from tools/
 __pycache__/
+
+# Local tool files
+.serena/

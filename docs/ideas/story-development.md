@@ -199,12 +199,47 @@ The first dungeon was built before there was a plan for what it holds in story t
 
 Each column is itself built from several people and actions.
 
+### Under the water
+- Agreed: one shared place under the water, with people's reasons splitting around it. It gives the player somewhere to arrive.
+- No single reason holds everyone. Those still there each have a real one, mixed with personal things. Those with weaker reasons have mostly left.
+- Biblical sources liked: stones set up where water covers them, for children to ask about (Joshua 4); an oath not to leave someone behind (Genesis 50, Exodus 13); a broken sworn word, and a watch kept until rain (2 Samuel 21).
+- Suggestion: Adah holds the oath about someone under the water, with her husband there too, so duty and love are hard to tell apart.
+- Suggestion: Eben holds the broken word, a debt nobody has answered for. Their son is buried in the hills, not under the water. Adah is waiting to give something and Eben to be paid, so they stay side by side for nearly opposite reasons.
+- Suggestion: the place is a set of stones. Adah sees an oath, Eben sees proof of what was owed, the town sees old rocks.
+- Suggestion: each person becomes willing or unwilling for their own reason, not the valley people as one.
+- An idea from Wind Waker worth testing: some of what is down there may be better let go.
+- The oath is about whoever led the valley people there, buried among the stones. It is a promise given about one person, not only "our dead are there".
+- The oath, in plain words: "we will not leave you until you lie in your own land." This ties it to the right of redemption, so the written agreement is about a promise as much as acres.
+- The founding trade put that grave on the wrong side of the oath. The dam put it where nobody could stand beside it. The falling water makes it reachable again, and a big storm could take it away.
+- When the oath is kept, they are free to stay and free to go. Some may leave once nothing holds them.
+- Adah and Eben argue over moving the grave to the hills: Eben says do it and be done, Adah refuses because the hills are not their own land in the sense sworn. Neither is foolish.
+- Suggestion, by ending: Valley keeps the oath; Shared keeps it only if the grave is above the new waterline; Town leaves it unkept and someone goes on watching; Lott means it can never be kept.
+
+### The one in the grave
+- The player learns a little about them across the game.
+- Remembered as wholly or mostly good, even legendary, for saving the people. Not a nuanced figure. The feeling has to be strong to last this long.
+- Something about the valley must explain why settling there saved them in a drought. There may be a spring, not as the center, or there was water then that is long gone.
+- A local legend that reaches the townspeople too, as admiration of a lesser degree.
+- Agreed: hidden water under dry ground is special enough. The water was there but unseen, and this person knew where to dig, which makes the person the wonder more than the place.
+- Suggestion: the wells were shallow and needed keeping, and have silted up or gone under. Reaching them again does not end the drought. Part of what survives is knowing how to find water, which can still be learned.
+- Suggestion: Adah's song draws on the well song of Numbers 21:17-18, where the well is dug with staves, which fits the player's probing staff.
+- Suggestion: the town has a rhyme or nickname for the same person without knowing whose it is, and the player later realizes the two are one.
+
+### The stones in play
+- Agreed order: see them early (Act 2, drowned settlement), understand them later (Act 3), risk them at the end (Act 4 rain).
+- They must be noticeable and clearly intentional. The player does not know what they are, but cannot mistake them, or the later connection is too easy to miss.
+- The center gets no dungeon of its own.
+- Suggestion: tall stones in a ring facing one flat one, unlike anything else around. The music drops out inside. The player sketches them, so the shape is in their notebook later.
+- Suggestion: people react differently to the sketch (Adah goes quiet, Mr. Weller dismisses it too quickly, Sammy counts them and the number turns up in the town rhyme).
+- Liked: Amos saw the ring while drawing the dam line, asked about it, and let it go.
+- Whoever built the dam was flooding a settlement anyway, so the ring needs no special explanation or contempt from them. Even knowing it was a grave, it was no worse than flooding anything else. They did not much care.
+
 ## Open
 
 ### The center
-- What lies under the water, and what are the valley people tending? Suggestion: the valley itself, including the people who took it.
-- What exactly was agreed, and what happened on the day of the refusal?
-- What is the price of redemption, and does the right still stand?
+- The one in the grave: their name, and the few things the player learns about them.
+- What happens at the stones in Act 4, and what the player can do there.
+- Does the design doc's healing river (Ezekiel 47) still belong at the center, or only in the rain and the ending?
 
 ### People
 - **Amos:** why come back? Suggestion: Weller asks, and Amos accepts because someone else would draw it carelessly. Also whether a valley guide looked after him on the first survey.
@@ -249,6 +284,7 @@ Each column is itself built from several people and actions.
 - A ghost town: a third empty settlement and another group of people.
 - A "secret heir" tie for the player: not needed.
 - Blackmail as the reason Amos returns: too overt.
+- A spring as the secret: not enough to keep people bound to the place, and winning it back would make the good ending cheap.
 
 ## Conflicts with the design doc
 

@@ -19,16 +19,41 @@ The first dungeon was built before there was a plan for what it holds in story t
 - Each dungeon moves the story to the next beat.
 - One required, unmissable reckoning per act. It should be obvious that more is going on underneath.
 
+### Act shape
+- A dungeon is the climax of its act. Getting to it is its own stretch of play, with its own steps (as in the Zelda games).
+- Surveying has to be fun or be no big deal.
+- Not fetch quests. Trust is earned partly by small tasks, and each is something the player does.
+- Test for any step on the road: would it still be fun if the person asking were a grey box?
+- Movement and hooking in the current build were fun to mess around with.
+- Leaning: surveying is no big deal. The map fills in by walking, with a handful of deliberate sightings per act that open particular locks.
+- Suggestion for the Act 2 road: flour errand and Adah's request; mud between the player and the settlement; Pete's boat after a couple of small jobs; cairns that point to places below (Sammy notices); a last shut door, such as a guarded shore.
+
+### Dropped location
+- No ghost town. The one real fight moves somewhere else.
+
 ### The founding
 - Not a battle. Something that looked lawful, with real ambiguity about whether it was evil.
 - The valley people could not pay what was agreed. They offered what they could, and it was not accepted.
 - What they offered was mostly service and protection, with meager goods: clearly good to the townspeople, but behind the scenes (as David's men were to Nabal's shepherds, 1 Samuel 25).
 - The refusal was not simple cruelty. It was not the agreed price, and the other side could not afford that much generosity.
 
+### Water and geography
+- Ridge, then hills, then the valley floor, with the dam at the narrow mouth and the river and city road below it. The town sits beside the reservoir, not past the dam.
+- Hill streams run only after rain. Water passes through the hills and collects at the bottom, so the valley people live on small springs.
+- Opening the dam gives back the old land and the river, and loses the stored water. In a dry year everyone would live on whatever is arriving.
+- So opening it mid-drought gets the land back and pours away the last water, which is a reason most valley people might not follow Eben.
+- The shared ending can be concrete: keep the dam but hold it lower, some old land stays dry, and both sides live with less.
+
 ### People
 - The town says "hill folk". They call themselves "valley people". These notes use "valley people".
 - Amos nudges the player to talk to people and not keep to themselves, because that is what he did and regrets. Never said outright.
 - Amos visits the water, silently.
+
+### Adah and Eben
+- Adah believes the offer from the founding is still open: it was never withdrawn, so she keeps helping.
+- "Mother" is an honorary title among the valley people, not a family tie to Eben.
+- In the drought Eben did get some water for their son. It was not enough, or not good enough, and the child died. The resentment does not need perfect logic.
+- Eben's pride was too great to move into town and get the child well, through the door that was generally open. It would not have been great enough to refuse a direct offer to nurse him, and Mr. Weller made none.
 
 ### The mine
 - The secret: valley people came to rescue town miners and some did not get out. Jonas Pell knows.
@@ -64,6 +89,17 @@ The first dungeon was built before there was a plan for what it holds in story t
 - A right of redemption: land traded for food in a dry year, to be bought back at a stated price (Leviticus 25:25-27).
 - The dam put the land under water, which quietly ended any chance to redeem it. The falling water reopens the question.
 
+### The day of the refusal
+- A dry year, when the price came due. The valley people brought mostly a promise of work and watch, plus some goods. Jacob Weller did not shout or drive anyone off, and did not accept it as payment. The goods were left on the step.
+- Jacob used them, since letting them spoil does no one any good. "I didn't ask for this."
+- Jacob actually repaid it, which is what muddies things: they could read it as dealing still open, he as a thank-you apart from the debt.
+- It happens promptly, such as the next morning.
+- No flashback. The player pieces the day together from what is left of it. Suggestion: Jacob's ledger on one side and what Adah was told on the other, agreeing on facts and differing on meaning.
+- The door into Act 2: the pattern repeats in the present. Some valley people do the town a good turn (such as mending the sluice), and the next morning Mr. Weller has the player carry flour up the hill without saying what it is for. A likely first real meeting with Adah.
+- Suggestion: the player chooses how to hand it over (thanks, payment, or just set down). Small, and nothing locks.
+- What sends the player into the drowned settlement is something personal (Adah's husband is the obvious thread), and/or something showing why the land was worth wanting back.
+- Suggestion: surveying continues. Town, then the mine checked against its wrong map, then the hills, then the exposed settlement, which nobody planned for and more than one person wants drawn.
+
 ### Timeline
 - Three or four generations: Jacob Weller (the agreement), his son (the dam), Mr. Weller, Abby.
 - Roughly: founding 90 years ago, dam 45 years ago.
@@ -84,9 +120,22 @@ The first dungeon was built before there was a plan for what it holds in story t
 - What he admits depends on who is asking, when, and their history.
 - His answer at the end depends on the ending: yes (shared), no (town). Valley and Lott are open.
 
+### Eben
+- Used to be the most faithful at keeping the offer open. Now holds that the answer was no.
+- Went to Mr. Weller once, during that drought, and has not asked again in about twenty years. The new drought wakes it.
+- Their own refusal in miniature: they gave for years without counting, and what came back was measured.
+- Was young and not yet a leader then. Mr. Weller heard later that people in the hills died, and did not connect it, or did not let himself.
+
+### Weller's open door
+- Anyone who moves into town gets the same water as everyone else, so as Mr. Weller sees it the promise was never broken.
+- Moving in would mean leaving the cairns and ending as a people. It is a second offer not accepted, this time from the town side.
+- A few may have said yes (Obie's grandmother).
+
 ### Valley people
 - Some, stirred by Eben, steal or sabotage. Others quietly and apologetically put it right. To the town it all looks the same.
 - The practice of helping continues today.
+- Their home in the hills is livable but rough: not nomads, and not quite a built village either. Many have left over the generations, and more may.
+- Descendants stay for ordinary reasons (born there, family, cost of leaving). For some, the right of redemption also lapses in spirit if nobody is left to claim it.
 
 ### Structure
 - Big beats wait for the player instead of the clock.
@@ -107,6 +156,49 @@ The first dungeon was built before there was a plan for what it holds in story t
 ### Early play
 - Walking and meeting people, small errands that teach the staff, a base surveying mechanic taught in town. Ore from the mine pays down the book.
 
+### Roads, first sketch (all suggestions)
+| Act | Road to the dungeon | Feel |
+| --- | --- | --- |
+| 1 | Small jobs that teach the staff; the mine entrance has caved in; follow a dry ditch to another way; gully and boar; lantern oil | Learning, close to town |
+| 2 | Flour errand and wolves; sling from Davy; mud; Pete and the boat; cairn lines; guarded shore | Open ground, mud and water |
+| 3 | Walk Amos's old dam line station by station, sighting what they sighted, toward their confession | Far out, climbing and sneaking |
+| 4 | Rain turns known gullies into rivers; old routes break, new ones open; trusted people open ways into the dam | Everything at once |
+
+- No rain before Act 4. The Act 3 church flood comes from tampering with water held upstream (a sluice at the dam would only drain away from the church).
+- Act 4 flips the stakes: baked ground sheds water, the reservoir climbs fast against a neglected dam, and one storm does not end a drought. Someone has to work the gates.
+- Endings come down to where the water is left: high, let out, held lower, or piped away. Lott needs signing settled before the storm, since a signature is not a gate.
+- New things to do in later acts are thin. The design doc's waders are one candidate.
+- The fight: suggestion is the scavenger crew picking over the newly exposed settlement in Act 2.
+
+### Act 3
+- A combined crypt and church dungeon works, perhaps one smaller leading into the main one (as Gerudo Fortress to Spirit Temple, or Bottom of the Well to Shadow Temple).
+- The later acts can be bigger and more complex, since the game has developed and should be harder there.
+- Suggestion: the player is sent to find the written agreement as part of the job, because a buyer will not pay for land without clear title. It is expected to show nothing. Holding the paper to block a signing was rejected as silly.
+
+### The drowned church
+- Having been under water, it carries damage, falling debris and cave-in risk.
+- Suggestion: a vertical dungeon, learned going down and escaped going up in the flood, with the bell as the set piece. Height and what floats or falls set it apart from the mine (darkness, air) and the dam (machinery, storm).
+
+### What the agreement says
+- The land was given up for food in a dry year. The valley people or their descendants may buy it back, with no end date, for a stated measure of grain with increase, or for such other payment as the holder will accept.
+- So whether decades of help count is the holder's choice, not a loophole.
+
+### How endings are reached
+- No hard branch or final menu choosing an ending, and not a last-minute persuasion of Mr. Weller.
+- Trust and the player's actions along the way decide it. Many different natural paths funnel into four outcomes.
+- Possibly, late on, the player can still change standing with some people to reach a different outcome.
+- Suggestion: no score. Each key person ends up willing or unwilling to do one thing, for reasons the player has seen, and who is willing decides the outcome.
+
+### Ending logic, first sketch (suggestion)
+| Weller refuses to sell | Weller accepts the offering as payment | Eben is willing to wait | Ending |
+| --- | --- | --- | --- |
+| No | No | either | Lott |
+| Yes | No | either | Town |
+| Yes | Yes | No | Valley |
+| Yes | Yes | Yes | Shared |
+
+Each column is itself built from several people and actions.
+
 ## Open
 
 ### The center
@@ -122,7 +214,8 @@ The first dungeon was built before there was a plan for what it holds in story t
 - **Weller if Lott wins.** Suggestion: he stays with Mary's grave on land with no water.
 - **Valley motives:** love, duty, hope, a running claim. Suggestion: all of these in different people, with some cairns as a tally.
 - **Jonas:** bitter because he owes them? Suggestion: he vowed something underground and never paid it (Jonah 2:9, 4).
-- Not yet discussed in depth: Abby, Eben, Adah, Mattie, Lyle, Obie, Pete, Sammy, Davy, Lott.
+- **Adah:** want, fear and contradiction. Suggestion: the drought that hurts the town brings her nearer her husband's grave, and she cannot help being glad. She was not alive at the founding, so she has it secondhand.
+- Not yet discussed in depth: Abby, Mattie, Lyle, Obie, Pete, Sammy, Davy, Lott.
 
 ### Story
 - **Eben's drastic act.** Suggestions: he tells them to stop helping, then possibly moves on the dam, with Abby meeting him on the way as Abigail met David.
@@ -153,6 +246,7 @@ The first dungeon was built before there was a plan for what it holds in story t
 - Weller knowing only the conclusion of an old story: he has to know the help continues.
 - A cord as the mine find: too easy to miss.
 - Coins and shops.
+- A ghost town: a third empty settlement and another group of people.
 - A "secret heir" tie for the player: not needed.
 - Blackmail as the reason Amos returns: too overt.
 
@@ -160,6 +254,7 @@ The first dungeon was built before there was a plan for what it holds in story t
 
 To resolve when `docs/design.md` is updated.
 
+- It includes a ghost town, now dropped, as the home of the scavenger fight and one inscription (Lamentations 5:4).
 - It speaks of the founders' sin, a land grab justified by a verse, and Naboth's vineyard. The crypt inscription about building a town with blood may now read as too much of a verdict.
 - Mr. Weller (sixties) loses a sister and Eben (forties) a son "in the drought years". One drought does not fit both.
 - It lists seven dungeon places; `CLAUDE.md` says three.

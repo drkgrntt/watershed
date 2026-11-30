@@ -245,6 +245,32 @@ Each column is itself built from several people and actions.
 - Suggestion: Eben, raised on that story, raises it again (when going to Mr. Weller for the child, or in the new drought) and hears it dismissed a second time.
 - Suggestion: surveying lets the player compare the old wells with the town's deep ones. It makes the claim plausible without proving it, and who they show matters.
 
+### Oaths as a thread
+- Agreed: Jonas's unpaid vow foreshadows the oath at the stones. A small, personal vow in Act 1, then one still being kept generations later.
+- The intent is not a moral against swearing oaths. The interest is that an oath nobody needed can become very costly (Jephthah in Judges 11, Saul in 1 Samuel 14).
+- No character draws the comparison or states what scripture says about vows. At most an underlined verse, without comment.
+- Unsignaled, never required. Each vow is clear on its own (who promised, what, what it cost), and a player who misses the link loses nothing.
+
+### Recurring threads
+A list to check new scenes against, not a set of things the game has to hit. None is signaled.
+
+**Help offered, not accepted.** The spine, since the ending turns on it. Seen in the goods on the step, Weller's open door, Eben's pride, the flour errand and the final acceptance.
+- Pride is at its heart, with a lesser worry about setting a precedent.
+- Not every refusal is pride. Adah refusing to move the grave is the deliberate exception, being faithfulness. Otherwise the moral shows.
+- Ties: Abram refusing a gift "lest thou shouldest say, I have made Abram rich" (Genesis 14:23); Naaman nearly walking away from a cure until their servants talk them round (2 Kings 5).
+
+**Seeing something and letting it go.** Amos and the ring, the parent's claim about the wells, Weller not connecting the deaths in the hills. The player can break it by asking again.
+- Amos's is ease more than pride (they had a job to finish). Dismissing the claim is nearer to pride.
+- Ties: "we would not hear" (Genesis 42:21); "Behold, we knew it not" (Proverbs 24:12).
+
+**Giving freely against counting.** The book, Abby forgiving debts, Eben giving up on uncounted help, "I didn't ask for this."
+- Ties: land mortgaged for grain "because of the dearth" (Nehemiah 5), very close to the founding; release of debts (Deuteronomy 15); jubilee; the vineyard owner's pay (Matthew 20); the shrewd steward (Luke 16), which fits Abby if the reasons are not entirely clean.
+
+**Under the surface** (an image more than a human failing). Hidden water, the drowned settlement, the mine, what Jonas has not said.
+- Ties: "like deep water" (Proverbs 20:5); the stopped wells (Genesis 26).
+
+Also close: the poor wise man who delivered a city and was not remembered (Ecclesiastes 9:14-15), near to the one in the grave and the town rhyme.
+
 ## Open
 
 ### The center

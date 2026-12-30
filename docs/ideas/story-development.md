@@ -271,6 +271,37 @@ A list to check new scenes against, not a set of things the game has to hit. Non
 
 Also close: the poor wise man who delivered a city and was not remembered (Ecclesiastes 9:14-15), near to the one in the grave and the town rhyme.
 
+### Act 4 climax
+- Agreed: full completion is separate from which ending you get. Endings come from the key people; completion is an optional, much more demanding layer.
+- Liked: the climax is a real, fun challenge on its own. Finishing nearly everyone's story transforms it, as collecting every mask does for the Majora's Mask final fight, and it has to feel truly earned.
+- Suggestion: no villain. The storm against a neglected dam: rising water, loose debris, jammed gates, using everything the staff does.
+- Suggestion: each person who comes takes one hazard away (Pete's boat, Jonas bracing a gallery, Davy with the wolves). The reward is company.
+- Suggestion: the goal is the same in every ending, to get the gates working. People physically show up, so who is at the wheels shows how things will turn out. The stones are seen quietly afterward, not solved.
+- Watch for: completion should not erase the ending's cost; skipping difficulty needs something worth watching and doing in its place; a storm as a boss is unproven as fun.
+
+- Agreed: if Eben has stopped waiting, they go to the dam in the storm to open every gate and drain the valley. It sounds like Eben only if they believe nobody will get hurt. The flood below is the danger they have not seen.
+- If Eben is willing to wait, they help instead.
+- Agreed: Davy and his flock are below the dam, on the river flats where the last grass is. Eben does not know this. Perhaps travelers on the road as well.
+- The player must know people are down there, by seeing them and not by being told. Suggestion: from the dam wall you see the flock and a small figure waving, and a dog barks at the first thunder.
+- Suggestion: the flats are a place the player has already been (Davy teaches the sling there in Act 2), so the danger is to a known place.
+- Suggestion: Abby, courting Davy, has a reason to head to the dam and meet Eben.
+- Avoid: Mr. Lott's wagons below (muddies his ending) and Amos (too neat).
+- Agreed: the player reaches Eben before the gates open. The scene shows what is already settled, not a last-minute persuasion.
+- Agreed: if Eben has given up, they cannot be stopped at that point.
+- Suggestion: the player does not fight them. Instead they reach the dam bell to warn the flats (the sling rings it, from Davy). Davy gets his flock up the bank, the gates open and the valley gets its land, with damage done and the people who trusted the player watching.
+- Suggestion: the earlier acts must make Eben's decision visibly forming (the second dismissal, what Weller did), so the player finds out what they had already done and does not feel they failed here.
+
+### Act 4 road
+- Suggestion: a short trip back across known ground, changed by rain. The gullies from Acts 1 and 2 are rivers, and new shallows open. Waders (already in the design doc as Pete's reward) cross the shallows.
+- Suggestion: Mr. Weller sends the player to see whether the gates still work, since they have not been worked in years.
+- Agreed: different trust opens different ways into the dam, and the ways can be entangled, with each route made from more than one person's help.
+- Suggestion: each person gives one thing, and a route needs several. Examples: Pete the boat, Jonas the old drain tunnel, Adah the old path and a guide, Abby the key to the side door, Davy a way across the flats. The spillway climb is always open, the longest and most dangerous.
+- Watch for: only four or five gifts, since each route is a hand-built stretch; one route always open; a needed gift always visible on screen.
+- Keep the road to a few minutes of play, mostly crossing and choosing. The dam is the long part.
+- Agreed: the player gets waders from Pete at the end of Act 2, so Act 3's flooded church can use them and Act 4 can twist them.
+- Suggestion: waders let you walk through shallow standing water, slower, with deep water still blocking. In Act 4 the shallows move with the rain and push you back, so you hold the staff's brace to anchor against the current.
+- Suggestion: the boat is a moving platform, not a vehicle system. Pete rows, and you push off posts and wreckage with the staff, hook buoys and drifting timber to steer, and hold the lantern up. In Act 2 it is calm and slow, to reach the steeple. In Act 4 the same boat crosses the reservoir in a storm.
+
 ## Open
 
 ### The center
@@ -328,6 +359,8 @@ Also close: the poor wise man who delivered a city and was not remembered (Eccle
 To resolve when `docs/design.md` is updated.
 
 - It, and the summary in `CLAUDE.md`, say the founders pushed the valley people out. The current leaning is that they lived side by side until the dam.
+- `CLAUDE.md` says "playable by a 6-year-old", which reads as being able to finish. `docs/design.md` already says "enjoyable at 6". Suggested wording: enjoyable at 6 (exploring, minigames, hooking and collecting), finishable at roughly 8 to 10 and up, with help below that through the assist toggles and the optional companion.
+- `docs/design.md` has one level of failure: dying restarts at the room entrance with progress kept. Suggestion: three levels. A slip (fall or water) puts the player back at the screen edge for half a heart. A hit costs hearts, with no regeneration. Death returns to the room entrance or a checkpoint, progress kept, with a sensible minimum of hearts and no free full heal. Water that sweeps the player away in the Act 4 storm counts as a slip.
 
 - It includes a ghost town, now dropped, as the home of the scavenger fight and one inscription (Lamentations 5:4).
 - It speaks of the founders' sin, a land grab justified by a verse, and Naboth's vineyard. The crypt inscription about building a town with blood may now read as too much of a verdict.
